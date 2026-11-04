@@ -4,7 +4,13 @@
 
 ## 2026-11-04
 
-Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; this is a team-confirmed performance claim, not an independent replication. These specialist releases do not release the unified SingVL foundation.
+Consolidated ZwZ2 publication metadata and simplified status labels.
+
+[ZwZ2](https://arxiv.org/abs/2610.37037)
+
+## 2026-11-04
+
+Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; these results have not been independently replicated here. These specialist releases do not release the unified SingVL foundation.
 
 [ZwZ2](https://arxiv.org/abs/2610.37037)
 
@@ -24,7 +30,7 @@ ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local
 
 ## 2026-10-09
 
-Prepared a bilingual outcome index, including team-confirmed publication states and manuscripts awaiting public links; retained eight publicly accessible papers.
+Prepared a bilingual outcome index, including publication states and manuscripts awaiting public links; retained eight publicly accessible papers.
 
 ## 2026-10-01
 

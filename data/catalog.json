@@ -41,7 +41,7 @@
       "year": 2026, "arxiv": "2610.37037", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
       "summary": {"en": "Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.", "zh": "沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。"},
       "url": "https://arxiv.org/abs/2610.37037", "availability": "open",
-      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2610.37037", "source_type": "public", "release_review_required": false},
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
       "code": {"url": "https://github.com/inclusionAI/Zooming-without-Zooming-v2", "license": null, "license_source": "https://github.com/inclusionAI/Zooming-without-Zooming-v2"},
       "verified_on": "2026-11-04"
     },
@@ -111,14 +111,6 @@
       "code": null, "verified_on": "2026-10-09"
     },
     {
-      "id": "perceptvlm", "name": "PerceptVLM", "title": "PerceptVLM: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception",
-      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
-      "summary": {"en": "Connects evidence across multiple image regions. Its relationship to the public ZwZ2 preprint is unconfirmed; retained as a provisional manuscript, not an additional verified public paper.", "zh": "从局部细节识别拓展到多区域证据连接。与公开 ZwZ2 预印本的稿件关系未确认，暂保留待核实稿件身份，不作为额外已核实公开论文。"},
-      "url": null, "availability": "pending",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
-      "code": null, "verified_on": "2026-10-09"
-    },
-    {
       "id": "finerich", "name": "FineRich", "title": "FineRich: Towards Holistic Fine-Grained Text-Rich Image Understanding via Versatile HTML-Based Synthesis",
       "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
       "summary": {"en": "Uses HTML-based synthesis for fine-grained text-rich image understanding.", "zh": "通过 HTML 合成研究细粒度富文本图像理解。"},
@@ -161,9 +153,10 @@
     {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "progress": [
-    {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; this is a team-confirmed performance claim, not an independent replication. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队确认三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；此为团队确认的性能结论，非独立复现实验。专项独立发布不等于统一 SingVL 基座发布。"},
+    {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2"], "en": "Consolidated ZwZ2 publication metadata and simplified status labels.", "zh": "归并 ZwZ2 论文元数据并简化状态标注。"},
+    {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; these results have not been independently replicated here. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队报告三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；本次未独立复现这些结果。专项独立发布不等于统一 SingVL 基座发布。"},
     {"date": "2026-10-27", "type": "paper", "resources": ["zwz2"], "en": "ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.", "zh": "ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。"},
-    {"date": "2026-10-09", "type": "catalog", "resources": [], "en": "Prepared a bilingual outcome index, including team-confirmed publication states and manuscripts awaiting public links; retained eight publicly accessible papers.", "zh": "整理双语成果索引，补充团队确认的录用/投稿状态及公开链接待补稿件；已有公开入口论文仍为八篇。"},
+    {"date": "2026-10-09", "type": "catalog", "resources": [], "en": "Prepared a bilingual outcome index, including publication states and manuscripts awaiting public links; retained eight publicly accessible papers.", "zh": "整理双语成果索引，补充录用/投稿状态及公开链接待补稿件；已有公开入口论文仍为八篇。"},
     {"date": "2026-10-01", "type": "paper", "resources": ["sf-mopd"], "en": "SF-MOPD became available as a public preprint on capability preservation.", "zh": "SF-MOPD 能力保持研究公开预印本。"}
   ]
 }

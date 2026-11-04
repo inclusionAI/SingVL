@@ -90,11 +90,11 @@ Resource snapshot: 2026-11-04.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
-| [Papers](papers/README.md) | 9 | 3 |
+| [Papers](papers/README.md) | 9 | 2 |
 | [Model weights](models/README.md) | 11 | 1 |
 | [Datasets](datasets/README.md) | 4 | 2 |
 
-Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; provisional pending manuscripts must not be added to the public-paper count.
+Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count.
 
 ### Perception
 
@@ -103,28 +103,27 @@ Browse by capability family and specialist direction, with related papers, model
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
 | [ZwZ](https://arxiv.org/abs/2602.11858) | Transfers region-level supervision to full-image perception.<br>[Published: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [Code](https://github.com/inclusionAI/Zooming-without-Zooming)<br>Models: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>Training data: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>Benchmarks: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
-| [ZwZ2](https://arxiv.org/abs/2610.37037) | Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.<br>[Public preprint](https://arxiv.org/abs/2610.37037) | [Code](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>Models: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>Training data: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
-| PerceptVLM | Connects evidence across multiple image regions. Its relationship to the public ZwZ2 preprint is unconfirmed; retained as a provisional manuscript, not an additional verified public paper.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | Public paper link pending |
+| [ZwZ2](https://arxiv.org/abs/2610.37037) | Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.<br>Submitted (not accepted): ICLR 2027 | [Code](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>Models: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>Training data: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
 
 #### Video understanding
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
-| [S2V](https://arxiv.org/abs/2608.20814) | Uses segment-grounded supervision for long-video understanding.<br>Submitted (not accepted): AAAI 2027 (team-confirmed) | Training data: S2V training data (S2V-10K) (Not released / pending) |
+| [S2V](https://arxiv.org/abs/2608.20814) | Uses segment-grounded supervision for long-video understanding.<br>Submitted (not accepted): AAAI 2027 | Training data: S2V training data (S2V-10K) (Not released / pending) |
 | CTRL (research line) | Cross-frame aggregation and event localization; formal paper title pending.<br>In research (team-provided) | Title pending; not counted as a paper |
 
 #### Adversarial OCR
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
-| [ArmorOCR](https://arxiv.org/abs/2608.20122) | Studies grounded recognition of visually perturbed text.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | [Code](https://github.com/ant-research/ArmorOCR)<br>Models: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>Benchmarks: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
+| [ArmorOCR](https://arxiv.org/abs/2608.20122) | Studies grounded recognition of visually perturbed text.<br>Submitted (not accepted): ICLR 2027 | [Code](https://github.com/ant-research/ArmorOCR)<br>Models: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>Benchmarks: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
 
 #### Text-rich image understanding
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
-| FineRich | Uses HTML-based synthesis for fine-grained text-rich image understanding.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | Public paper link pending |
-| ReflowDiff | Studies content comparison across document layouts.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | Public paper link pending |
+| FineRich | Uses HTML-based synthesis for fine-grained text-rich image understanding.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
+| ReflowDiff | Studies content comparison across document layouts.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
 
 ### Reasoning
 
@@ -144,7 +143,7 @@ No standalone paper, model or dataset entry is listed for this direction yet.
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
-| [RoCo-ACE](https://arxiv.org/abs/2607.24771) | Studies targeted knowledge acquisition with general-capability retention.<br>Accepted: EMNLP 2026 Main (team-confirmed) | No verified code, model or dataset link |
+| [RoCo-ACE](https://arxiv.org/abs/2607.24771) | Studies targeted knowledge acquisition with general-capability retention.<br>Accepted: EMNLP 2026 Main | No verified code, model or dataset link |
 
 #### Domain expertise in concrete applications
 
@@ -166,7 +165,7 @@ These research tracks support capability unification and application; they are n
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
-| [LoMC](https://arxiv.org/abs/2606.13709) | Studies localized parameter interventions for refusal behavior.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | No verified code, model or dataset link |
+| [LoMC](https://arxiv.org/abs/2606.13709) | Studies localized parameter interventions for refusal behavior.<br>Submitted (not accepted): ICLR 2027 | No verified code, model or dataset link |
 
 #### Mechanistic analysis
 
@@ -185,7 +184,7 @@ These research tracks support capability unification and application; they are n
 <details>
 <summary>Publication status, model availability, and usage boundaries</summary>
 
-Venue states marked **team-confirmed** preserve first-hand team information; external pages have not yet reflected them. Disclosure and anonymous-review requirements must be checked before publication. Submission is not acceptance. The three link-pending manuscripts and the CTRL research line retain explicit status labels within their specialist groups and are excluded from the eight publicly accessible papers.
+Disclosure and anonymous-review requirements must be checked before publication. Submission is not acceptance. The two link-pending manuscripts and the CTRL research line retain explicit status labels within their specialist groups and are excluded from the nine publicly accessible papers.
 
 The available weights are independent specialist releases, not a unified SingVL release or a count of expert directions. Unified weights are pending, and the full technical report remains in preparation. Paper access does not imply released code or data. See the [status policy](docs/PUBLICATION_POLICY.md).
 

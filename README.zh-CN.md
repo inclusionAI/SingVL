@@ -90,11 +90,11 @@
 
 | 资源 | 已有公开入口 | 待开放 / 链接待补 |
 | --- | --- | --- |
-| [研究论文](papers/README.zh-CN.md) | 9 | 3 |
+| [研究论文](papers/README.zh-CN.md) | 9 | 2 |
 | [模型权重](models/README.zh-CN.md) | 11 | 1 |
 | [数据集](datasets/README.zh-CN.md) | 4 | 2 |
 
-按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，身份待核实稿件不得与公开论文数相加。
+按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，链接待补稿件不计入公开论文数。
 
 ### 感知
 
@@ -103,28 +103,27 @@
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
 | [ZwZ](https://arxiv.org/abs/2602.11858) | 将局部区域监督迁移为全图细粒度感知能力。<br>[已发表: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming)<br>模型: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>训练数据: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>评测集: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
-| [ZwZ2](https://arxiv.org/abs/2610.37037) | 沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。<br>[公开预印本](https://arxiv.org/abs/2610.37037) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>模型: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>训练数据: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
-| PerceptVLM | 从局部细节识别拓展到多区域证据连接。与公开 ZwZ2 预印本的稿件关系未确认，暂保留待核实稿件身份，不作为额外已核实公开论文。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 论文公开链接待补 |
+| [ZwZ2](https://arxiv.org/abs/2610.37037) | 沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。<br>论文已投稿（非录用）: ICLR 2027 | [代码](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>模型: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>训练数据: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
 
 #### 视频理解
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [S2V](https://arxiv.org/abs/2608.20814) | 以片段级监督支持长视频中的局部证据理解。<br>论文已投稿（非录用）: AAAI 2027（团队确认） | 训练数据: S2V training data (S2V-10K) (待开放) |
+| [S2V](https://arxiv.org/abs/2608.20814) | 以片段级监督支持长视频中的局部证据理解。<br>论文已投稿（非录用）: AAAI 2027 | 训练数据: S2V training data (S2V-10K) (待开放) |
 | CTRL（研究线） | 跨帧聚合与事件时间定位；正式论文题名待定。<br>研究中（团队材料提供） | 题名待定，不计论文数 |
 
 #### 对抗 OCR 理解
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [ArmorOCR](https://arxiv.org/abs/2608.20122) | 研究受扰视觉文字的定位与识别。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | [代码](https://github.com/ant-research/ArmorOCR)<br>模型: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>评测集: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
+| [ArmorOCR](https://arxiv.org/abs/2608.20122) | 研究受扰视觉文字的定位与识别。<br>论文已投稿（非录用）: ICLR 2027 | [代码](https://github.com/ant-research/ArmorOCR)<br>模型: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>评测集: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
 
 #### 富文本理解
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| FineRich | 通过 HTML 合成研究细粒度富文本图像理解。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 论文公开链接待补 |
-| ReflowDiff | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 论文公开链接待补 |
+| FineRich | 通过 HTML 合成研究细粒度富文本图像理解。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
+| ReflowDiff | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
 
 ### 推理
 
@@ -144,7 +143,7 @@
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [RoCo-ACE](https://arxiv.org/abs/2607.24771) | 研究定向知识获取与通用能力保持。<br>已录用: EMNLP 2026 Main（团队确认） | 暂无已核实的代码、模型或数据集入口 |
+| [RoCo-ACE](https://arxiv.org/abs/2607.24771) | 研究定向知识获取与通用能力保持。<br>已录用: EMNLP 2026 Main | 暂无已核实的代码、模型或数据集入口 |
 
 #### 具体应用中的领域专家
 
@@ -166,7 +165,7 @@
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [LoMC](https://arxiv.org/abs/2606.13709) | 研究局部参数干预与拒答行为。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 暂无已核实的代码、模型或数据集入口 |
+| [LoMC](https://arxiv.org/abs/2606.13709) | 研究局部参数干预与拒答行为。<br>论文已投稿（非录用）: ICLR 2027 | 暂无已核实的代码、模型或数据集入口 |
 
 #### 机制分析
 
@@ -185,7 +184,7 @@
 <details>
 <summary>论文状态、模型开放与使用边界</summary>
 
-标注**团队确认**的会议状态来自团队一手信息，外部页面尚未同步；发布前核验披露与匿名评审要求。投稿不等于录用。三篇链接待补稿件与 CTRL 研究线在各自专项下标明状态，不计入八篇已有公开入口的论文。
+发布前核验披露与匿名评审要求。投稿不等于录用。两篇链接待补稿件与 CTRL 研究线在各自专项下标明状态，不计入九篇已有公开入口的论文。
 
 已开放权重均为独立专项成果，不代表统一 SingVL 已开放，也不是专家方向的数量。统一权重待开放，完整技术报告仍在准备；论文可读不等于代码或数据已开放，详见[状态规范](docs/PUBLICATION_POLICY.md)。
 

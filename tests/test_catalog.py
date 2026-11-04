@@ -20,7 +20,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 9, "pending": 3}, "models": {"open": 11, "pending": 1},
+            "papers": {"open": 9, "pending": 2}, "models": {"open": 11, "pending": 1},
             "datasets": {"open": 4, "pending": 2}})
 
     def test_generated_files_match(self):
@@ -48,7 +48,7 @@ class CatalogTests(unittest.TestCase):
             return text.split("#### " + heading + "\n", 1)[1].split("\n###", 1)[0]
 
         fine_grained = group("细粒度图像感知")
-        for name in ("ZwZ", "ZwZ2", "PerceptVLM", "ZwZ-2B", "ZwZ-4B", "ZwZ-7B", "ZwZ-8B", "ZoomBench", "ZwZ-RL-VQA",
+        for name in ("ZwZ", "ZwZ2", "ZwZ-2B", "ZwZ-4B", "ZwZ-7B", "ZwZ-8B", "ZoomBench", "ZwZ-RL-VQA",
                      "ZwZ2-4B", "ZwZ2-9B", "ZwZ2-27B", "ZwZ2-RL-VQA"):
             self.assertIn(name, fine_grained)
         ocr = group("对抗 OCR 理解")
@@ -67,7 +67,8 @@ class CatalogTests(unittest.TestCase):
         for name in ("FineRich", "ReflowDiff"):
             self.assertIn(name, rich_text)
         self.assertEqual(rich_text.count("论文公开链接待补"), 2)
-        self.assertIn("论文已投稿（非录用）: ICLR 2027（团队确认）", rich_text)
+        self.assertIn("论文已投稿（非录用）: ICLR 2027", rich_text)
+        self.assertNotIn("（团队确认）", rich_text)
         video = text.split("#### 视频理解\n", 1)[1].split("\n###", 1)[0]
         self.assertIn("S2V", video)
         self.assertIn("CTRL（研究线）", video)
@@ -132,7 +133,7 @@ class CatalogTests(unittest.TestCase):
     def test_team_confirmed_publication_states(self):
         papers = {p["id"]: p for p in self.data["papers"]}
         expected = {"roco-ace": ("accepted", "EMNLP 2026 Main"), "s2v": ("submitted", "AAAI 2027")}
-        expected.update({key: ("submitted", "ICLR 2027") for key in ("armorocr", "lomc", "perceptvlm", "finerich", "reflowdiff")})
+        expected.update({key: ("submitted", "ICLR 2027") for key in ("armorocr", "lomc", "zwz2", "finerich", "reflowdiff")})
         for key, state_venue in expected.items():
             publication = papers[key]["publication"]
             self.assertEqual((publication["state"], publication["venue"]), state_venue)
@@ -143,8 +144,12 @@ class CatalogTests(unittest.TestCase):
     def test_pending_manuscripts_visible_but_not_public_citations(self):
         generated = catalog.render(self.data)
         for name in ("README.md", "README.zh-CN.md", "papers/README.md", "papers/README.zh-CN.md"):
-            for key in ("PerceptVLM", "FineRich", "ReflowDiff", "CTRL"):
+            for key in ("ZwZ2", "FineRich", "ReflowDiff", "CTRL"):
                 self.assertIn(key, generated[name])
+            self.assertNotIn("PerceptVLM", generated[name])
+            self.assertNotIn("（团队确认）", generated[name])
+            self.assertNotIn("team-confirmed", generated[name].lower())
+        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 9, "pending": 2})
         self.assertEqual(generated["papers/references.bib"].count("@misc{"), 9)
         self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
         self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")
@@ -154,6 +159,24 @@ class CatalogTests(unittest.TestCase):
         item["publication"]["source"] = item["url"]
         with self.assertRaises(ValueError):
             catalog.validate(self.data)
+
+    def test_displayed_statuses_keep_facts_without_provenance_suffixes(self):
+        for paper in self.data["papers"]:
+            for lang in catalog.LANGS:
+                status = catalog.paper_status(paper, lang)
+                self.assertIn(catalog.PUBLICATION[paper["publication"]["state"]][lang], status)
+                if paper["publication"]["venue"]:
+                    self.assertIn(paper["publication"]["venue"], status)
+                self.assertNotIn("团队确认", status)
+                self.assertNotIn("team-confirmed", status.lower())
+        allowed = json.loads((catalog.ROOT / "public-files.json").read_text())
+        for name in allowed:
+            if not name.endswith(".md") or name in ("AGENTS.md", "data/SCHEMA.md"):
+                continue
+            text = (catalog.ROOT / name).read_text()
+            self.assertNotIn("perceptvlm", text.lower(), name)
+            self.assertNotIn("团队确认", text, name)
+            self.assertNotIn("team-confirmed", text.lower(), name)
 
     def test_external_mopd_is_not_team_outcome(self):
         item = self.data["papers"][-1]
@@ -167,18 +190,23 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(item["arxiv"], "2610.02324")
         self.assertEqual(item["authors"], ["Xiaofei Yin", "Tong Chu", "Jiyuan Fu", "Jun Lan", "Shuheng Zhou", "Huijia Zhu"])
 
-    def test_zwz2_public_identity_and_provisional_relationship(self):
+    def test_zwz2_is_the_canonical_public_identity(self):
         papers = {p["id"]: p for p in self.data["papers"]}
         paper = papers["zwz2"]
         self.assertEqual(paper["arxiv"], "2610.37037")
         self.assertEqual(paper["directions"], ["fine-grained"])
         self.assertEqual(paper["track"], "specialist")
-        self.assertEqual(paper["publication"]["state"], "preprint")
-        self.assertIsNone(paper["publication"]["venue"])
-        self.assertEqual(paper["publication"]["source_type"], "public")
+        self.assertEqual(paper["publication"], {
+            "state": "submitted", "venue": "ICLR 2027", "source": None,
+            "source_type": "team_confirmed", "release_review_required": True})
+        self.assertEqual(paper["availability"], "open")
+        self.assertEqual(paper["url"], "https://arxiv.org/abs/2610.37037")
+        self.assertEqual(paper["title"], "Zooming without Zooming v2: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception")
         self.assertNotEqual(papers["zwz"]["arxiv"], paper["arxiv"])
-        self.assertEqual(papers["perceptvlm"]["availability"], "pending")
-        self.assertIn("unconfirmed", papers["perceptvlm"]["summary"]["en"])
+        self.assertNotIn("perceptvlm", papers)
+        self.assertEqual(sum(p["arxiv"] == "2610.37037" for p in self.data["papers"]), 1)
+        self.assertNotIn("perceptvlm", json.dumps(self.data).lower())
+        catalog.validate(self.data)
         bib = catalog.render(self.data)["papers/references.bib"]
         self.assertEqual(bib.count("eprint = {2610.37037}"), 1)
         self.assertNotIn("singvl_perceptvlm", bib)
@@ -202,11 +230,12 @@ class CatalogTests(unittest.TestCase):
         event = next(x for x in self.data["progress"] if "zwz2-4b" in x["resources"])
         self.assertEqual(event["date"], "2026-11-04")
         self.assertIn("not an asserted first-release date", event["en"])
-        self.assertIn("team-confirmed performance claim", event["en"])
+        self.assertIn("The team reports gains", event["en"])
+        self.assertIn("not been independently replicated", event["en"])
         for lang in catalog.LANGS:
             text = catalog.homepage(self.data, lang)
-            self.assertIn("身份待核实稿件不得与公开论文数相加" if lang == "zh" else
-                          "provisional pending manuscripts must not be added", text)
+            self.assertIn("链接待补稿件不计入公开论文数" if lang == "zh" else
+                          "link-pending manuscripts are excluded", text)
 
     def test_no_unknown_or_internal_fields(self):
         self.data["papers"][0]["internal_source"] = "local-only"

@@ -195,7 +195,7 @@ def paper_status(item, lang):
     if p["venue"]:
         text += ": " + p["venue"]
     if p["source_type"] == "team_confirmed":
-        return text + ("（团队确认）" if lang == "zh" else " (team-confirmed)")
+        return text
     return link(text, p["source"])
 
 
@@ -266,8 +266,8 @@ def research_sections(data, lang, heading_level, detailed=False):
 
 
 def provenance_note(lang):
-    return ("标注“团队确认”的会议状态来自团队一手信息，外部页面尚未同步；发布前核验披露与匿名评审要求。投稿不等于录用，链接待补稿件不计入已公开论文统计。" if lang == "zh" else
-            "Team-confirmed venue states use first-hand team information; external pages have not yet reflected them. Check disclosure and anonymous-review requirements before publication. Submission is not acceptance; link-pending manuscripts are excluded from the public-paper count.")
+    return ("发布前核验披露与匿名评审要求。投稿不等于录用，链接待补稿件不计入已公开论文统计。" if lang == "zh" else
+            "Check disclosure and anonymous-review requirements before publication. Submission is not acceptance; link-pending manuscripts are excluded from the public-paper count.")
 
 
 def index(data, kind, lang):
@@ -283,8 +283,8 @@ def index(data, kind, lang):
     tracks = {x["id"]: x[lang] for x in data["tracks"]}
     papers = {x["id"]: x for x in data["papers"]}
     if kind == "papers":
-        out += [("按能力大类与具体专项归集论文、模型和数据集；公开条目按已核实标识去重，身份待核实稿件不得与公开论文数相加。" if zh else
-                 "Papers, models and datasets are grouped by capability family and specialist direction. Public entries are deduplicated by verified identifiers; provisional pending manuscripts must not be added to the public-paper count."), "",
+        out += [("按能力大类与具体专项归集论文、模型和数据集；公开条目按已核实标识去重，链接待补稿件不计入公开论文数。" if zh else
+                 "Papers, models and datasets are grouped by capability family and specialist direction. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count."), "",
                 research_sections(data, lang, 2, detailed=True), "", "## " + ("状态与引用说明" if zh else "Status and Citation Notes"), "",
                 provenance_note(lang), "",
                 ("引用见 [BibTeX](references.bib)。外部方法单列于[背景说明](../docs/BACKGROUND.md)，不计入团队成果。" if zh else
@@ -320,8 +320,8 @@ def homepage(data, lang):
            table(["资源", "已有公开入口", "待开放 / 链接待补"] if zh else ["Resource", "Publicly accessible", "Pending release / link"],
                  [[link(label, f"{kind}/README{suffix}.md"), c[kind].get("open", 0), c[kind].get("pending", 0)]
                   for kind, label in zip(("papers", "models", "datasets"), ("研究论文", "模型权重", "数据集") if zh else ("Papers", "Model weights", "Datasets"))]), ""]
-    out += [("按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，身份待核实稿件不得与公开论文数相加。" if zh else
-            "Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; provisional pending manuscripts must not be added to the public-paper count."), "",
+    out += [("按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，链接待补稿件不计入公开论文数。" if zh else
+            "Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count."), "",
             research_sections(data, lang, 3)]
     return "\n".join(out)
 

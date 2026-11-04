@@ -4,7 +4,7 @@
 
 1. Start a local review run only when an update is requested. No background schedule is enabled by this repository.
 2. Snapshot the public files into `review_runs/<run-id>/before/`; create `candidate/`, `SOURCES.md`, `REVIEW_REPORT.md`, and `DECISIONS.md` in that local-only directory.
-3. Inspect primary sources and explicit team confirmations for releases, titles, venue decisions, access, and license statements. Label team-confirmed states and pending disclosure checks; do not erase them when external pages lag. Do not collect stars or popularity counters.
+3. Inspect primary sources and explicit team confirmations for releases, titles, venue decisions, access, and license statements. Preserve provenance and pending disclosure checks in catalog metadata without adding provenance suffixes to displayed status labels; do not erase states when external pages lag. Do not collect stars or popularity counters.
 4. Merge candidates into the existing three-family taxonomy. Keep independent specialist assets, the unified model, and external method context separate.
 5. Update the candidate catalog and run its generator. A candidate run must not edit canonical root files.
 6. Summarize the exact diff, evidence, unresolved questions, and required approvals. Leave merge and publication to the maintainer.
@@ -25,6 +25,6 @@
 
 ## Minimal Maintenance Prompt
 
-> Review SingVL updates against primary sources and explicit team confirmation, preserving labeled team-confirmed venue states when external pages lag. For unsolicited routine proposals use a local candidate directory; follow the user's explicit scope for authorized local edits. Preserve perception, reasoning, and cognition, with domain experts within cognition. Separate team SF-MOPD from external MOPD and specialist releases from unified SingVL. Keep internal source materials local; do not create schedules, change licenses, create remotes, commit, or push. Return the requested local changes and remaining publication checks.
+> Review SingVL updates against primary sources and explicit team confirmation, preserving venue states, provenance metadata and disclosure flags when external pages lag, without provenance suffixes in displayed status labels. For unsolicited routine proposals use a local candidate directory; follow the user's explicit scope for authorized local edits. Preserve perception, reasoning, and cognition, with domain experts within cognition. Separate team SF-MOPD from external MOPD and specialist releases from unified SingVL. Keep internal source materials local; do not create schedules, change licenses, create remotes, commit, or push without explicit authorization. Return the requested local changes and remaining publication checks.
 
 Automated checks are structural guardrails, not substitutes for content ownership, anonymity rules, legal review, or release approval.

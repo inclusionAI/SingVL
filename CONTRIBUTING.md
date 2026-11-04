@@ -5,7 +5,7 @@ This repository covers SingVL's own outcomes and directly related prior team wor
 ## Resource Corrections
 
 1. Identify the stable catalog ID and the exact claim to change.
-2. Supply a primary paper, official project, model/data card, or explicit team confirmation. Label team-confirmed venue states and their pre-publication review requirement; do not replace them with weaker states just because external pages lag. Preserve the checked date and distinguish publication from availability.
+2. Supply a primary paper, official project, model/data card, or explicit team confirmation. Preserve venue provenance and the pre-publication review requirement in catalog metadata, without provenance suffixes in displayed status labels; do not replace states with weaker ones just because external pages lag. Preserve the checked date and distinguish publication from availability.
 3. Edit `data/catalog.json`; do not hand-edit generated tables. Update both language strings.
 4. Run the offline checks below and review the generated diff.
 5. Obtain human approval for factual accuracy, attribution, disclosure scope, and licensing before merge or publication.
@@ -17,7 +17,7 @@ python3 -B -m unittest discover -s tests -v
 python3 scripts/release_check.py
 ```
 
-Team-confirmed titles and venue states may appear in an explicitly requested local review draft with provenance and publication-review flags. Do not add internal source links, private evaluation numbers, personal contact details, sensitive examples, model weights, or data archives. Public paper authors belong in bibliographic metadata, not internal task-assignment tables.
+Titles and venue states supplied by the team may appear in an explicitly requested local review draft with provenance metadata and publication-review flags. Do not add internal source links, private evaluation numbers, personal contact details, sensitive examples, model weights, or data archives. Public paper authors belong in bibliographic metadata, not internal task-assignment tables.
 
 本仓库仅接收与项目直接相关、来源可核验且获准披露的更新。模型、论文、数据集分别登记；一个论文链接不能作为三个资产都已开放的证据。
 
