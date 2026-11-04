@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-04",
+  "project": "SingVL",
+  "capabilities": [
+    {"id": "perception", "en": "Perception", "zh": "感知"},
+    {"id": "reasoning", "en": "Reasoning", "zh": "推理"},
+    {"id": "cognition", "en": "Cognition", "zh": "认知"}
+  ],
+  "directions": [
+    {"id": "fine-grained", "capability": "perception", "en": "Fine-grained image perception", "zh": "细粒度图像感知"},
+    {"id": "video", "capability": "perception", "en": "Video understanding", "zh": "视频理解"},
+    {"id": "adversarial-ocr", "capability": "perception", "en": "Adversarial OCR", "zh": "对抗 OCR 理解"},
+    {"id": "rich-text", "capability": "perception", "en": "Text-rich image understanding", "zh": "富文本理解"},
+    {"id": "jailbreak-intent", "capability": "reasoning", "en": "Jailbreak and intent understanding", "zh": "越狱攻击与意图理解"},
+    {"id": "instruction-following", "capability": "reasoning", "en": "Instruction following", "zh": "指令遵循"},
+    {"id": "knowledge-injection", "capability": "cognition", "en": "Domain knowledge injection", "zh": "垂类知识注入"},
+    {"id": "domain-expertise", "capability": "cognition", "en": "Domain expertise in concrete applications", "zh": "具体应用中的领域专家"}
+  ],
+  "tracks": [
+    {"id": "specialist", "en": "Specialist capabilities", "zh": "专项能力"},
+    {"id": "construction", "en": "Capability unification", "zh": "能力统一构建"},
+    {"id": "safety-adaptation", "en": "Safety adaptation", "zh": "安全场景扩展"},
+    {"id": "analysis", "en": "Mechanistic analysis", "zh": "机制分析"},
+    {"id": "unified", "en": "Unified SingVL", "zh": "统一 SingVL"}
+  ],
+  "papers": [
+    {
+      "id": "zwz", "name": "ZwZ", "title": "Zooming without Zooming: Region-to-Image Distillation for Fine-Grained Multimodal Perception",
+      "authors": ["Lai Wei", "Liangbo He", "Jun Lan", "Lingzhong Dong", "Yutong Cai", "Siyuan Li", "Huijia Zhu", "Weiqiang Wang", "Linghe Kong", "Yue Wang", "Zhuosheng Zhang", "Weiran Huang"],
+      "year": 2026, "arxiv": "2602.11858", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
+      "summary": {"en": "Transfers region-level supervision to full-image perception.", "zh": "将局部区域监督迁移为全图细粒度感知能力。"},
+      "url": "https://arxiv.org/abs/2602.11858", "availability": "open",
+      "publication": {"state": "published", "venue": "ICML 2026", "source": "https://github.com/inclusionAI/Zooming-without-Zooming", "source_type": "public", "release_review_required": false},
+      "code": {"url": "https://github.com/inclusionAI/Zooming-without-Zooming", "license": "Apache-2.0", "license_source": "https://github.com/inclusionAI/Zooming-without-Zooming/blob/main/LICENSE"},
+      "verified_on": "2026-10-09"
+    },
+    {
+      "id": "zwz2", "name": "ZwZ2", "title": "Zooming without Zooming v2: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception",
+      "authors": ["Lai Wei", "Yatai Li", "Liangbo He", "Jun Lan", "Renjie Gu", "Linhan Cao", "Junkai Lin", "Huijia Zhu", "Weiqiang Wang", "Linghe Kong", "Yue Wang", "Zhuosheng Zhang", "Weiran Huang"],
+      "year": 2026, "arxiv": "2610.37037", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
+      "summary": {"en": "Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.", "zh": "沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。"},
+      "url": "https://arxiv.org/abs/2610.37037", "availability": "open",
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2610.37037", "source_type": "public", "release_review_required": false},
+      "code": {"url": "https://github.com/inclusionAI/Zooming-without-Zooming-v2", "license": null, "license_source": "https://github.com/inclusionAI/Zooming-without-Zooming-v2"},
+      "verified_on": "2026-11-04"
+    },
+    {
+      "id": "s2v", "name": "S2V", "title": "Enhancing Localized Reasoning for Long Video Understanding via Efficient Segment-to-Video Supervision",
+      "authors": ["Beibei Zhang", "Chao Xu", "Jun Lan", "Zongyi Li", "Lai Wei", "Huijia Zhu", "Tongwei Ren"],
+      "year": 2026, "arxiv": "2608.20814", "capabilities": ["perception"], "directions": ["video"], "track": "specialist",
+      "summary": {"en": "Uses segment-grounded supervision for long-video understanding.", "zh": "以片段级监督支持长视频中的局部证据理解。"},
+      "url": "https://arxiv.org/abs/2608.20814", "availability": "open",
+      "publication": {"state": "submitted", "venue": "AAAI 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "armorocr", "name": "ArmorOCR", "title": "ArmorOCR: Grounded Adversarial Visual Perception via Observation-Transferred Self-Distillation",
+      "authors": ["Linhan Cao", "Siyuan Li", "Jun Lan", "Liangbo He", "Guannan Li", "Xiaolei Huang", "Jun Jia", "Shuheng Zhou", "Huijia Zhu", "Weiqiang Wang", "Wei Sun"],
+      "year": 2026, "arxiv": "2608.20122", "capabilities": ["perception"], "directions": ["adversarial-ocr"], "track": "specialist",
+      "summary": {"en": "Studies grounded recognition of visually perturbed text.", "zh": "研究受扰视觉文字的定位与识别。"},
+      "url": "https://arxiv.org/abs/2608.20122", "availability": "open",
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": {"url": "https://github.com/ant-research/ArmorOCR", "license": null, "license_source": "https://github.com/ant-research/ArmorOCR"},
+      "verified_on": "2026-10-09"
+    },
+    {
+      "id": "singguard", "name": "SingGuard", "title": "SingGuard: A Policy-Adaptive Multimodal LLM Guardrail with Dynamic Reasoning",
+      "authors": ["{SingGuard Team}"],
+      "year": 2026, "arxiv": "2606.22873", "capabilities": ["reasoning", "cognition"], "directions": ["instruction-following", "domain-expertise"], "track": "safety-adaptation",
+      "summary": {"en": "Prior independent work on runtime policies and multimodal guardrails.", "zh": "运行时规则与多模态安全研判的前序独立成果。"},
+      "url": "https://arxiv.org/abs/2606.22873", "availability": "open",
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2606.22873", "source_type": "public", "release_review_required": false},
+      "code": {"url": "https://github.com/inclusionAI/SingGuard", "license": "Apache-2.0", "license_source": "https://github.com/inclusionAI/SingGuard"},
+      "verified_on": "2026-10-09"
+    },
+    {
+      "id": "roco-ace", "name": "RoCo-ACE", "title": "RoCo-ACE: Rollout-Conditioned Online Distillation for Retention-Aware Knowledge Injection",
+      "authors": ["Yan Hong", "Wei Li", "Kedong Xiu", "Jun Lan", "Shuheng Zhou", "Zhongcai Lyu", "Huijia Zhu", "Weiqiang Wang", "Jianfu Zhang"],
+      "year": 2026, "arxiv": "2607.24771", "capabilities": ["cognition"], "directions": ["knowledge-injection"], "track": "specialist",
+      "summary": {"en": "Studies targeted knowledge acquisition with general-capability retention.", "zh": "研究定向知识获取与通用能力保持。"},
+      "url": "https://arxiv.org/abs/2607.24771", "availability": "open",
+      "publication": {"state": "accepted", "venue": "EMNLP 2026 Main", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "causal-probing", "name": "Causal Probing", "title": "Causal Probing for Internal Visual Representations in Multimodal Large Language Models",
+      "authors": ["Zehao Deng", "Tianjie Ju", "Zheng Wu", "Liangbo He", "Jun Lan", "Huijia Zhu", "Weiqiang Wang", "Zhuosheng Zhang"],
+      "year": 2026, "arxiv": "2605.05593", "capabilities": ["perception", "reasoning"], "directions": [], "track": "analysis",
+      "summary": {"en": "Probes internal visual representations and their relationship to reasoning.", "zh": "分析内部视觉表征及其与推理的关系。"},
+      "url": "https://arxiv.org/abs/2605.05593", "availability": "open",
+      "publication": {"state": "accepted", "venue": "EMNLP 2026 Main", "source": "https://arxiv.org/abs/2605.05593", "source_type": "public", "release_review_required": false},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "lomc", "name": "LoMC", "title": "LoMC: Localized Multidirectional Correction for Refusal Suppression in Routed Foundation Models",
+      "authors": ["Yan Hong", "Kedong Xiu", "Wei Li", "Jun Lan", "Huijia Zhu", "Shuheng Zhou", "Zhongcai Lyu", "Weiqiang Wang", "Jianfu Zhang"],
+      "year": 2026, "arxiv": "2606.13709", "capabilities": ["reasoning"], "directions": [], "track": "safety-adaptation",
+      "summary": {"en": "Studies localized parameter interventions for refusal behavior.", "zh": "研究局部参数干预与拒答行为。"},
+      "url": "https://arxiv.org/abs/2606.13709", "availability": "open",
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "sf-mopd", "name": "SF-MOPD", "title": "Slow-Fast Multi-Teacher On-Policy Distillation for Capability Preservation",
+      "authors": ["Xiaofei Yin", "Tong Chu", "Jiyuan Fu", "Jun Lan", "Shuheng Zhou", "Huijia Zhu"],
+      "year": 2026, "arxiv": "2610.02324", "capabilities": ["perception", "reasoning", "cognition"], "directions": [], "track": "construction",
+      "summary": {"en": "Studies capability preservation during multi-teacher distillation.", "zh": "研究多教师蒸馏中的能力保持。"},
+      "url": "https://arxiv.org/abs/2610.02324", "availability": "open",
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2610.02324", "source_type": "public", "release_review_required": false},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "perceptvlm", "name": "PerceptVLM", "title": "PerceptVLM: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception",
+      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
+      "summary": {"en": "Connects evidence across multiple image regions. Its relationship to the public ZwZ2 preprint is unconfirmed; retained as a provisional manuscript, not an additional verified public paper.", "zh": "从局部细节识别拓展到多区域证据连接。与公开 ZwZ2 预印本的稿件关系未确认，暂保留待核实稿件身份，不作为额外已核实公开论文。"},
+      "url": null, "availability": "pending",
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "finerich", "name": "FineRich", "title": "FineRich: Towards Holistic Fine-Grained Text-Rich Image Understanding via Versatile HTML-Based Synthesis",
+      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
+      "summary": {"en": "Uses HTML-based synthesis for fine-grained text-rich image understanding.", "zh": "通过 HTML 合成研究细粒度富文本图像理解。"},
+      "url": null, "availability": "pending",
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-10-09"
+    },
+    {
+      "id": "reflowdiff", "name": "ReflowDiff", "title": "ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts",
+      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
+      "summary": {"en": "Studies content comparison across document layouts.", "zh": "研究跨版式文档的内容对应与比较。"},
+      "url": null, "availability": "pending",
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-10-09"
+    }
+  ],
+  "research_lines": [
+    {"id": "ctrl", "name": "CTRL", "capabilities": ["perception"], "directions": ["video"], "state": "research", "source_type": "team_confirmed", "summary": {"en": "Cross-frame aggregation and event localization; formal paper title pending.", "zh": "跨帧聚合与事件时间定位；正式论文题名待定。"}}
+  ],
+  "models": [
+    {"id": "zwz2-4b", "name": "ZwZ2-4B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-4B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-4B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},
+    {"id": "zwz2-9b", "name": "ZwZ2-9B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-9B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-9B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},
+    {"id": "zwz2-27b", "name": "ZwZ2-27B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-27B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-27B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},
+    {"id": "zwz-2b", "name": "ZwZ-2B", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ-2B", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/ZwZ-2B", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "zwz-4b", "name": "ZwZ-4B", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ-4B", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/ZwZ-4B", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "zwz-7b", "name": "ZwZ-7B", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ-7B", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/ZwZ-7B", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "zwz-8b", "name": "ZwZ-8B", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ-8B", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/ZwZ-8B", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "armorocr-weights", "name": "ArmorOCR", "paper": "armorocr", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ArmorOCR", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/ArmorOCR", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "singguard-2b", "name": "SingGuard-2b", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "availability": "open", "url": "https://huggingface.co/inclusionAI/SingGuard-2b", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/SingGuard-2b", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "singguard-4b", "name": "SingGuard-4b", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "availability": "open", "url": "https://huggingface.co/inclusionAI/SingGuard-4b", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/SingGuard-4b", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "singguard-8b", "name": "SingGuard-8b", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "availability": "open", "url": "https://huggingface.co/inclusionAI/SingGuard-8b", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/SingGuard-8b", "license_note": "upstream-base-terms", "verified_on": "2026-10-09"},
+    {"id": "singvl-unified", "name": "SingVL (unified)", "paper": null, "capabilities": ["perception", "reasoning", "cognition"], "track": "unified", "availability": "pending", "url": null, "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
+  ],
+  "datasets": [
+    {"id": "zwz2-rl-vqa", "name": "ZwZ2-RL-VQA", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "description_url": "https://arxiv.org/abs/2610.37037", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "license_note": "upstream-data-terms", "verified_on": "2026-11-04"},
+    {"id": "zwz-rl-vqa", "name": "ZwZ-RL-VQA", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA", "description_url": "https://arxiv.org/abs/2602.11858", "license": "Apache-2.0", "license_source": "https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA", "license_note": "upstream-data-terms", "verified_on": "2026-10-09"},
+    {"id": "zoombench", "name": "ZoomBench", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomBench", "description_url": "https://arxiv.org/abs/2602.11858", "license": "Apache-2.0", "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomBench", "license_note": "upstream-data-terms", "verified_on": "2026-10-09"},
+    {"id": "advspot-public", "name": "AdvSpot (public)", "paper": "armorocr", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/advspot-public", "description_url": "https://arxiv.org/abs/2608.20122", "license": "Apache-2.0", "license_source": "https://huggingface.co/datasets/inclusionAI/advspot-public", "license_note": "upstream-data-terms", "verified_on": "2026-10-09"},
+    {"id": "s2v-data", "name": "S2V training data (S2V-10K)", "paper": "s2v", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "pending", "url": null, "description_url": "https://arxiv.org/abs/2608.20814", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"},
+    {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
+  ],
+  "progress": [
+    {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; this is a team-confirmed performance claim, not an independent replication. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队确认三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；此为团队确认的性能结论，非独立复现实验。专项独立发布不等于统一 SingVL 基座发布。"},
+    {"date": "2026-10-27", "type": "paper", "resources": ["zwz2"], "en": "ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.", "zh": "ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。"},
+    {"date": "2026-10-09", "type": "catalog", "resources": [], "en": "Prepared a bilingual outcome index, including team-confirmed publication states and manuscripts awaiting public links; retained eight publicly accessible papers.", "zh": "整理双语成果索引，补充团队确认的录用/投稿状态及公开链接待补稿件；已有公开入口论文仍为八篇。"},
+    {"date": "2026-10-01", "type": "paper", "resources": ["sf-mopd"], "en": "SF-MOPD became available as a public preprint on capability preservation.", "zh": "SF-MOPD 能力保持研究公开预印本。"}
+  ]
+}

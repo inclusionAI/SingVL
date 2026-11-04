@@ -1,0 +1,33 @@
+# 进展记录
+
+<!-- Generated from data/catalog.json; not a software release history. -->
+
+## 2026-11-04
+
+截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队确认三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；此为团队确认的性能结论，非独立复现实验。专项独立发布不等于统一 SingVL 基座发布。
+
+[ZwZ2](https://arxiv.org/abs/2610.37037)
+
+[ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B)
+
+[ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B)
+
+[ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)
+
+[ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA)
+
+## 2026-10-27
+
+ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。
+
+[ZwZ2](https://arxiv.org/abs/2610.37037)
+
+## 2026-10-09
+
+整理双语成果索引，补充团队确认的录用/投稿状态及公开链接待补稿件；已有公开入口论文仍为八篇。
+
+## 2026-10-01
+
+SF-MOPD 能力保持研究公开预印本。
+
+[SF-MOPD](https://arxiv.org/abs/2610.02324)

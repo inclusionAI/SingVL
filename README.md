@@ -1,0 +1,202 @@
+<div align="center">
+
+<img src="assets/images/singvl-logo.png" width="320" alt="SingVL">
+
+### General foundations. Unified expertise. Fast-slow assessment.
+
+**An efficient multimodal model that strengthens and unifies perception, reasoning, and cognition**
+
+**English** · [简体中文](README.zh-CN.md)
+
+[Papers](papers/README.md) · [Model weights](models/README.md) · [Datasets](datasets/README.md) · [Progress](CHANGELOG.md) · [Citation](CITATION.md)
+
+</div>
+
+---
+
+## What SingVL Brings
+
+**SingVL** strengthens and unifies specialist capabilities while preserving the general abilities of a vision-language model. It supports image question answering, document understanding and video analysis, as well as rule-guided fast-slow cooperative assessment. **Content safety is a principal application, not the only purpose of the model.**
+
+- **Stronger understanding**: improve perception, reasoning and cognition through specialist development, then consolidate the expertise into one foundation.
+- **Cooperative assessment**: emit a short judgment first; fast mode stops there, while slow mode continues with evidence and rule analysis in the same sequence.
+- **Adaptable applications**: extend the general construction with domain knowledge and adaptation, accounting for quality and inference budgets.
+
+> **Release status**: this repository collects public specialist papers, models and datasets. Unified **SingVL** weights and the full technical report are still in preparation. See the [model index](models/README.md) and [paper index](papers/README.md) for actual resources.
+
+## SingVL Overview
+
+[![SingVL overview: unified problem formulation, capability construction and rule-guided fast-slow application](assets/images/overview.png)](assets/images/overview.png)
+
+*Figure 1. A common multimodal interface, offline capability consolidation, and decision-first application. Teachers provide supervision only during training; one unified model handles inference.*
+
+## Three Capability Families, One Foundation
+
+Fine-grained perception progresses from **ZwZ**, which transfers regional supervision to full-image perception, to **[ZwZ2](https://arxiv.org/abs/2610.37037)**, which learns to connect evidence across regions. EvidenceConnect combines multi-region question synthesis with answer-consistency and region-ablation checks, followed by full-image RL without extra SFT. Its independently released 4B/9B/27B models and training data are listed below, not unified SingVL weights.
+
+[![SingVL capability map: perception, reasoning and cognition, with their specialist directions](assets/images/capability-map.png)](assets/images/capability-map.png)
+
+*Figure 2. Three capability families and eight specialist directions underpin understanding. Domain knowledge experts instantiate cognition in specific domains, rather than forming a fourth family.*
+
+| Family | Specialist directions | Purpose |
+| --- | --- | --- |
+| **Perception** | Fine-grained images, video, adversarial OCR, text-rich images | Recover details and connect spatial, structural and temporal evidence |
+| **Reasoning** | Jailbreak/intent understanding, instruction following | Interpret intent and apply the current conditions and exceptions |
+| **Cognition** | Domain knowledge injection and domain knowledge experts | Understand the facts, context and domain knowledge behind visible content |
+
+## From Specialists to Unified Capabilities
+
+**Specialist strengthening → expert-augmented SFT → MOPD → multidimensional evaluation and attribution.**
+
+[![Four-stage SingVL construction: specialist supervision, expert-augmented SFT, MOPD consolidation, and evaluation-driven iteration](assets/images/general-construction.png)](assets/images/general-construction.png)
+
+*Figure 3. General four-stage capability construction. Specialists provide examples and teacher supervision during training; the unified model handles inference.*
+
+Expert-augmented SFT establishes shared task behavior and narrows the gap between the base model and specialists. MOPD builds on that foundation, consolidating and improving capabilities through teacher supervision on the student's own trajectories. Evaluation checks both **specialist transfer and general-capability retention**, feeding observed failure patterns into the next iteration.
+
+The team's [SF-MOPD paper](https://arxiv.org/abs/2610.02324) studies capability preservation during multi-teacher training. See [methodological context](docs/BACKGROUND.md) for its relationship to external MOPD and the distinction between training-time slow/fast models and inference-time fast/slow reasoning.
+
+## One Foundation, Cooperative Fast and Slow Modes
+
+[![Rule-guided fast-slow cooperation: direct decisions and evidence analysis share model capabilities; RI-Mask supports parallel fast rule assessment](assets/images/fast-slow-assessment.png)](assets/images/fast-slow-assessment.png)
+
+*Figure 4. Both modes emit a short judgment first. Fast mode stops there; slow mode continues in the same sequence with evidence and rule analysis, without revising the judgment. RI-Mask supports fast multi-rule assessment only.*
+
+**Fast mode** stops after the short rule-level judgment; **slow mode** continues with evidence, conditions and exceptions in the same sequence. There is no second final verdict or inference-time router. RI-Mask shares the content prefix and isolates rule branches to reduce repeated content computation in fast assessment only; it does not accelerate slow continuation. Inference does not require calling the independent specialist models in turn.
+
+## Safety Adaptation: Four Stages to Six Functional Roles
+
+For content safety, the general construction adds **refusal calibration** and **safety-knowledge continual pre-training (CPT)**, while cognition is instantiated through safety-domain knowledge experts.
+
+[![SingVL safety adaptation: refusal calibration and safety-knowledge CPT extend specialist strengthening, SFT, MOPD and evaluation](assets/images/safety-adaptation.png)](assets/images/safety-adaptation.png)
+
+*Figure 5. Safety adaptation preserves the general construction. Six functional components do not mean six serial parameter updates.*
+
+Refusal calibration targets inappropriate refusal on legitimate analysis; safety-knowledge CPT expands domain context. Specialists can be developed independently, and evaluation produces measurements and update directions rather than a new checkpoint. The figure describes the construction, not measured results or release status for every model variant.
+
+## Evaluation System
+
+[![SingVL evaluation system: four benchmark categories, unified evaluation and evidence-driven attribution](assets/images/evaluation-system.png)](assets/images/evaluation-system.png)
+
+*Figure 6. Public general, public safety, in-house specialist, and in-house end-to-end assessment verify retention, safety generalization, specialist transfer and complete-task effectiveness.*
+
+Attribution reuses evaluation outputs to inspect decisive evidence and guide specialist, SFT or MOPD updates; it is not a fifth benchmark category. Held-out examples remain evaluation-only. This schematic includes no private results or case media. Figure numbers follow repository display order, not report numbering.
+
+## Research and Resources
+
+<!-- BEGIN GENERATED CATALOG -->
+
+Resource snapshot: 2026-11-04.
+
+| Resource | Publicly accessible | Pending release / link |
+| --- | --- | --- |
+| [Papers](papers/README.md) | 9 | 3 |
+| [Model weights](models/README.md) | 11 | 1 |
+| [Datasets](datasets/README.md) | 4 | 2 |
+
+Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; provisional pending manuscripts must not be added to the public-paper count.
+
+### Perception
+
+#### Fine-grained image perception
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [ZwZ](https://arxiv.org/abs/2602.11858) | Transfers region-level supervision to full-image perception.<br>[Published: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [Code](https://github.com/inclusionAI/Zooming-without-Zooming)<br>Models: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>Training data: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>Benchmarks: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
+| [ZwZ2](https://arxiv.org/abs/2610.37037) | Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.<br>[Public preprint](https://arxiv.org/abs/2610.37037) | [Code](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>Models: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>Training data: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
+| PerceptVLM | Connects evidence across multiple image regions. Its relationship to the public ZwZ2 preprint is unconfirmed; retained as a provisional manuscript, not an additional verified public paper.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | Public paper link pending |
+
+#### Video understanding
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [S2V](https://arxiv.org/abs/2608.20814) | Uses segment-grounded supervision for long-video understanding.<br>Submitted (not accepted): AAAI 2027 (team-confirmed) | Training data: S2V training data (S2V-10K) (Not released / pending) |
+| CTRL (research line) | Cross-frame aggregation and event localization; formal paper title pending.<br>In research (team-provided) | Title pending; not counted as a paper |
+
+#### Adversarial OCR
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [ArmorOCR](https://arxiv.org/abs/2608.20122) | Studies grounded recognition of visually perturbed text.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | [Code](https://github.com/ant-research/ArmorOCR)<br>Models: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>Benchmarks: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
+
+#### Text-rich image understanding
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| FineRich | Uses HTML-based synthesis for fine-grained text-rich image understanding.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | Public paper link pending |
+| ReflowDiff | Studies content comparison across document layouts.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | Public paper link pending |
+
+### Reasoning
+
+#### Jailbreak and intent understanding
+
+No standalone paper, model or dataset entry is listed for this direction yet.
+
+#### Instruction following
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [SingGuard](https://arxiv.org/abs/2606.22873) | Prior independent work on runtime policies and multimodal guardrails.<br>[Public preprint](https://arxiv.org/abs/2606.22873) | [Code](https://github.com/inclusionAI/SingGuard)<br>Models: [SingGuard-2b](https://huggingface.co/inclusionAI/SingGuard-2b), [SingGuard-4b](https://huggingface.co/inclusionAI/SingGuard-4b), [SingGuard-8b](https://huggingface.co/inclusionAI/SingGuard-8b)<br>Benchmarks: SingGuard-Bench (Not released / pending) |
+
+### Cognition
+
+#### Domain knowledge injection
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [RoCo-ACE](https://arxiv.org/abs/2607.24771) | Studies targeted knowledge acquisition with general-capability retention.<br>Accepted: EMNLP 2026 Main (team-confirmed) | No verified code, model or dataset link |
+
+#### Domain expertise in concrete applications
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [SingGuard](https://arxiv.org/abs/2606.22873) | Prior independent work on runtime policies and multimodal guardrails.<br>[Public preprint](https://arxiv.org/abs/2606.22873) | [Code](https://github.com/inclusionAI/SingGuard)<br>Models: [SingGuard-2b](https://huggingface.co/inclusionAI/SingGuard-2b), [SingGuard-4b](https://huggingface.co/inclusionAI/SingGuard-4b), [SingGuard-8b](https://huggingface.co/inclusionAI/SingGuard-8b)<br>Benchmarks: SingGuard-Bench (Not released / pending) |
+
+### Consolidation, Adaptation and Mechanistic Analysis
+
+These research tracks support capability unification and application; they are not additional capability families.
+
+#### Capability unification
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [SF-MOPD](https://arxiv.org/abs/2610.02324) | Studies capability preservation during multi-teacher distillation.<br>[Public preprint](https://arxiv.org/abs/2610.02324) | No verified code, model or dataset link |
+
+#### Safety adaptation
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [LoMC](https://arxiv.org/abs/2606.13709) | Studies localized parameter interventions for refusal behavior.<br>Submitted (not accepted): ICLR 2027 (team-confirmed) | No verified code, model or dataset link |
+
+#### Mechanistic analysis
+
+| Research outcome | Focus and status | Related resources |
+| --- | --- | --- |
+| [Causal Probing](https://arxiv.org/abs/2605.05593) | Probes internal visual representations and their relationship to reasoning.<br>[Accepted: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | No verified code, model or dataset link |
+
+<!-- END GENERATED CATALOG -->
+
+## Progress
+
+[Progress](CHANGELOG.md) records resource updates and research milestones. Continuing work focuses on specialist transfer, general-capability retention, evidence grounding, and broader domain evaluation.
+
+## Status and Release Notes
+
+<details>
+<summary>Publication status, model availability, and usage boundaries</summary>
+
+Venue states marked **team-confirmed** preserve first-hand team information; external pages have not yet reflected them. Disclosure and anonymous-review requirements must be checked before publication. Submission is not acceptance. The three link-pending manuscripts and the CTRL research line retain explicit status labels within their specialist groups and are excluded from the eight publicly accessible papers.
+
+The available weights are independent specialist releases, not a unified SingVL release or a count of expert directions. Unified weights are pending, and the full technical report remains in preparation. Paper access does not imply released code or data. See the [status policy](docs/PUBLICATION_POLICY.md).
+
+Six functional components do not mean six serial parameter updates; evaluation produces measurements, not a new checkpoint. Both modes begin with a short judgment: fast stops, while slow continues with evidence and rule analysis in the same sequence. Method publication does not establish adoption in every checkpoint, calibrated probabilities, or completed factuality validation.
+
+Private business data, internal scores, and unapproved examples are excluded. Specialist results are not unified-model performance, and development priorities do not promise release dates.
+
+</details>
+
+## Citation, License, and Contributions
+
+Cite the underlying work using [CITATION.md](CITATION.md) and [BibTeX](papers/references.bib). The formal unified-report citation is pending.
+
+Models and datasets retain their upstream terms; no blanket license is assigned to them or to unreleased SingVL assets. See [license policy](LICENSE_POLICY.md), [contribution guidance](CONTRIBUTING.md), [maintenance](docs/MAINTENANCE.md), and [release checks](docs/RELEASE.md).

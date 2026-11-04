@@ -1,0 +1,33 @@
+# Progress
+
+<!-- Generated from data/catalog.json; not a software release history. -->
+
+## 2026-11-04
+
+Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; this is a team-confirmed performance claim, not an independent replication. These specialist releases do not release the unified SingVL foundation.
+
+[ZwZ2](https://arxiv.org/abs/2610.37037)
+
+[ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B)
+
+[ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B)
+
+[ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)
+
+[ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA)
+
+## 2026-10-27
+
+ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.
+
+[ZwZ2](https://arxiv.org/abs/2610.37037)
+
+## 2026-10-09
+
+Prepared a bilingual outcome index, including team-confirmed publication states and manuscripts awaiting public links; retained eight publicly accessible papers.
+
+## 2026-10-01
+
+SF-MOPD became available as a public preprint on capability preservation.
+
+[SF-MOPD](https://arxiv.org/abs/2610.02324)

@@ -1,0 +1,367 @@
+"""Offline regression tests for public metadata and release boundaries."""
+
+import copy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import catalog
+import release_check
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.data = copy.deepcopy(catalog.load())
+
+    def test_catalog_and_counts(self):
+        self.assertEqual(catalog.counts(self.data), {
+            "papers": {"open": 9, "pending": 3}, "models": {"open": 11, "pending": 1},
+            "datasets": {"open": 4, "pending": 2}})
+
+    def test_generated_files_match(self):
+        first = catalog.render(self.data)
+        self.assertEqual(first, catalog.render(self.data))
+        for name, content in first.items():
+            self.assertEqual(content, (catalog.ROOT / name).read_text(encoding="utf-8"), name)
+
+    def test_research_is_grouped_by_capability_and_direction(self):
+        for lang in catalog.LANGS:
+            for level, text in ((3, catalog.homepage(self.data, lang)),
+                                (2, catalog.index(self.data, "papers", lang))):
+                for capability in self.data["capabilities"]:
+                    heading = "#" * level + " " + capability[lang] + "\n"
+                    self.assertIn(heading, text)
+                    for direction in self.data["directions"]:
+                        if direction["capability"] == capability["id"]:
+                            subheading = "#" * (level + 1) + " " + direction[lang] + "\n"
+                            self.assertGreater(text.index(subheading), text.index(heading))
+
+    def test_related_assets_stay_in_their_specialist_group(self):
+        text = catalog.homepage(self.data, "zh")
+
+        def group(heading):
+            return text.split("#### " + heading + "\n", 1)[1].split("\n###", 1)[0]
+
+        fine_grained = group("细粒度图像感知")
+        for name in ("ZwZ", "ZwZ2", "PerceptVLM", "ZwZ-2B", "ZwZ-4B", "ZwZ-7B", "ZwZ-8B", "ZoomBench", "ZwZ-RL-VQA",
+                     "ZwZ2-4B", "ZwZ2-9B", "ZwZ2-27B", "ZwZ2-RL-VQA"):
+            self.assertIn(name, fine_grained)
+        ocr = group("对抗 OCR 理解")
+        for url in ("https://arxiv.org/abs/2608.20122", "https://github.com/ant-research/ArmorOCR",
+                    "https://huggingface.co/inclusionAI/ArmorOCR", "https://huggingface.co/datasets/inclusionAI/advspot-public"):
+            self.assertIn(url, ocr)
+        self.assertNotIn("RoCo-ACE", ocr)
+        self.assertNotIn("ZoomBench", ocr)
+        self.assertIn("RoCo-ACE", group("垂类知识注入"))
+        self.assertIn("SingGuard", group("指令遵循"))
+        self.assertIn("SingGuard", group("具体应用中的领域专家"))
+
+    def test_pending_work_stays_with_its_direction(self):
+        text = catalog.homepage(self.data, "zh")
+        rich_text = text.split("#### 富文本理解\n", 1)[1].split("\n###", 1)[0]
+        for name in ("FineRich", "ReflowDiff"):
+            self.assertIn(name, rich_text)
+        self.assertEqual(rich_text.count("论文公开链接待补"), 2)
+        self.assertIn("论文已投稿（非录用）: ICLR 2027（团队确认）", rich_text)
+        video = text.split("#### 视频理解\n", 1)[1].split("\n###", 1)[0]
+        self.assertIn("S2V", video)
+        self.assertIn("CTRL（研究线）", video)
+        self.assertIn("题名待定，不计论文数", video)
+        self.assertIn("S2V training data (S2V-10K) (待开放)", video)
+
+    def test_cross_cutting_work_is_not_a_fourth_capability(self):
+        text = catalog.homepage(self.data, "zh")
+        specialists, supporting = text.split("### 合训、适配与机制分析\n")
+        for name in ("SF-MOPD", "LoMC", "Causal Probing"):
+            self.assertNotIn(name, specialists)
+            self.assertIn(name, supporting)
+        for lang in catalog.LANGS:
+            rendered = catalog.homepage(self.data, lang)
+            for paper in self.data["papers"]:
+                self.assertIn(paper["name"], rendered)
+                if paper["url"]:
+                    self.assertIn(paper["url"], rendered)
+
+    def test_concrete_direction_is_required_for_specialist_work(self):
+        for kind in ("papers", "research_lines"):
+            with self.subTest(kind=kind):
+                data = copy.deepcopy(self.data)
+                data[kind][0]["directions"] = []
+                with self.assertRaises(ValueError):
+                    catalog.validate(data)
+
+    def test_no_fourth_capability(self):
+        self.data["capabilities"].append({"id": "business", "en": "Business", "zh": "Business"})
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_domain_experts_remain_cognition(self):
+        self.data["directions"][-1]["capability"] = "reasoning"
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_duplicate_id_and_url(self):
+        for field in ("id", "url"):
+            data = copy.deepcopy(self.data)
+            data["models"][1][field] = data["models"][0][field]
+            with self.assertRaises(ValueError):
+                catalog.validate(data)
+
+    def test_open_needs_access(self):
+        self.data["models"][-1]["availability"] = "open"
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_pending_must_not_imply_download_or_license(self):
+        for field, value in (("url", "https://huggingface.co/inclusionAI/SingVL"), ("license", "Apache-2.0")):
+            data = copy.deepcopy(self.data)
+            data["models"][-1][field] = value
+            with self.assertRaises(ValueError):
+                catalog.validate(data)
+
+    def test_venue_needs_primary_source(self):
+        self.data["papers"][0]["publication"]["source"] = None
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_team_confirmed_publication_states(self):
+        papers = {p["id"]: p for p in self.data["papers"]}
+        expected = {"roco-ace": ("accepted", "EMNLP 2026 Main"), "s2v": ("submitted", "AAAI 2027")}
+        expected.update({key: ("submitted", "ICLR 2027") for key in ("armorocr", "lomc", "perceptvlm", "finerich", "reflowdiff")})
+        for key, state_venue in expected.items():
+            publication = papers[key]["publication"]
+            self.assertEqual((publication["state"], publication["venue"]), state_venue)
+            self.assertEqual(publication["source_type"], "team_confirmed")
+            self.assertIsNone(publication["source"])
+            self.assertTrue(publication["release_review_required"])
+
+    def test_pending_manuscripts_visible_but_not_public_citations(self):
+        generated = catalog.render(self.data)
+        for name in ("README.md", "README.zh-CN.md", "papers/README.md", "papers/README.zh-CN.md"):
+            for key in ("PerceptVLM", "FineRich", "ReflowDiff", "CTRL"):
+                self.assertIn(key, generated[name])
+        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 9)
+        self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
+        self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")
+
+    def test_team_confirmation_does_not_invent_public_proof(self):
+        item = next(p for p in self.data["papers"] if p["id"] == "roco-ace")
+        item["publication"]["source"] = item["url"]
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_external_mopd_is_not_team_outcome(self):
+        item = self.data["papers"][-1]
+        item["arxiv"] = "2606.30406"
+        item["url"] = "https://arxiv.org/abs/2606.30406"
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_sf_mopd_identity(self):
+        item = next(p for p in self.data["papers"] if p["id"] == "sf-mopd")
+        self.assertEqual(item["arxiv"], "2610.02324")
+        self.assertEqual(item["authors"], ["Xiaofei Yin", "Tong Chu", "Jiyuan Fu", "Jun Lan", "Shuheng Zhou", "Huijia Zhu"])
+
+    def test_zwz2_public_identity_and_provisional_relationship(self):
+        papers = {p["id"]: p for p in self.data["papers"]}
+        paper = papers["zwz2"]
+        self.assertEqual(paper["arxiv"], "2610.37037")
+        self.assertEqual(paper["directions"], ["fine-grained"])
+        self.assertEqual(paper["track"], "specialist")
+        self.assertEqual(paper["publication"]["state"], "preprint")
+        self.assertIsNone(paper["publication"]["venue"])
+        self.assertEqual(paper["publication"]["source_type"], "public")
+        self.assertNotEqual(papers["zwz"]["arxiv"], paper["arxiv"])
+        self.assertEqual(papers["perceptvlm"]["availability"], "pending")
+        self.assertIn("unconfirmed", papers["perceptvlm"]["summary"]["en"])
+        bib = catalog.render(self.data)["papers/references.bib"]
+        self.assertEqual(bib.count("eprint = {2610.37037}"), 1)
+        self.assertNotIn("singvl_perceptvlm", bib)
+
+    def test_zwz2_assets_use_individual_access_points(self):
+        for kind, names, prefix in (
+                ("models", {"ZwZ2-4B", "ZwZ2-9B", "ZwZ2-27B"}, "https://huggingface.co/inclusionAI/"),
+                ("datasets", {"ZwZ2-RL-VQA"}, "https://huggingface.co/datasets/inclusionAI/")):
+            assets = [x for x in self.data[kind] if x["paper"] == "zwz2"]
+            self.assertEqual({x["name"] for x in assets}, names)
+            for asset in assets:
+                self.assertEqual(asset["url"], prefix + asset["name"])
+                self.assertEqual(asset["availability"], "open")
+                self.assertEqual(asset["track"], "specialist")
+                self.assertIsNone(asset["license"])
+        unified = next(x for x in self.data["models"] if x["id"] == "singvl-unified")
+        self.assertEqual(unified["availability"], "pending")
+        self.assertIsNone(unified["url"])
+
+    def test_zwz2_progress_distinguishes_provenance_and_review_date(self):
+        event = next(x for x in self.data["progress"] if "zwz2-4b" in x["resources"])
+        self.assertEqual(event["date"], "2026-11-04")
+        self.assertIn("not an asserted first-release date", event["en"])
+        self.assertIn("team-confirmed performance claim", event["en"])
+        for lang in catalog.LANGS:
+            text = catalog.homepage(self.data, lang)
+            self.assertIn("身份待核实稿件不得与公开论文数相加" if lang == "zh" else
+                          "provisional pending manuscripts must not be added", text)
+
+    def test_no_unknown_or_internal_fields(self):
+        self.data["papers"][0]["internal_source"] = "local-only"
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_bad_urls_rejected(self):
+        for url in ("http://github.com/inclusionAI/SingGuard", "https://github.com.evil.example/x",
+                    "https://github.com/x?token=secret", "https://user:pass@github.com/x"):
+            with self.assertRaises(ValueError):
+                catalog.public_url(url)
+
+    def test_missing_paper_and_progress_reference(self):
+        self.data["datasets"][0]["paper"] = "absent"
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+        self.data = copy.deepcopy(catalog.load())
+        self.data["progress"][0]["resources"] = ["absent"]
+        with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_markdown_marker_contract(self):
+        with self.assertRaises(ValueError):
+            catalog.replace_block("missing markers", "content")
+        text = f"before\n{catalog.BEGIN}\nold\n{catalog.END}\nafter"
+        self.assertTrue(catalog.replace_block(text, "new").endswith("after"))
+
+
+class ReleaseTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (catalog.ROOT / ".local").mkdir(exist_ok=True)
+
+    def test_scanner_blocks_sensitive_content_and_media(self):
+        specimens = ["https://" + "ata.atatech" + ".org/articles/1",
+                     "/" + "Users/owner/private", "data:" + "image/png;base64," + "xyz",
+                     b"\x00binary", b"\xff\xfe"]
+        for value in specimens:
+            content = value if isinstance(value, bytes) else value.encode()
+            self.assertTrue(release_check.content_errors("sample", content))
+
+    def test_clean_public_text(self):
+        self.assertFalse(release_check.content_errors("README.md", b"SingVL public resource index"))
+
+    def test_registered_readme_images(self):
+        allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
+        media = release_check.load_media(catalog.ROOT, allowed)
+        self.assertEqual(len(media), 7)
+        for name, record in media.items():
+            content = (catalog.ROOT / name).read_bytes()
+            self.assertFalse(release_check.image_errors(name, content, record))
+            self.assertTrue(release_check.image_errors(name, content + b"unexpected", record))
+            invalid = dict(record, width=record["width"] + 1)
+            self.assertTrue(release_check.image_errors(name, content, invalid))
+
+    def test_images_remain_fail_closed(self):
+        allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
+        media = release_check.load_media(catalog.ROOT, allowed)
+        name = "assets/images/singvl-logo.png"
+        content = (catalog.ROOT / name).read_bytes()
+        self.assertTrue(release_check.content_errors("unregistered.png", content, media))
+        path = catalog.ROOT / "README.md"
+        for text in ('![unregistered](unregistered.png)', '<img src="unregistered.png">',
+                     '<img src="https://example.com/unreviewed.png">'):
+            self.assertTrue(release_check.reference_errors(catalog.ROOT, path, text, allowed, media))
+
+    def test_bilingual_homepage_media_and_order(self):
+        for name, heading in (("README.zh-CN.md", "## 研究成果与资源"),
+                              ("README.md", "## Research and Resources")):
+            text = (catalog.ROOT / name).read_text()
+            for asset in ("singvl-logo", "capability-map", "general-construction", "fast-slow-assessment", "safety-adaptation"):
+                self.assertIn("assets/images/" + asset + ".png", text)
+            self.assertLess(text.index("general-construction.png"), text.index(heading))
+            self.assertEqual(text.count("<details>"), text.count("</details>"))
+            self.assertEqual(text.count(catalog.BEGIN), 1)
+            self.assertEqual(text.count(catalog.END), 1)
+
+    def test_report_figure_provenance_and_display_sequence(self):
+        expected = [
+            ("overview", 1, "3b2cfc244afd95797f5a1d342ae65922ca698dece4215b4c019d7fc9069571d9"),
+            ("capability-map", 3, "d753d9ee61561ad16b3a5634370e5132559d6a13dada8c427b51f43d088a9a55"),
+            ("general-construction", 4, "9e887f6fc6d6d0c3fcba49ac1916ae485a044c71bfe20bd4bc2d3846e3d3c097"),
+            ("fast-slow-assessment", 2, "d5a0fc354093a0e9d30c98439b40416242485248df934599bc42441e844cedc9"),
+            ("safety-adaptation", 5, "26ea03000c699d7a19d882ef3e8a7138b0ea9bbacaa864074321ea2048de2365"),
+            ("evaluation-system", 6, "de563994303d4dbdd42d951c2028321d1f8fa084baa36d795a107ae9b244ef70"),
+        ]
+        allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
+        media = release_check.load_media(catalog.ROOT, allowed)
+        self.assertEqual(len(media), 7)
+        for slug, figure, checksum in expected:
+            record = media[f"assets/images/{slug}.png"]
+            self.assertEqual(record["sha256"], checksum)
+            self.assertEqual(record["provenance"]["source_png_sha256"], checksum)
+            self.assertEqual(record["provenance"]["report_figure"], figure)
+            self.assertEqual(record["provenance"]["approved_on"], "2026-10-24")
+        for name in ("README.md", "README.zh-CN.md"):
+            text = (catalog.ROOT / name).read_text()
+            positions = [text.index(f"assets/images/{slug}.png") for slug, _, _ in expected]
+            self.assertEqual(positions, sorted(positions))
+            self.assertFalse(release_check.reference_errors(catalog.ROOT, catalog.ROOT / name,
+                                                          text, allowed, media))
+            self.assertNotIn("ARENA", text)
+            self.assertNotIn("f5_cases", text)
+
+    def test_decision_first_and_four_category_captions(self):
+        english = (catalog.ROOT / "README.md").read_text()
+        chinese = (catalog.ROOT / "README.zh-CN.md").read_text()
+        for phrase in ("Both modes emit a short judgment first", "Fast mode stops there",
+                       "slow mode continues in the same sequence", "fast multi-rule assessment only",
+                       "no second final verdict or inference-time router", "not a fifth benchmark category"):
+            self.assertIn(phrase, english)
+        for phrase in ("两种模式统一先输出短判断", "快模式到此停止", "慢模式在同一序列继续",
+                       "RI-Mask 仅用于多规则快判", "不增加第二最终判决或推理期路由器", "不是第五类评测"):
+            self.assertIn(phrase, chinese)
+        self.assertNotIn("without requiring a serial invocation", english)
+        self.assertNotIn("不要求每次先快后慢", chinese)
+        self.assertIn("Public general, public safety, in-house specialist, and in-house end-to-end", english)
+        self.assertIn("公开通用、公开安全、内部专精能力、内部端到端审核", chinese)
+
+    def test_approval_is_fail_closed(self):
+        # Temporary artifacts remain inside the explicitly authorized repository.
+        with tempfile.TemporaryDirectory(dir=catalog.ROOT / ".local") as directory:
+            root = Path(directory)
+            self.assertTrue(release_check.approval_errors(root, "digest"))
+            (root / ".local").mkdir()
+            review = {key: True for key in ("content_review", "resource_rights_review", "repository_license_review", "destination_review", "user_publish_authorization")}
+            review.update(destination="approved-destination", manifest_sha256="old")
+            (root / ".local/release-approval.json").write_text(json.dumps(review))
+            self.assertTrue(release_check.approval_errors(root, "new"))
+            self.assertFalse(release_check.approval_errors(root, "old"))
+
+    def test_current_worktree_and_ignored_materials(self):
+        errors, names = release_check.audit()
+        self.assertFalse(errors, errors)
+        self.assertNotIn("docs/REPO_PLAN.md", names)
+        self.assertNotIn(".local/review_inventory.json", names)
+        result = subprocess.run(["git", "-C", str(catalog.ROOT), "check-ignore", "-q", ".local/review_inventory.json"])
+        self.assertEqual(result.returncode, 0)
+
+    def test_public_only_checkout_and_unexpected_file(self):
+        with tempfile.TemporaryDirectory(dir=catalog.ROOT / ".local") as directory:
+            root = Path(directory)
+            manifest = json.loads((catalog.ROOT / "public-files.json").read_text())
+            for name in manifest:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(catalog.ROOT / name, target)
+            subprocess.run(["git", "init", "-q", "-b", "main", str(root)], check=True)
+            errors, _ = release_check.audit(root)
+            self.assertFalse(errors, errors)
+            self.assertFalse((root / ".local/review_inventory.json").exists())
+            (root / "unexpected.txt").write_text("Unreviewed fixture")
+            errors, _ = release_check.audit(root)
+            self.assertTrue(any("Not on publication allowlist" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

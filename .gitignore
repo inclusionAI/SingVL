@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.local/
+outputs/
+artifacts/
+review_runs/
+docs/REPO_PLAN.md
+docs/HANDOFF.md

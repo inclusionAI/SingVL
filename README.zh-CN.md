@@ -1,0 +1,202 @@
+<div align="center">
+
+<img src="assets/images/singvl-logo.png" width="320" alt="SingVL">
+
+### 通用本领打底 · 多类专长合一 · 研判快慢有方
+
+**一款强化并统一感知、推理、认知专长的高效多模态大模型**
+
+[English](README.md) · **简体中文**
+
+[研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md) · [最新进展](CHANGELOG.zh-CN.md) · [引用](CITATION.md)
+
+</div>
+
+---
+
+## SingVL 能做什么
+
+**SingVL** 在保持通用视觉语言模型能力的前提下，强化并统一多类专精能力。它既服务于图像问答、文档理解和视频分析，也能依据给定规则开展快慢协同研判。**内容安全是重点落地场景，而不是模型能力的唯一用途。**
+
+- **把理解能力练强**：围绕感知、推理、认知逐个攻坚，再把专家专长汇入统一基座。
+- **让判断快慢有方**：统一先输出短判断，快模式到此停止，慢模式在同一序列继续证据与规则分析。
+- **让能力进入应用**：沿用通用构建路线，按领域补充知识与适配，兼顾质量与推理预算。
+
+> **开放进展**：本仓库汇总已公开的专项论文、模型与数据集。统一 **SingVL** 权重与完整 Technical Report 仍在准备中，具体资源入口见[模型列表](models/README.zh-CN.md)与[研究论文](papers/README.zh-CN.md)。
+
+## SingVL 整体框架
+
+[![SingVL 总览：统一问题定义、统一能力构建与规则驱动快慢协同应用](assets/images/overview.png)](assets/images/overview.png)
+
+*图 1 · 统一多模态接口、离线能力整合与决策优先应用。教师仅在训练期提供监督，统一模型承担推理。*
+
+## 三大能力，一套基座
+
+细粒度感知沿 **ZwZ → [ZwZ2](https://arxiv.org/abs/2610.37037)** 从“看清局部细节”推进到“连接多区域证据”。EvidenceConnect 合成多区域问题，经答案一致性与区域消融核验后，直接以全图 RL 训练，无需额外 SFT。已独立开放的 4B/9B/27B 模型及训练数据见下方资源索引，不代表统一 SingVL 权重已发布。
+
+[![SingVL 能力体系：感知、推理、认知三大类及其专家方向](assets/images/capability-map.png)](assets/images/capability-map.png)
+
+*图 2 · 三类能力、八个专家方向共同构成理解基础；领域知识专家是认知能力在具体垂类中的体现，不另设第四类。*
+
+| 能力 | 专项方向 | 解决的问题 |
+| --- | --- | --- |
+| **感知** | 细粒度图像、视频、对抗 OCR、富文本理解 | 把局部细节看清，把空间、结构与时序证据关联起来 |
+| **推理** | 越狱攻击与意图理解、指令遵循 | 辨清真实意图，按当前条件和例外执行判断 |
+| **认知** | 垂类知识注入、领域知识专家 | 不只识别内容，还能理解背后的事实、语境与领域知识 |
+
+## 从专家专长到统一能力
+
+**专家能力强化 → 专家增强 SFT → MOPD 合训 → 多维度评测与归因。**
+
+[![SingVL 四阶段构建：独立专家提供监督，经专家增强 SFT 与 MOPD 汇入统一模型，再由评测归因推动迭代](assets/images/general-construction.png)](assets/images/general-construction.png)
+
+*图 3 · 通用四阶段能力建设。专家在训练期提供样本与教师监督，统一模型承担推理。*
+
+专家增强 SFT 打底，建立共享任务行为并缩小基座与专家的差距；MOPD 拔高，在学生自身生成轨迹上吸收教师监督，整合并提升能力。评测同时检查**专精能力迁移与通用能力保持**，将失败模式反馈到下一轮能力建设。
+
+团队的 [SF-MOPD 论文](https://arxiv.org/abs/2610.02324)研究多教师训练中的能力保持。它与外部 MOPD 的关系，以及训练期快慢模型与推理期快慢思考的区别，见[方法背景说明](docs/BACKGROUND.md)。
+
+## 同一基座，快慢协同
+
+[![规则驱动的快慢协同研判：快速判断与证据分析共享模型能力，RI-Mask 支持快思考多规则并行](assets/images/fast-slow-assessment.png)](assets/images/fast-slow-assessment.png)
+
+*图 4 · 两种模式统一先输出短判断：快模式到此停止，慢模式在同一序列继续证据与规则分析，不修改先前判断；RI-Mask 仅用于多规则快判。*
+
+**快思考**在短规则判断后停止；**慢思考**在同一序列继续分析证据、条件与例外，不增加第二最终判决或推理期路由器。RI-Mask 共享内容前缀、隔离规则分支，仅减少多规则快判中对同一内容的重复计算，不用于慢模式续写加速。推理时不需要逐个调用独立专家模型。
+
+## 安全场景拓展：从通用四阶段到六个功能环节
+
+面向内容安全，在通用构建路线中增加**拒答校准**与**安全知识持续预训练（CPT）**，并将认知专家具体化为安全领域知识专家。
+
+[![SingVL 安全场景扩展：增加拒答校准与安全知识 CPT，保留专家强化、SFT、MOPD 和评测闭环](assets/images/safety-adaptation.png)](assets/images/safety-adaptation.png)
+
+*图 5 · 安全领域适配保留通用构建主线；六个功能环节不等于六次串行参数更新。*
+
+拒答校准关注合法分析任务中的不当拒答，安全知识 CPT 补充领域背景。专家仍可独立建设，评测提供结果与改进方向，不产生新的训练检查点。该图表示技术路线，不替代每个模型版本的实测与发布说明。
+
+## 四类评测验证
+
+[![SingVL 评测系统：四类评测覆盖、统一评测与证据驱动归因](assets/images/evaluation-system.png)](assets/images/evaluation-system.png)
+
+*图 6 · 公开通用、公开安全、内部专精能力、内部端到端审核四类评测，分别验证通用保持、安全泛化、专长迁移与完整任务效果。*
+
+归因复用评测输出，核查关键证据并指导专家、SFT 或 MOPD 更新，不是第五类评测；留出样本仅用于评测。框图不含私有结果或案例媒体。图号按仓库展示顺序编排，不对应报告图号。
+
+## 研究成果与资源
+
+<!-- BEGIN GENERATED CATALOG -->
+
+资源核对日期：2026-11-04。
+
+| 资源 | 已有公开入口 | 待开放 / 链接待补 |
+| --- | --- | --- |
+| [研究论文](papers/README.zh-CN.md) | 9 | 3 |
+| [模型权重](models/README.zh-CN.md) | 11 | 1 |
+| [数据集](datasets/README.zh-CN.md) | 4 | 2 |
+
+按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，身份待核实稿件不得与公开论文数相加。
+
+### 感知
+
+#### 细粒度图像感知
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [ZwZ](https://arxiv.org/abs/2602.11858) | 将局部区域监督迁移为全图细粒度感知能力。<br>[已发表: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming)<br>模型: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>训练数据: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>评测集: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
+| [ZwZ2](https://arxiv.org/abs/2610.37037) | 沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。<br>[公开预印本](https://arxiv.org/abs/2610.37037) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>模型: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>训练数据: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
+| PerceptVLM | 从局部细节识别拓展到多区域证据连接。与公开 ZwZ2 预印本的稿件关系未确认，暂保留待核实稿件身份，不作为额外已核实公开论文。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 论文公开链接待补 |
+
+#### 视频理解
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [S2V](https://arxiv.org/abs/2608.20814) | 以片段级监督支持长视频中的局部证据理解。<br>论文已投稿（非录用）: AAAI 2027（团队确认） | 训练数据: S2V training data (S2V-10K) (待开放) |
+| CTRL（研究线） | 跨帧聚合与事件时间定位；正式论文题名待定。<br>研究中（团队材料提供） | 题名待定，不计论文数 |
+
+#### 对抗 OCR 理解
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [ArmorOCR](https://arxiv.org/abs/2608.20122) | 研究受扰视觉文字的定位与识别。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | [代码](https://github.com/ant-research/ArmorOCR)<br>模型: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>评测集: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
+
+#### 富文本理解
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| FineRich | 通过 HTML 合成研究细粒度富文本图像理解。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 论文公开链接待补 |
+| ReflowDiff | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 论文公开链接待补 |
+
+### 推理
+
+#### 越狱攻击与意图理解
+
+当前目录尚无该专项的独立论文、模型或数据集入口。
+
+#### 指令遵循
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [SingGuard](https://arxiv.org/abs/2606.22873) | 运行时规则与多模态安全研判的前序独立成果。<br>[公开预印本](https://arxiv.org/abs/2606.22873) | [代码](https://github.com/inclusionAI/SingGuard)<br>模型: [SingGuard-2b](https://huggingface.co/inclusionAI/SingGuard-2b), [SingGuard-4b](https://huggingface.co/inclusionAI/SingGuard-4b), [SingGuard-8b](https://huggingface.co/inclusionAI/SingGuard-8b)<br>评测集: SingGuard-Bench (待开放) |
+
+### 认知
+
+#### 垂类知识注入
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [RoCo-ACE](https://arxiv.org/abs/2607.24771) | 研究定向知识获取与通用能力保持。<br>已录用: EMNLP 2026 Main（团队确认） | 暂无已核实的代码、模型或数据集入口 |
+
+#### 具体应用中的领域专家
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [SingGuard](https://arxiv.org/abs/2606.22873) | 运行时规则与多模态安全研判的前序独立成果。<br>[公开预印本](https://arxiv.org/abs/2606.22873) | [代码](https://github.com/inclusionAI/SingGuard)<br>模型: [SingGuard-2b](https://huggingface.co/inclusionAI/SingGuard-2b), [SingGuard-4b](https://huggingface.co/inclusionAI/SingGuard-4b), [SingGuard-8b](https://huggingface.co/inclusionAI/SingGuard-8b)<br>评测集: SingGuard-Bench (待开放) |
+
+### 合训、适配与机制分析
+
+以下是支撑能力统一与应用的研究路线，不另设能力大类。
+
+#### 能力统一构建
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [SF-MOPD](https://arxiv.org/abs/2610.02324) | 研究多教师蒸馏中的能力保持。<br>[公开预印本](https://arxiv.org/abs/2610.02324) | 暂无已核实的代码、模型或数据集入口 |
+
+#### 安全场景扩展
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [LoMC](https://arxiv.org/abs/2606.13709) | 研究局部参数干预与拒答行为。<br>论文已投稿（非录用）: ICLR 2027（团队确认） | 暂无已核实的代码、模型或数据集入口 |
+
+#### 机制分析
+
+| 研究成果 | 研究重点与状态 | 相关资源 |
+| --- | --- | --- |
+| [Causal Probing](https://arxiv.org/abs/2605.05593) | 分析内部视觉表征及其与推理的关系。<br>[已录用: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | 暂无已核实的代码、模型或数据集入口 |
+
+<!-- END GENERATED CATALOG -->
+
+## 进展
+
+[进展记录](CHANGELOG.zh-CN.md)整理资源更新与研究节点。当前持续推进专项能力迁移、通用能力保持、证据忠实度与更广泛的领域评测。
+
+## 状态与开放说明
+
+<details>
+<summary>论文状态、模型开放与使用边界</summary>
+
+标注**团队确认**的会议状态来自团队一手信息，外部页面尚未同步；发布前核验披露与匿名评审要求。投稿不等于录用。三篇链接待补稿件与 CTRL 研究线在各自专项下标明状态，不计入八篇已有公开入口的论文。
+
+已开放权重均为独立专项成果，不代表统一 SingVL 已开放，也不是专家方向的数量。统一权重待开放，完整技术报告仍在准备；论文可读不等于代码或数据已开放，详见[状态规范](docs/PUBLICATION_POLICY.md)。
+
+六个功能环节不是六次串行参数更新，评测不产生新的训练检查点。两种模式均先输出短判断，快模式停止，慢模式在同一序列继续证据与规则分析；方法公开不代表每个检查点均已采用，也不自动证明概率校准或事实性验证完成。
+
+内部业务数据、私有分数及未获准案例不进入本仓库。专项成果不代替统一模型成绩，研究方向不构成发布时间承诺。
+
+</details>
+
+## 引用、许可与贡献
+
+通过[引用说明](CITATION.md)与 [BibTeX](papers/references.bib)引用具体原始工作，统一报告的正式引用待公布。
+
+模型与数据集保留各自上游条款，不统一授权，也不为未开放 SingVL 资产预设许可。参见[许可说明](LICENSE_POLICY.md)、[贡献说明](CONTRIBUTING.md)、[维护流程](docs/MAINTENANCE.md)与[发布检查](docs/RELEASE.md)。
