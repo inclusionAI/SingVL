@@ -20,8 +20,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 9, "pending": 2}, "models": {"open": 11, "pending": 1},
-            "datasets": {"open": 4, "pending": 2}})
+            "papers": {"open": 10, "pending": 3}, "models": {"open": 13, "pending": 1},
+            "datasets": {"open": 6, "pending": 2}})
 
     def test_generated_files_match(self):
         first = catalog.render(self.data)
@@ -49,7 +49,8 @@ class CatalogTests(unittest.TestCase):
 
         fine_grained = group("细粒度图像感知")
         for name in ("ZwZ", "ZwZ2", "ZwZ-2B", "ZwZ-4B", "ZwZ-7B", "ZwZ-8B", "ZoomBench", "ZwZ-RL-VQA",
-                     "ZwZ2-4B", "ZwZ2-9B", "ZwZ2-27B", "ZwZ2-RL-VQA"):
+                     "ZwZ2-4B", "ZwZ2-9B", "ZwZ2-27B", "ZwZ2-RL-VQA",
+                     "ZoomGain-4B", "ZoomGain-9B", "ZoomGain-RL-Data", "ZoomGainBench", "CaptionOPD"):
             self.assertIn(name, fine_grained)
         ocr = group("对抗 OCR 理解")
         for url in ("https://arxiv.org/abs/2608.20122", "https://github.com/ant-research/ArmorOCR",
@@ -133,6 +134,7 @@ class CatalogTests(unittest.TestCase):
     def test_team_confirmed_publication_states(self):
         papers = {p["id"]: p for p in self.data["papers"]}
         expected = {"roco-ace": ("accepted", "EMNLP 2026 Main"), "s2v": ("submitted", "AAAI 2027")}
+        expected["captionopd"] = ("submitted", "CVPR 2027")
         expected.update({key: ("submitted", "ICLR 2027") for key in ("armorocr", "lomc", "zwz2", "finerich", "reflowdiff")})
         for key, state_venue in expected.items():
             publication = papers[key]["publication"]
@@ -149,8 +151,8 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("PerceptVLM", generated[name])
             self.assertNotIn("（团队确认）", generated[name])
             self.assertNotIn("team-confirmed", generated[name].lower())
-        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 9, "pending": 2})
-        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 9)
+        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 10, "pending": 3})
+        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 10)
         self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
         self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")
 
@@ -236,6 +238,43 @@ class CatalogTests(unittest.TestCase):
             text = catalog.homepage(self.data, lang)
             self.assertIn("链接待补稿件不计入公开论文数" if lang == "zh" else
                           "link-pending manuscripts are excluded", text)
+
+    def test_zoomgain_counts_individual_specialist_releases_only(self):
+        paper = next(p for p in self.data["papers"] if p["id"] == "zoomgain")
+        self.assertEqual(paper["directions"], ["fine-grained"])
+        self.assertEqual(paper["publication"]["state"], "preprint")
+        self.assertIsNone(paper["publication"]["venue"])
+        self.assertEqual(paper["code"]["url"], "https://github.com/inclusionAI/ZoomGain")
+        self.assertEqual(paper["collection_url"], "https://huggingface.co/collections/inclusionAI/zoomgain")
+        for lang in catalog.LANGS:
+            self.assertIn(paper["collection_url"], catalog.paper_resources(self.data, paper, lang, True))
+        self.assertEqual(catalog.render(self.data)["papers/references.bib"].count("eprint = {2611.14076}"), 1)
+        for kind, expected, prefix in (
+                ("models", {"ZoomGain-4B": None, "ZoomGain-9B": None}, "https://huggingface.co/inclusionAI/"),
+                ("datasets", {"ZoomGain-RL-Data": "training", "ZoomGainBench": "evaluation"},
+                 "https://huggingface.co/datasets/inclusionAI/")):
+            assets = [a for a in self.data[kind] if a["paper"] == paper["id"]]
+            self.assertEqual({a["name"]: a.get("role") for a in assets}, expected)
+            for asset in assets:
+                self.assertEqual(asset["url"], prefix + asset["name"])
+                self.assertEqual((asset["track"], asset["availability"]), ("specialist", "open"))
+                self.assertIsNone(asset["license"])
+
+    def test_captionopd_is_a_link_pending_manuscript_only(self):
+        paper = next(p for p in self.data["papers"] if p["id"] == "captionopd")
+        self.assertEqual(paper["title"], "Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception")
+        self.assertEqual((paper["directions"], paper["availability"]), (["fine-grained"], "pending"))
+        self.assertEqual(paper["authors"], [])
+        for key in ("url", "arxiv", "code"):
+            self.assertIsNone(paper[key])
+        for kind in ("models", "datasets"):
+            self.assertFalse(any(a["paper"] == paper["id"] for a in self.data[kind]))
+        for lang in catalog.LANGS:
+            row = next(line for line in catalog.index(self.data, "papers", lang).splitlines() if paper["title"] in line)
+            self.assertIn("CVPR 2027", row)
+            self.assertIn("论文公开链接待补" if lang == "zh" else "Public paper link pending", row)
+            self.assertNotIn("](", row)
+        self.assertNotIn("captionopd", catalog.render(self.data)["papers/references.bib"].lower())
 
     def test_no_unknown_or_internal_fields(self):
         self.data["papers"][0]["internal_source"] = "local-only"

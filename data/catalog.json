@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-04",
+  "as_of": "2026-11-23",
   "project": "SingVL",
   "capabilities": [
     {"id": "perception", "en": "Perception", "zh": "感知"},
@@ -44,6 +44,24 @@
       "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
       "code": {"url": "https://github.com/inclusionAI/Zooming-without-Zooming-v2", "license": null, "license_source": "https://github.com/inclusionAI/Zooming-without-Zooming-v2"},
       "verified_on": "2026-11-04"
+    },
+    {
+      "id": "zoomgain", "name": "ZoomGain", "title": "ZoomGain: Mining Global-to-Zoom Perception Gaps for Fine-Grained Visual Supervision",
+      "authors": ["Haozhan Shen", "Liangbo He", "Jun Lan", "Huijia Zhu", "Weiqiang Wang", "Tiancheng Zhao", "Jianwei Yin"],
+      "year": 2026, "arxiv": "2611.14076", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
+      "summary": {"en": "Builds full-image questions from details revealed by zooming in. Multiple models check each answer on the crop; further checks reject questions that are ambiguous in the full image or answerable without it. The paper reports 9,000 training examples and a bilingual, 1,000-question benchmark.", "zh": "从放大后才看清的细节构造全图问答。多个模型在局部放大图上核对答案，再剔除全图中有歧义或仅凭语言先验就能回答的问题。论文报告了 9,000 条训练样本和含 1,000 道题的双语评测集。"},
+      "url": "https://arxiv.org/abs/2611.14076", "availability": "open",
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2611.14076", "source_type": "public", "release_review_required": false},
+      "code": {"url": "https://github.com/inclusionAI/ZoomGain", "license": "Apache-2.0", "license_source": "https://github.com/inclusionAI/ZoomGain/blob/main/LICENSE"},
+      "collection_url": "https://huggingface.co/collections/inclusionAI/zoomgain", "verified_on": "2026-11-23"
+    },
+    {
+      "id": "captionopd", "name": "CaptionOPD", "title": "Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception",
+      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
+      "summary": {"en": "CaptionOPD uses the same prompts across images to describe each boxed region from different angles: overview, parts, color, count, text or layout. The model sees the crop as teacher and the full image as student; only boxes are needed, not custom QA or a larger teacher. On identical images and regions, the paper reports gains over QA-based on-policy distillation on several fine-grained and general perception benchmarks.", "zh": "CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。"},
+      "url": null, "availability": "pending",
+      "publication": {"state": "submitted", "venue": "CVPR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-11-23"
     },
     {
       "id": "s2v", "name": "S2V", "title": "Enhancing Localized Reasoning for Long Video Understanding via Efficient Segment-to-Video Supervision",
@@ -131,6 +149,8 @@
     {"id": "ctrl", "name": "CTRL", "capabilities": ["perception"], "directions": ["video"], "state": "research", "source_type": "team_confirmed", "summary": {"en": "Cross-frame aggregation and event localization; formal paper title pending.", "zh": "跨帧聚合与事件时间定位；正式论文题名待定。"}}
   ],
   "models": [
+    {"id": "zoomgain-4b", "name": "ZoomGain-4B", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZoomGain-4B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZoomGain-4B", "license_note": "upstream-base-terms", "verified_on": "2026-11-23"},
+    {"id": "zoomgain-9b", "name": "ZoomGain-9B", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZoomGain-9B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZoomGain-9B", "license_note": "upstream-base-terms", "verified_on": "2026-11-23"},
     {"id": "zwz2-4b", "name": "ZwZ2-4B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-4B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-4B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},
     {"id": "zwz2-9b", "name": "ZwZ2-9B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-9B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-9B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},
     {"id": "zwz2-27b", "name": "ZwZ2-27B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-27B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-27B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},
@@ -145,6 +165,8 @@
     {"id": "singvl-unified", "name": "SingVL (unified)", "paper": null, "capabilities": ["perception", "reasoning", "cognition"], "track": "unified", "availability": "pending", "url": null, "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "datasets": [
+    {"id": "zoomgain-rl-data", "name": "ZoomGain-RL-Data", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data", "description_url": "https://arxiv.org/abs/2611.14076", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data", "license_note": "upstream-data-terms", "verified_on": "2026-11-23"},
+    {"id": "zoomgainbench", "name": "ZoomGainBench", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomGainBench", "description_url": "https://arxiv.org/abs/2611.14076", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomGainBench", "license_note": "upstream-data-terms", "verified_on": "2026-11-23"},
     {"id": "zwz2-rl-vqa", "name": "ZwZ2-RL-VQA", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "description_url": "https://arxiv.org/abs/2610.37037", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "license_note": "upstream-data-terms", "verified_on": "2026-11-04"},
     {"id": "zwz-rl-vqa", "name": "ZwZ-RL-VQA", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA", "description_url": "https://arxiv.org/abs/2602.11858", "license": "Apache-2.0", "license_source": "https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA", "license_note": "upstream-data-terms", "verified_on": "2026-10-09"},
     {"id": "zoombench", "name": "ZoomBench", "paper": "zwz", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomBench", "description_url": "https://arxiv.org/abs/2602.11858", "license": "Apache-2.0", "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomBench", "license_note": "upstream-data-terms", "verified_on": "2026-10-09"},
@@ -153,6 +175,7 @@
     {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "progress": [
+    {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027; its arXiv link is pending.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增 CaptionOPD：已投稿 CVPR 2027，arXiv 链接待补。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2"], "en": "Consolidated ZwZ2 publication metadata and simplified status labels.", "zh": "归并 ZwZ2 论文元数据并简化状态标注。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; these results have not been independently replicated here. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队报告三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；本次未独立复现这些结果。专项独立发布不等于统一 SingVL 基座发布。"},
     {"date": "2026-10-27", "type": "paper", "resources": ["zwz2"], "en": "ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.", "zh": "ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。"},

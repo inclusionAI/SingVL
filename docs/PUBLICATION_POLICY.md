@@ -13,11 +13,12 @@ Resource access and scholarly review status are separate axes.
 
 Explicit team confirmation is first-hand information and is preserved in catalog provenance metadata even when external pages have not yet reflected it. Such entries retain `source_type: team_confirmed` and a pre-publication disclosure/anonymous-review check, without a provenance suffix in displayed status labels. Their status is not downgraded to preprint solely because public search did not find the venue decision; no public proof URL is fabricated.
 
-FineRich、ReflowDiff 的正式题名与投稿状态在首页和论文索引的对应专项中展示，不计入九篇已有公开入口的论文。ZwZ2 仅保留一个正式条目及其投稿状态与公开资源。CTRL 题名未定，仅列为研究线。内部评测分数、员工分工、内部网址和原始业务素材仍不进入公开候选文件。
+CaptionOPD、FineRich、ReflowDiff 均按正式题名与投稿状态归入对应专项；在有公开论文入口前，不计入公开论文数。ZwZ2 仅保留一个正式条目及其投稿状态与公开资源。CTRL 题名未定，仅列为研究线。内部评测分数、员工分工、内部网址和原始业务素材仍不进入公开候选文件。
 
 ## Current Evidence Boundaries
 
 - ZwZ's official project page identifies ICML 2026. The OpenReview forum encountered a browser-verification page during this review, so the official project is the recorded venue source.
+- ZoomGain is a public arXiv preprint, with independent specialist resources. CaptionOPD is submitted to CVPR 2027; an arXiv link is pending. Neither record asserts conference acceptance.
 - Causal Probing's arXiv comments explicitly state EMNLP 2026 Main acceptance.
 - RoCo-ACE retains acceptance at EMNLP 2026 Main. S2V retains submission to AAAI 2027; ArmorOCR, LoMC, ZwZ2, FineRich, and ReflowDiff retain submission to ICLR 2027. These venue states retain first-hand provenance metadata; external venue evidence has not yet been synchronized, and disclosure checks remain flagged before publication.
 - SingGuard-Bench remains pending according to its project resource table; S2V data have a paper description but no independently verified download here.

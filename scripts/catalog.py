@@ -87,6 +87,11 @@ def validate(data):
         for item in data[kind]:
             extra = ("title authors year arxiv directions summary publication code" if kind == "papers"
                      else "paper license license_source license_note")
+            if kind == "papers" and "collection_url" in item:
+                extra += " collection_url"
+                public_url(item["collection_url"])
+                require((item["collection_url"] or "").startswith("https://huggingface.co/collections/"),
+                        "Expected an official Hugging Face collection URL")
             if kind == "datasets":
                 extra += " role description_url"
             fields(item, common + " " + extra, kind)
@@ -210,6 +215,8 @@ def paper_resources(data, paper, lang, detailed):
         if detailed:
             text += " (" + link(code["license"] or ("许可未明确" if zh else "license not specified"), code["license_source"]) + ")"
         parts.append(text)
+    if paper.get("collection_url"):
+        parts.append(link("Hugging Face 合集" if zh else "Hugging Face collection", paper["collection_url"]))
     for kind, label, role in (("models", "模型" if zh else "Models", None),
                               ("datasets", "训练数据" if zh else "Training data", "training"),
                               ("datasets", "评测集" if zh else "Benchmarks", "evaluation")):

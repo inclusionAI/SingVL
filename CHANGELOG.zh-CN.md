@@ -2,6 +2,14 @@
 
 <!-- Generated from data/catalog.json; not a software release history. -->
 
+## 2026-11-23
+
+收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增 CaptionOPD：已投稿 CVPR 2027，arXiv 链接待补。
+
+[ZoomGain](https://arxiv.org/abs/2611.14076)
+
+CaptionOPD
+
 ## 2026-11-04
 
 归并 ZwZ2 论文元数据并简化状态标注。

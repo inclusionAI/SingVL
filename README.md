@@ -32,7 +32,7 @@
 
 ## Three Capability Families, One Foundation
 
-Fine-grained perception progresses from **ZwZ**, which transfers regional supervision to full-image perception, to **[ZwZ2](https://arxiv.org/abs/2610.37037)**, which learns to connect evidence across regions. EvidenceConnect combines multi-region question synthesis with answer-consistency and region-ablation checks, followed by full-image RL without extra SFT. Its independently released 4B/9B/27B models and training data are listed below, not unified SingVL weights.
+**ZwZ** transfers regional supervision to the full image; **[ZwZ2](https://arxiv.org/abs/2610.37037)** connects evidence across regions. Two complementary approaches explore what supervision to use: **ZoomGain** builds questions from details revealed by zooming, while **CaptionOPD** uses region descriptions instead of custom questions. The checkpoints listed below are independent specialist releases, not unified SingVL weights.
 
 [![SingVL capability map: perception, reasoning and cognition, with their specialist directions](assets/images/capability-map.png)](assets/images/capability-map.png)
 
@@ -86,13 +86,13 @@ Attribution reuses evaluation outputs to inspect decisive evidence and guide spe
 
 <!-- BEGIN GENERATED CATALOG -->
 
-Resource snapshot: 2026-11-04.
+Resource snapshot: 2026-11-23.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
-| [Papers](papers/README.md) | 9 | 2 |
-| [Model weights](models/README.md) | 11 | 1 |
-| [Datasets](datasets/README.md) | 4 | 2 |
+| [Papers](papers/README.md) | 10 | 3 |
+| [Model weights](models/README.md) | 13 | 1 |
+| [Datasets](datasets/README.md) | 6 | 2 |
 
 Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count.
 
@@ -104,6 +104,8 @@ Browse by capability family and specialist direction, with related papers, model
 | --- | --- | --- |
 | [ZwZ](https://arxiv.org/abs/2602.11858) | Transfers region-level supervision to full-image perception.<br>[Published: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [Code](https://github.com/inclusionAI/Zooming-without-Zooming)<br>Models: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>Training data: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>Benchmarks: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
 | [ZwZ2](https://arxiv.org/abs/2610.37037) | Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.<br>Submitted (not accepted): ICLR 2027 | [Code](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>Models: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>Training data: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
+| [ZoomGain](https://arxiv.org/abs/2611.14076) | Builds full-image questions from details revealed by zooming in. Multiple models check each answer on the crop; further checks reject questions that are ambiguous in the full image or answerable without it. The paper reports 9,000 training examples and a bilingual, 1,000-question benchmark.<br>[Public preprint](https://arxiv.org/abs/2611.14076) | [Code](https://github.com/inclusionAI/ZoomGain)<br>[Hugging Face collection](https://huggingface.co/collections/inclusionAI/zoomgain)<br>Models: [ZoomGain-4B](https://huggingface.co/inclusionAI/ZoomGain-4B), [ZoomGain-9B](https://huggingface.co/inclusionAI/ZoomGain-9B)<br>Training data: [ZoomGain-RL-Data](https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data)<br>Benchmarks: [ZoomGainBench](https://huggingface.co/datasets/inclusionAI/ZoomGainBench) |
+| CaptionOPD | CaptionOPD uses the same prompts across images to describe each boxed region from different angles: overview, parts, color, count, text or layout. The model sees the crop as teacher and the full image as student; only boxes are needed, not custom QA or a larger teacher. On identical images and regions, the paper reports gains over QA-based on-policy distillation on several fine-grained and general perception benchmarks.<br>Submitted (not accepted): CVPR 2027 | Public paper link pending |
 
 #### Video understanding
 
@@ -184,7 +186,7 @@ These research tracks support capability unification and application; they are n
 <details>
 <summary>Publication status, model availability, and usage boundaries</summary>
 
-Disclosure and anonymous-review requirements must be checked before publication. Submission is not acceptance. The two link-pending manuscripts and the CTRL research line retain explicit status labels within their specialist groups and are excluded from the nine publicly accessible papers.
+Disclosure and anonymous-review requirements must be checked before publication. Submission is not acceptance. Manuscripts awaiting a public link and the CTRL research line appear in their specialist groups but do not count as publicly accessible papers.
 
 The available weights are independent specialist releases, not a unified SingVL release or a count of expert directions. Unified weights are pending, and the full technical report remains in preparation. Paper access does not imply released code or data. See the [status policy](docs/PUBLICATION_POLICY.md).
 

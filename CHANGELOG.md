@@ -2,6 +2,14 @@
 
 <!-- Generated from data/catalog.json; not a software release history. -->
 
+## 2026-11-23
+
+Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027; its arXiv link is pending.
+
+[ZoomGain](https://arxiv.org/abs/2611.14076)
+
+CaptionOPD
+
 ## 2026-11-04
 
 Consolidated ZwZ2 publication metadata and simplified status labels.
