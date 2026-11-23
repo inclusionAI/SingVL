@@ -90,7 +90,7 @@
 
 | 资源 | 已有公开入口 | 待开放 / 链接待补 |
 | --- | --- | --- |
-| [研究论文](papers/README.zh-CN.md) | 10 | 3 |
+| [研究论文](papers/README.zh-CN.md) | 10 | 4 |
 | [模型权重](models/README.zh-CN.md) | 13 | 1 |
 | [数据集](datasets/README.zh-CN.md) | 6 | 2 |
 
@@ -174,6 +174,7 @@
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
 | [Causal Probing](https://arxiv.org/abs/2605.05593) | 分析内部视觉表征及其与推理的关系。<br>[已录用: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | 暂无已核实的代码、模型或数据集入口 |
+| STAS | 在推理时缓解视觉幻觉：跨模态路由器在低维正交子空间中为每个输入选择干预方向，再依据模型的不确定性逐个调整生成词元的干预强度。<br>论文已投稿（非录用）: CVPR 2027 | 论文公开链接待补<br>[代码](https://github.com/hehehahi4/STAS) |
 
 <!-- END GENERATED CATALOG -->
 

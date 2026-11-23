@@ -86,6 +86,7 @@ These research tracks support capability unification and application; they are n
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
 | [Causal Probing for Internal Visual Representations in Multimodal Large Language Models](https://arxiv.org/abs/2605.05593) | Probes internal visual representations and their relationship to reasoning.<br>[Accepted: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | No verified code, model or dataset link |
+| STAS: Subspace- and Token-Adaptive Steering for Mitigating Hallucinations in Large Vision-Language Models | Mitigates visual hallucinations at inference time. A cross-modal router selects a steering direction in a low-dimensional orthogonal subspace for each input; the model's uncertainty sets the intervention strength for each generated token.<br>Submitted (not accepted): CVPR 2027 | Public paper link pending<br>[Code](https://github.com/hehehahi4/STAS) ([license not specified](https://github.com/hehehahi4/STAS)) |
 
 ## Status and Citation Notes
 

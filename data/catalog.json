@@ -111,6 +111,14 @@
       "code": null, "verified_on": "2026-10-09"
     },
     {
+      "id": "stas", "name": "STAS", "title": "STAS: Subspace- and Token-Adaptive Steering for Mitigating Hallucinations in Large Vision-Language Models",
+      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception", "reasoning"], "directions": [], "track": "analysis",
+      "summary": {"en": "Mitigates visual hallucinations at inference time. A cross-modal router selects a steering direction in a low-dimensional orthogonal subspace for each input; the model's uncertainty sets the intervention strength for each generated token.", "zh": "在推理时缓解视觉幻觉：跨模态路由器在低维正交子空间中为每个输入选择干预方向，再依据模型的不确定性逐个调整生成词元的干预强度。"},
+      "url": null, "availability": "pending",
+      "publication": {"state": "submitted", "venue": "CVPR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": {"url": "https://github.com/hehehahi4/STAS", "license": null, "license_source": "https://github.com/hehehahi4/STAS"}, "verified_on": "2026-11-23"
+    },
+    {
       "id": "lomc", "name": "LoMC", "title": "LoMC: Localized Multidirectional Correction for Refusal Suppression in Routed Foundation Models",
       "authors": ["Yan Hong", "Kedong Xiu", "Wei Li", "Jun Lan", "Huijia Zhu", "Shuheng Zhou", "Zhongcai Lyu", "Weiqiang Wang", "Jianfu Zhang"],
       "year": 2026, "arxiv": "2606.13709", "capabilities": ["reasoning"], "directions": [], "track": "safety-adaptation",
@@ -175,6 +183,7 @@
     {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "progress": [
+    {"date": "2026-11-23", "type": "catalog", "resources": ["stas"], "en": "Added the public code for STAS, an inference-time intervention for visual hallucinations. The manuscript was submitted to CVPR 2027; a public paper link is pending.", "zh": "收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预，已投稿 CVPR 2027，论文公开链接待补。"},
     {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027; its arXiv link is pending.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增 CaptionOPD：已投稿 CVPR 2027，arXiv 链接待补。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2"], "en": "Consolidated ZwZ2 publication metadata and simplified status labels.", "zh": "归并 ZwZ2 论文元数据并简化状态标注。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; these results have not been independently replicated here. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队报告三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；本次未独立复现这些结果。专项独立发布不等于统一 SingVL 基座发布。"},

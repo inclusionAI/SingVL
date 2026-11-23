@@ -90,7 +90,7 @@ Resource snapshot: 2026-11-23.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
-| [Papers](papers/README.md) | 10 | 3 |
+| [Papers](papers/README.md) | 10 | 4 |
 | [Model weights](models/README.md) | 13 | 1 |
 | [Datasets](datasets/README.md) | 6 | 2 |
 
@@ -174,6 +174,7 @@ These research tracks support capability unification and application; they are n
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
 | [Causal Probing](https://arxiv.org/abs/2605.05593) | Probes internal visual representations and their relationship to reasoning.<br>[Accepted: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | No verified code, model or dataset link |
+| STAS | Mitigates visual hallucinations at inference time. A cross-modal router selects a steering direction in a low-dimensional orthogonal subspace for each input; the model's uncertainty sets the intervention strength for each generated token.<br>Submitted (not accepted): CVPR 2027 | Public paper link pending<br>[Code](https://github.com/hehehahi4/STAS) |
 
 <!-- END GENERATED CATALOG -->
 

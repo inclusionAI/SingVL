@@ -20,7 +20,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 10, "pending": 3}, "models": {"open": 13, "pending": 1},
+            "papers": {"open": 10, "pending": 4}, "models": {"open": 13, "pending": 1},
             "datasets": {"open": 6, "pending": 2}})
 
     def test_generated_files_match(self):
@@ -79,7 +79,7 @@ class CatalogTests(unittest.TestCase):
     def test_cross_cutting_work_is_not_a_fourth_capability(self):
         text = catalog.homepage(self.data, "zh")
         specialists, supporting = text.split("### 合训、适配与机制分析\n")
-        for name in ("SF-MOPD", "LoMC", "Causal Probing"):
+        for name in ("SF-MOPD", "LoMC", "Causal Probing", "STAS"):
             self.assertNotIn(name, specialists)
             self.assertIn(name, supporting)
         for lang in catalog.LANGS:
@@ -135,6 +135,7 @@ class CatalogTests(unittest.TestCase):
         papers = {p["id"]: p for p in self.data["papers"]}
         expected = {"roco-ace": ("accepted", "EMNLP 2026 Main"), "s2v": ("submitted", "AAAI 2027")}
         expected["captionopd"] = ("submitted", "CVPR 2027")
+        expected["stas"] = ("submitted", "CVPR 2027")
         expected.update({key: ("submitted", "ICLR 2027") for key in ("armorocr", "lomc", "zwz2", "finerich", "reflowdiff")})
         for key, state_venue in expected.items():
             publication = papers[key]["publication"]
@@ -151,7 +152,7 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("PerceptVLM", generated[name])
             self.assertNotIn("（团队确认）", generated[name])
             self.assertNotIn("team-confirmed", generated[name].lower())
-        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 10, "pending": 3})
+        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 10, "pending": 4})
         self.assertEqual(generated["papers/references.bib"].count("@misc{"), 10)
         self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
         self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")

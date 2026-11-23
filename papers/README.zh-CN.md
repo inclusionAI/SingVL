@@ -86,6 +86,7 @@
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
 | [Causal Probing for Internal Visual Representations in Multimodal Large Language Models](https://arxiv.org/abs/2605.05593) | 分析内部视觉表征及其与推理的关系。<br>[已录用: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | 暂无已核实的代码、模型或数据集入口 |
+| STAS: Subspace- and Token-Adaptive Steering for Mitigating Hallucinations in Large Vision-Language Models | 在推理时缓解视觉幻觉：跨模态路由器在低维正交子空间中为每个输入选择干预方向，再依据模型的不确定性逐个调整生成词元的干预强度。<br>论文已投稿（非录用）: CVPR 2027 | 论文公开链接待补<br>[代码](https://github.com/hehehahi4/STAS) ([许可未明确](https://github.com/hehehahi4/STAS)) |
 
 ## 状态与引用说明
 
