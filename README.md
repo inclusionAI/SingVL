@@ -32,7 +32,7 @@
 
 ## Three Capability Families, One Foundation
 
-**ZwZ** transfers regional supervision to the full image; **[ZwZ2](https://arxiv.org/abs/2610.37037)** connects evidence across regions. Two complementary approaches explore what supervision to use: **ZoomGain** builds questions from details revealed by zooming, while **CaptionOPD** uses region descriptions instead of custom questions. The checkpoints listed below are independent specialist releases, not unified SingVL weights.
+**ZwZ** transfers regional supervision to the full image; **[ZwZ2](https://arxiv.org/abs/2610.37037)** connects evidence across regions. Two complementary approaches explore what supervision to use: **ZoomGain** builds questions from details revealed by zooming, while **[CaptionOPD](https://arxiv.org/abs/2611.32463)** uses region descriptions instead of custom questions. The checkpoints listed below are independent specialist releases, not unified SingVL weights.
 
 [![SingVL capability map: perception, reasoning and cognition, with their specialist directions](assets/images/capability-map.png)](assets/images/capability-map.png)
 
@@ -86,11 +86,11 @@ Attribution reuses evaluation outputs to inspect decisive evidence and guide spe
 
 <!-- BEGIN GENERATED CATALOG -->
 
-Resource snapshot: 2026-11-23.
+Resource snapshot: 2026-11-25.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
-| [Papers](papers/README.md) | 10 | 4 |
+| [Papers](papers/README.md) | 11 | 3 |
 | [Model weights](models/README.md) | 13 | 1 |
 | [Datasets](datasets/README.md) | 6 | 2 |
 
@@ -105,7 +105,7 @@ Browse by capability family and specialist direction, with related papers, model
 | [ZwZ](https://arxiv.org/abs/2602.11858) | Transfers region-level supervision to full-image perception.<br>[Published: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [Code](https://github.com/inclusionAI/Zooming-without-Zooming)<br>Models: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>Training data: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>Benchmarks: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
 | [ZwZ2](https://arxiv.org/abs/2610.37037) | Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.<br>Submitted (not accepted): ICLR 2027 | [Code](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>Models: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>Training data: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
 | [ZoomGain](https://arxiv.org/abs/2611.14076) | Builds full-image questions from details revealed by zooming in. Multiple models check each answer on the crop; further checks reject questions that are ambiguous in the full image or answerable without it. The paper reports 9,000 training examples and a bilingual, 1,000-question benchmark.<br>[Public preprint](https://arxiv.org/abs/2611.14076) | [Code](https://github.com/inclusionAI/ZoomGain)<br>[Hugging Face collection](https://huggingface.co/collections/inclusionAI/zoomgain)<br>Models: [ZoomGain-4B](https://huggingface.co/inclusionAI/ZoomGain-4B), [ZoomGain-9B](https://huggingface.co/inclusionAI/ZoomGain-9B)<br>Training data: [ZoomGain-RL-Data](https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data)<br>Benchmarks: [ZoomGainBench](https://huggingface.co/datasets/inclusionAI/ZoomGainBench) |
-| CaptionOPD | CaptionOPD uses the same prompts across images to describe each boxed region from different angles: overview, parts, color, count, text or layout. The model sees the crop as teacher and the full image as student; only boxes are needed, not custom QA or a larger teacher. On identical images and regions, the paper reports gains over QA-based on-policy distillation on several fine-grained and general perception benchmarks.<br>Submitted (not accepted): CVPR 2027 | Public paper link pending |
+| [CaptionOPD](https://arxiv.org/abs/2611.32463) | CaptionOPD uses the same prompts across images to describe each boxed region from different angles: overview, parts, color, count, text or layout. The model sees the crop as teacher and the full image as student; only boxes are needed, not custom QA or a larger teacher. On identical images and regions, the paper reports gains over QA-based on-policy distillation on several fine-grained and general perception benchmarks.<br>Submitted (not accepted): CVPR 2027 | No verified code, model or dataset link |
 
 #### Video understanding
 

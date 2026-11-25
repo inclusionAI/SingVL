@@ -32,7 +32,7 @@
 
 ## 三大能力，一套基座
 
-**ZwZ** 将区域监督迁移到全图，**[ZwZ2](https://arxiv.org/abs/2610.37037)** 进一步连接多区域证据。另两项工作探索如何构造监督：**ZoomGain** 从放大后才看清的细节出题，**CaptionOPD** 则用区域描述替代逐图问答。下方列出的权重属于独立专项，不代表统一 SingVL 权重已发布。
+**ZwZ** 将区域监督迁移到全图，**[ZwZ2](https://arxiv.org/abs/2610.37037)** 进一步连接多区域证据。另两项工作探索如何构造监督：**ZoomGain** 从放大后才看清的细节出题，**[CaptionOPD](https://arxiv.org/abs/2611.32463)** 则用区域描述替代逐图问答。下方列出的权重属于独立专项，不代表统一 SingVL 权重已发布。
 
 [![SingVL 能力体系：感知、推理、认知三大类及其专家方向](assets/images/capability-map.png)](assets/images/capability-map.png)
 
@@ -86,11 +86,11 @@
 
 <!-- BEGIN GENERATED CATALOG -->
 
-资源核对日期：2026-11-23。
+资源核对日期：2026-11-25。
 
 | 资源 | 已有公开入口 | 待开放 / 链接待补 |
 | --- | --- | --- |
-| [研究论文](papers/README.zh-CN.md) | 10 | 4 |
+| [研究论文](papers/README.zh-CN.md) | 11 | 3 |
 | [模型权重](models/README.zh-CN.md) | 13 | 1 |
 | [数据集](datasets/README.zh-CN.md) | 6 | 2 |
 
@@ -105,7 +105,7 @@
 | [ZwZ](https://arxiv.org/abs/2602.11858) | 将局部区域监督迁移为全图细粒度感知能力。<br>[已发表: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming)<br>模型: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>训练数据: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>评测集: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
 | [ZwZ2](https://arxiv.org/abs/2610.37037) | 沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。<br>论文已投稿（非录用）: ICLR 2027 | [代码](https://github.com/inclusionAI/Zooming-without-Zooming-v2)<br>模型: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>训练数据: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
 | [ZoomGain](https://arxiv.org/abs/2611.14076) | 从放大后才看清的细节构造全图问答。多个模型在局部放大图上核对答案，再剔除全图中有歧义或仅凭语言先验就能回答的问题。论文报告了 9,000 条训练样本和含 1,000 道题的双语评测集。<br>[公开预印本](https://arxiv.org/abs/2611.14076) | [代码](https://github.com/inclusionAI/ZoomGain)<br>[Hugging Face 合集](https://huggingface.co/collections/inclusionAI/zoomgain)<br>模型: [ZoomGain-4B](https://huggingface.co/inclusionAI/ZoomGain-4B), [ZoomGain-9B](https://huggingface.co/inclusionAI/ZoomGain-9B)<br>训练数据: [ZoomGain-RL-Data](https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data)<br>评测集: [ZoomGainBench](https://huggingface.co/datasets/inclusionAI/ZoomGainBench) |
-| CaptionOPD | CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。<br>论文已投稿（非录用）: CVPR 2027 | 论文公开链接待补 |
+| [CaptionOPD](https://arxiv.org/abs/2611.32463) | CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。<br>论文已投稿（非录用）: CVPR 2027 | 暂无已核实的代码、模型或数据集入口 |
 
 #### 视频理解
 

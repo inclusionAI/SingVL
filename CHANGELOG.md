@@ -2,6 +2,12 @@
 
 <!-- Generated from data/catalog.json; not a software release history. -->
 
+## 2026-11-25
+
+Linked the CaptionOPD arXiv preprint and added its BibTeX citation. The manuscript is submitted to CVPR 2027.
+
+[CaptionOPD](https://arxiv.org/abs/2611.32463)
+
 ## 2026-11-23
 
 Added the public code for STAS, an inference-time intervention for visual hallucinations. The manuscript was submitted to CVPR 2027; a public paper link is pending.
@@ -10,11 +16,11 @@ STAS
 
 ## 2026-11-23
 
-Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027; its arXiv link is pending.
+Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027.
 
 [ZoomGain](https://arxiv.org/abs/2611.14076)
 
-CaptionOPD
+[CaptionOPD](https://arxiv.org/abs/2611.32463)
 
 ## 2026-11-04
 

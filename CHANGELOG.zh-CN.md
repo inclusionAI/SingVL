@@ -2,6 +2,12 @@
 
 <!-- Generated from data/catalog.json; not a software release history. -->
 
+## 2026-11-25
+
+补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。论文已投稿 CVPR 2027。
+
+[CaptionOPD](https://arxiv.org/abs/2611.32463)
+
 ## 2026-11-23
 
 收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预，已投稿 CVPR 2027，论文公开链接待补。
@@ -10,11 +16,11 @@ STAS
 
 ## 2026-11-23
 
-收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增 CaptionOPD：已投稿 CVPR 2027，arXiv 链接待补。
+收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增已投稿 CVPR 2027 的 CaptionOPD。
 
 [ZoomGain](https://arxiv.org/abs/2611.14076)
 
-CaptionOPD
+[CaptionOPD](https://arxiv.org/abs/2611.32463)
 
 ## 2026-11-04
 

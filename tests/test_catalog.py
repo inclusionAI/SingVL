@@ -20,7 +20,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 10, "pending": 4}, "models": {"open": 13, "pending": 1},
+            "papers": {"open": 11, "pending": 3}, "models": {"open": 13, "pending": 1},
             "datasets": {"open": 6, "pending": 2}})
 
     def test_generated_files_match(self):
@@ -152,8 +152,8 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("PerceptVLM", generated[name])
             self.assertNotIn("（团队确认）", generated[name])
             self.assertNotIn("team-confirmed", generated[name].lower())
-        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 10, "pending": 4})
-        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 10)
+        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 11, "pending": 3})
+        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 11)
         self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
         self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")
 
@@ -261,21 +261,21 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual((asset["track"], asset["availability"]), ("specialist", "open"))
                 self.assertIsNone(asset["license"])
 
-    def test_captionopd_is_a_link_pending_manuscript_only(self):
+    def test_captionopd_has_a_citable_preprint_without_code_or_weights(self):
         paper = next(p for p in self.data["papers"] if p["id"] == "captionopd")
         self.assertEqual(paper["title"], "Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception")
-        self.assertEqual((paper["directions"], paper["availability"]), (["fine-grained"], "pending"))
-        self.assertEqual(paper["authors"], [])
-        for key in ("url", "arxiv", "code"):
-            self.assertIsNone(paper[key])
+        self.assertEqual((paper["directions"], paper["availability"]), (["fine-grained"], "open"))
+        self.assertEqual(paper["arxiv"], "2611.32463")
+        self.assertEqual(paper["url"], "https://arxiv.org/abs/2611.32463")
+        self.assertEqual(len(paper["authors"]), 7)
+        self.assertIsNone(paper["code"])
         for kind in ("models", "datasets"):
             self.assertFalse(any(a["paper"] == paper["id"] for a in self.data[kind]))
         for lang in catalog.LANGS:
             row = next(line for line in catalog.index(self.data, "papers", lang).splitlines() if paper["title"] in line)
             self.assertIn("CVPR 2027", row)
-            self.assertIn("论文公开链接待补" if lang == "zh" else "Public paper link pending", row)
-            self.assertNotIn("](", row)
-        self.assertNotIn("captionopd", catalog.render(self.data)["papers/references.bib"].lower())
+            self.assertIn(paper["url"], row)
+        self.assertIn(paper["arxiv"], catalog.render(self.data)["papers/references.bib"])
 
     def test_no_unknown_or_internal_fields(self):
         self.data["papers"][0]["internal_source"] = "local-only"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-25",
   "project": "SingVL",
   "capabilities": [
     {"id": "perception", "en": "Perception", "zh": "感知"},
@@ -57,11 +57,12 @@
     },
     {
       "id": "captionopd", "name": "CaptionOPD", "title": "Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception",
-      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
+      "authors": ["Haozhan Shen", "Liangbo He", "Jun Lan", "Huijia Zhu", "Weiqiang Wang", "Tiancheng Zhao", "Jianwei Yin"],
+      "year": 2026, "arxiv": "2611.32463", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
       "summary": {"en": "CaptionOPD uses the same prompts across images to describe each boxed region from different angles: overview, parts, color, count, text or layout. The model sees the crop as teacher and the full image as student; only boxes are needed, not custom QA or a larger teacher. On identical images and regions, the paper reports gains over QA-based on-policy distillation on several fine-grained and general perception benchmarks.", "zh": "CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。"},
-      "url": null, "availability": "pending",
+      "url": "https://arxiv.org/abs/2611.32463", "availability": "open",
       "publication": {"state": "submitted", "venue": "CVPR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
-      "code": null, "verified_on": "2026-11-23"
+      "code": null, "verified_on": "2026-11-25"
     },
     {
       "id": "s2v", "name": "S2V", "title": "Enhancing Localized Reasoning for Long Video Understanding via Efficient Segment-to-Video Supervision",
@@ -183,8 +184,9 @@
     {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "progress": [
+    {"date": "2026-11-25", "type": "catalog", "resources": ["captionopd"], "en": "Linked the CaptionOPD arXiv preprint and added its BibTeX citation. The manuscript is submitted to CVPR 2027.", "zh": "补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。论文已投稿 CVPR 2027。"},
     {"date": "2026-11-23", "type": "catalog", "resources": ["stas"], "en": "Added the public code for STAS, an inference-time intervention for visual hallucinations. The manuscript was submitted to CVPR 2027; a public paper link is pending.", "zh": "收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预，已投稿 CVPR 2027，论文公开链接待补。"},
-    {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027; its arXiv link is pending.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增 CaptionOPD：已投稿 CVPR 2027，arXiv 链接待补。"},
+    {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增已投稿 CVPR 2027 的 CaptionOPD。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2"], "en": "Consolidated ZwZ2 publication metadata and simplified status labels.", "zh": "归并 ZwZ2 论文元数据并简化状态标注。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; these results have not been independently replicated here. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队报告三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；本次未独立复现这些结果。专项独立发布不等于统一 SingVL 基座发布。"},
     {"date": "2026-10-27", "type": "paper", "resources": ["zwz2"], "en": "ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.", "zh": "ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。"},
