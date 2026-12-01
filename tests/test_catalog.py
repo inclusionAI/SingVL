@@ -323,7 +323,7 @@ class ReleaseTests(unittest.TestCase):
     def test_registered_readme_images(self):
         allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
         media = release_check.load_media(catalog.ROOT, allowed)
-        self.assertEqual(len(media), 6)
+        self.assertEqual(len(media), 7)
         for name, record in media.items():
             content = (catalog.ROOT / name).read_bytes()
             self.assertFalse(release_check.image_errors(name, content, record))
@@ -365,7 +365,12 @@ class ReleaseTests(unittest.TestCase):
         ]
         allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
         media = release_check.load_media(catalog.ROOT, allowed)
-        self.assertEqual(len(media), 6)
+        self.assertEqual(len(media), 7)
+        chart = media["assets/images/benchmark-comparison.png"]["provenance"]
+        self.assertEqual(chart["source_png_sha256"],
+                         "ce657a27f68be2444ae8cb14a5d882e3386e4f879db182cc494ef46e6bdd02ad")
+        self.assertEqual(chart["source_pdf_sha256"],
+                         "9a35f209da3144c9291274de857d08ab2556c8d1f87edb3030de142546898763")
         for slug, figure, checksum in expected:
             record = media[f"assets/images/{slug}.png"]
             self.assertEqual(record["provenance"]["source_png_sha256"], checksum)
@@ -376,6 +381,9 @@ class ReleaseTests(unittest.TestCase):
             text = (catalog.ROOT / name).read_text()
             positions = [text.index(f"assets/images/{slug}.png") for slug, _, _ in expected]
             self.assertEqual(positions, sorted(positions))
+            chart_link = "](assets/images/benchmark-comparison.png)](assets/images/benchmark-comparison.png)"
+            self.assertEqual(text.count(chart_link), 1)
+            self.assertLess(text.index(chart_link), positions[0])
             self.assertFalse(release_check.reference_errors(catalog.ROOT, catalog.ROOT / name,
                                                           text, allowed, media))
             self.assertNotIn("ARENA", text)

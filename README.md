@@ -16,6 +16,12 @@
 
 ---
 
+## Benchmark Results
+
+[![Five-model comparison across four benchmark categories. SingVL scores 79.60 on public general, 81.12 on public safety, 70.61 on in-house specialist, and 89.52 on in-house end-to-end moderation.](assets/images/benchmark-comparison.png)](assets/images/benchmark-comparison.png)
+
+SingVL (27B) outperforms its Qwen3.6-27B baseline in all four categories and leads the five models in three; Kimi-K3 leads on public general. Bars show category means on a 100-point scale. Compare models **within** each panel: the four vertical axes have different ranges.
+
 ## What SingVL Brings
 
 **SingVL** strengthens and unifies specialist capabilities while preserving the general abilities of a vision-language model. It supports image question answering, document understanding and video analysis, as well as rule-guided fast-slow cooperative assessment. **Content safety is a principal application, not the only purpose of the model.**
