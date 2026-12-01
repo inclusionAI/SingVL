@@ -4,105 +4,97 @@
     {
       "path": "assets/images/singvl-logo.png",
       "media_type": "image/png",
-      "sha256": "3a446caa9b25a5a41170b284085220df31df8fde9fcd019f67ba1ae9e4dc55cf",
-      "width": 1350,
-      "height": 420,
-      "description": "SingVL crystal-core logo and wordmark."
+      "sha256": "5ae92ec834bc8befc7dd577fb4cafb588feb3c945228ace18e6368729c29ea10",
+      "width": 147,
+      "height": 114,
+      "description": "SingVL brand symbol.",
+      "provenance": {
+        "source": "SingVL English technical report branding",
+        "source_filename": "singvl-logo-en.png",
+        "report_figure": null,
+        "approved_on": "2026-12-01",
+        "source_png_sha256": "5ae92ec834bc8befc7dd577fb4cafb588feb3c945228ace18e6368729c29ea10",
+        "method": "Byte-for-byte PNG copy; decoded RGBA verified identical."
+      }
     },
     {
       "path": "assets/images/overview.png",
       "media_type": "image/png",
-      "sha256": "3b2cfc244afd95797f5a1d342ae65922ca698dece4215b4c019d7fc9069571d9",
-      "width": 1490,
-      "height": 1056,
-      "description": "Unified problem, capability construction and application.",
+      "sha256": "d45a2b3f8928058521534f39968142f4c719b31e4d6cfe5c8b4a3b8de9544d35",
+      "width": 6453,
+      "height": 2708,
+      "description": "Unified multimodal interface, capability construction and application.",
       "provenance": {
-        "source": "Approved SingVL technical-report figure",
+        "source": "SingVL English technical report figure",
+        "source_filename": "unify.png",
         "report_figure": 1,
-        "approved_on": "2026-10-24",
-        "source_png_sha256": "3b2cfc244afd95797f5a1d342ae65922ca698dece4215b4c019d7fc9069571d9",
-        "source_pdf_sha256": "f3b5d3bbe1733da6869458bc9e88c33fffaff6ff1ec1a56fdd0a8f04aff39763",
-        "method": "Unmodified approved PNG copy"
-      }
-    },
-    {
-      "path": "assets/images/capability-map.png",
-      "media_type": "image/png",
-      "sha256": "d753d9ee61561ad16b3a5634370e5132559d6a13dada8c427b51f43d088a9a55",
-      "width": 1568,
-      "height": 1046,
-      "description": "Three capability families and eight specialist directions.",
-      "provenance": {
-        "source": "Approved SingVL technical-report figure",
-        "report_figure": 3,
-        "approved_on": "2026-10-24",
-        "source_png_sha256": "d753d9ee61561ad16b3a5634370e5132559d6a13dada8c427b51f43d088a9a55",
-        "source_pdf_sha256": "0a299236338b64642b713c1dcbbe18a3f08ec98fe608833cb5779a0b9e6d4c4c",
-        "method": "Unmodified approved PNG copy"
-      }
-    },
-    {
-      "path": "assets/images/general-construction.png",
-      "media_type": "image/png",
-      "sha256": "9e887f6fc6d6d0c3fcba49ac1916ae485a044c71bfe20bd4bc2d3846e3d3c097",
-      "width": 1568,
-      "height": 940,
-      "description": "General four-stage construction; training-time teachers only.",
-      "provenance": {
-        "source": "Approved SingVL technical-report figure",
-        "report_figure": 4,
-        "approved_on": "2026-10-24",
-        "source_png_sha256": "9e887f6fc6d6d0c3fcba49ac1916ae485a044c71bfe20bd4bc2d3846e3d3c097",
-        "source_pdf_sha256": "77db8a611df8283578565482be9b60dbadcd6c96a33109964b7fa38138919397",
-        "method": "Unmodified approved PNG copy"
+        "approved_on": "2026-12-01",
+        "source_png_sha256": "ac7840bb9208173808918d28ce9794b31507d5651c692a2e83dfa00b2e4cc794",
+        "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     },
     {
       "path": "assets/images/fast-slow-assessment.png",
       "media_type": "image/png",
-      "sha256": "d5a0fc354093a0e9d30c98439b40416242485248df934599bc42441e844cedc9",
-      "width": 1568,
-      "height": 915,
-      "description": "Decision-first sequence; fast stops, slow continues; fast-only RI-Mask.",
+      "sha256": "9aa906dd0561392383096c4ef095d35e9f418be0db2494a9918ebf32cd41e0fb",
+      "width": 4257,
+      "height": 2397,
+      "description": "Decision-first fast and slow assessment, including the report examples and fast-only RI-Mask.",
       "provenance": {
-        "source": "Approved SingVL technical-report figure",
+        "source": "SingVL English technical report figure",
+        "source_filename": "slow_fast.png",
         "report_figure": 2,
-        "approved_on": "2026-10-24",
-        "source_png_sha256": "d5a0fc354093a0e9d30c98439b40416242485248df934599bc42441e844cedc9",
-        "source_pdf_sha256": "8299ead9c980bd683bfcad762ac3b231f64b10b91459ee593d01f606282f9e8f",
-        "method": "Unmodified approved PNG copy"
+        "approved_on": "2026-12-01",
+        "source_png_sha256": "d98c1733a37fb859263704aea59f30343839e5011ca8791a74069a655f935006",
+        "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     },
     {
-      "path": "assets/images/safety-adaptation.png",
+      "path": "assets/images/capability-map.png",
       "media_type": "image/png",
-      "sha256": "26ea03000c699d7a19d882ef3e8a7138b0ea9bbacaa864074321ea2048de2365",
-      "width": 1568,
-      "height": 941,
-      "description": "Six functional roles extending general construction for safety.",
+      "sha256": "59f2869a271fb4fcdfd180bd4269ec42643f6ce23507d85525b9bb9a9f8a7f46",
+      "width": 5101,
+      "height": 2818,
+      "description": "Three capability families and eight specialist directions.",
       "provenance": {
-        "source": "Approved SingVL technical-report figure",
-        "report_figure": 5,
-        "approved_on": "2026-10-24",
-        "source_png_sha256": "26ea03000c699d7a19d882ef3e8a7138b0ea9bbacaa864074321ea2048de2365",
-        "source_pdf_sha256": "8615669d6c180dad509bb6bb8fe3901696467892ea4c662f193b01c84efee6c5",
-        "method": "Unmodified approved PNG copy"
+        "source": "SingVL English technical report figure",
+        "source_filename": "specialist.png",
+        "report_figure": 3,
+        "approved_on": "2026-12-01",
+        "source_png_sha256": "8b6f95bf029e6fdb28d3198da13aa016b00f929d8ef61d7bcca60e686cdb01bd",
+        "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
+      }
+    },
+    {
+      "path": "assets/images/general-construction.png",
+      "media_type": "image/png",
+      "sha256": "b6fcd9e612e223b7534932dc45652bcb374714909f8e2d348ee1fc77c20b2d1d",
+      "width": 6590,
+      "height": 3222,
+      "description": "Four-stage capability construction with safety-specific extensions.",
+      "provenance": {
+        "source": "SingVL English technical report figure",
+        "source_filename": "stage.png",
+        "report_figure": 4,
+        "approved_on": "2026-12-01",
+        "source_png_sha256": "fc89819d8edd336ca4b765c95280bb6fb5a33a8ab025ab53e8e93363d2300583",
+        "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     },
     {
       "path": "assets/images/evaluation-system.png",
       "media_type": "image/png",
-      "sha256": "de563994303d4dbdd42d951c2028321d1f8fa084baa36d795a107ae9b244ef70",
-      "width": 1568,
-      "height": 627,
-      "description": "Four evaluation categories with evidence-driven attribution.",
+      "sha256": "c7b979c2adc26906ddcd66d437b9c07ddbaf4836b92702fec8c28c66dd9740f6",
+      "width": 5119,
+      "height": 2520,
+      "description": "Four evaluation categories and evidence-driven attribution.",
       "provenance": {
-        "source": "Approved SingVL technical-report figure",
-        "report_figure": 6,
-        "approved_on": "2026-10-24",
-        "source_png_sha256": "de563994303d4dbdd42d951c2028321d1f8fa084baa36d795a107ae9b244ef70",
-        "source_pdf_sha256": "8f9c637bd364b36a1d5095cc97e740b6eb1e7ea858c402af59811e0c19111199",
-        "method": "Unmodified approved PNG copy"
+        "source": "SingVL English technical report figure",
+        "source_filename": "evaluation.png",
+        "report_figure": 5,
+        "approved_on": "2026-12-01",
+        "source_png_sha256": "d491b9237cf6ffbec8c5c9eca4b9a6cb8062eb36c277f6deed01d1cc3bd26635",
+        "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     }
   ]

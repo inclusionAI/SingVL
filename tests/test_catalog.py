@@ -323,7 +323,7 @@ class ReleaseTests(unittest.TestCase):
     def test_registered_readme_images(self):
         allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
         media = release_check.load_media(catalog.ROOT, allowed)
-        self.assertEqual(len(media), 7)
+        self.assertEqual(len(media), 6)
         for name, record in media.items():
             content = (catalog.ROOT / name).read_bytes()
             self.assertFalse(release_check.image_errors(name, content, record))
@@ -346,8 +346,10 @@ class ReleaseTests(unittest.TestCase):
         for name, heading in (("README.zh-CN.md", "## 研究成果与资源"),
                               ("README.md", "## Research and Resources")):
             text = (catalog.ROOT / name).read_text()
-            for asset in ("singvl-logo", "capability-map", "general-construction", "fast-slow-assessment", "safety-adaptation"):
+            for asset in ("singvl-logo", "overview", "fast-slow-assessment", "capability-map", "general-construction", "evaluation-system"):
                 self.assertIn("assets/images/" + asset + ".png", text)
+            self.assertNotIn("safety-adaptation.png", text)
+            self.assertIn("<h1>SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models</h1>", text)
             self.assertLess(text.index("general-construction.png"), text.index(heading))
             self.assertEqual(text.count("<details>"), text.count("</details>"))
             self.assertEqual(text.count(catalog.BEGIN), 1)
@@ -355,22 +357,21 @@ class ReleaseTests(unittest.TestCase):
 
     def test_report_figure_provenance_and_display_sequence(self):
         expected = [
-            ("overview", 1, "3b2cfc244afd95797f5a1d342ae65922ca698dece4215b4c019d7fc9069571d9"),
-            ("capability-map", 3, "d753d9ee61561ad16b3a5634370e5132559d6a13dada8c427b51f43d088a9a55"),
-            ("general-construction", 4, "9e887f6fc6d6d0c3fcba49ac1916ae485a044c71bfe20bd4bc2d3846e3d3c097"),
-            ("fast-slow-assessment", 2, "d5a0fc354093a0e9d30c98439b40416242485248df934599bc42441e844cedc9"),
-            ("safety-adaptation", 5, "26ea03000c699d7a19d882ef3e8a7138b0ea9bbacaa864074321ea2048de2365"),
-            ("evaluation-system", 6, "de563994303d4dbdd42d951c2028321d1f8fa084baa36d795a107ae9b244ef70"),
+            ("overview", 1, "ac7840bb9208173808918d28ce9794b31507d5651c692a2e83dfa00b2e4cc794"),
+            ("fast-slow-assessment", 2, "d98c1733a37fb859263704aea59f30343839e5011ca8791a74069a655f935006"),
+            ("capability-map", 3, "8b6f95bf029e6fdb28d3198da13aa016b00f929d8ef61d7bcca60e686cdb01bd"),
+            ("general-construction", 4, "fc89819d8edd336ca4b765c95280bb6fb5a33a8ab025ab53e8e93363d2300583"),
+            ("evaluation-system", 5, "d491b9237cf6ffbec8c5c9eca4b9a6cb8062eb36c277f6deed01d1cc3bd26635"),
         ]
         allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
         media = release_check.load_media(catalog.ROOT, allowed)
-        self.assertEqual(len(media), 7)
+        self.assertEqual(len(media), 6)
         for slug, figure, checksum in expected:
             record = media[f"assets/images/{slug}.png"]
-            self.assertEqual(record["sha256"], checksum)
             self.assertEqual(record["provenance"]["source_png_sha256"], checksum)
             self.assertEqual(record["provenance"]["report_figure"], figure)
-            self.assertEqual(record["provenance"]["approved_on"], "2026-10-24")
+        self.assertEqual(media["assets/images/singvl-logo.png"]["provenance"]["source_png_sha256"],
+                         "5ae92ec834bc8befc7dd577fb4cafb588feb3c945228ace18e6368729c29ea10")
         for name in ("README.md", "README.zh-CN.md"):
             text = (catalog.ROOT / name).read_text()
             positions = [text.index(f"assets/images/{slug}.png") for slug, _, _ in expected]
@@ -385,10 +386,10 @@ class ReleaseTests(unittest.TestCase):
         chinese = (catalog.ROOT / "README.zh-CN.md").read_text()
         for phrase in ("Both modes emit a short judgment first", "Fast mode stops there",
                        "slow mode continues in the same sequence", "fast multi-rule assessment only",
-                       "no second final verdict or inference-time router", "not a fifth benchmark category"):
+                       "one forward pass returns all short judgments", "not a fifth benchmark category"):
             self.assertIn(phrase, english)
         for phrase in ("两种模式统一先输出短判断", "快模式到此停止", "慢模式在同一序列继续",
-                       "RI-Mask 仅用于多规则快判", "不增加第二最终判决或推理期路由器", "不是第五类评测"):
+                       "RI-Mask 仅用于多规则快判", "一次前向计算即可得到多个短判断", "不是第五类评测"):
             self.assertIn(phrase, chinese)
         self.assertNotIn("without requiring a serial invocation", english)
         self.assertNotIn("不要求每次先快后慢", chinese)

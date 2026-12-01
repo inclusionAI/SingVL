@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/images/singvl-logo.png" width="320" alt="SingVL">
+<img src="assets/images/singvl-logo.png" width="84" alt="">
+
+<h1>SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models</h1>
 
 ### General foundations. Unified expertise. Fast-slow assessment.
 
@@ -30,13 +32,21 @@
 
 *Figure 1. A common multimodal interface, offline capability consolidation, and decision-first application. Teachers provide supervision only during training; one unified model handles inference.*
 
+## One Foundation, Cooperative Fast and Slow Modes
+
+[![Decision-first inference and RI-Mask parallel fast judgments in SingVL](assets/images/fast-slow-assessment.png)](assets/images/fast-slow-assessment.png)
+
+*Figure 2. Both modes emit a short judgment first. Fast mode stops there; slow mode continues in the same sequence to check evidence and rules. RI-Mask applies to fast multi-rule assessment only.*
+
+The ace-of-spades example illustrates how the first-token judgment and its confidence can be used to stop or continue the analysis. In the lower panel, several questions share the computation on one image. Each branch sees only the shared content and its own question and options, so one forward pass returns all short judgments.
+
 ## Three Capability Families, One Foundation
 
 **ZwZ** transfers regional supervision to the full image; **[ZwZ2](https://arxiv.org/abs/2610.37037)** connects evidence across regions. Two complementary approaches explore what supervision to use: **ZoomGain** builds questions from details revealed by zooming, while **[CaptionOPD](https://arxiv.org/abs/2611.32463)** uses region descriptions instead of custom questions. The checkpoints listed below are independent specialist releases, not unified SingVL weights.
 
 [![SingVL capability map: perception, reasoning and cognition, with their specialist directions](assets/images/capability-map.png)](assets/images/capability-map.png)
 
-*Figure 2. Three capability families and eight specialist directions underpin understanding. Domain knowledge experts instantiate cognition in specific domains, rather than forming a fourth family.*
+*Figure 3. Three capability families and eight specialist directions underpin understanding. Domain knowledge experts instantiate cognition in specific domains, rather than forming a fourth family.*
 
 | Family | Specialist directions | Purpose |
 | --- | --- | --- |
@@ -50,27 +60,17 @@
 
 [![Four-stage SingVL construction: specialist supervision, expert-augmented SFT, MOPD consolidation, and evaluation-driven iteration](assets/images/general-construction.png)](assets/images/general-construction.png)
 
-*Figure 3. General four-stage capability construction. Specialists provide examples and teacher supervision during training; the unified model handles inference.*
+*Figure 4. Four-stage construction and its safety extension. The yellow dashed box marks refusal calibration and safety-knowledge CPT. Only the unified model is needed at inference.*
 
 Expert-augmented SFT establishes shared task behavior and narrows the gap between the base model and specialists. MOPD builds on that foundation, consolidating and improving capabilities through teacher supervision on the student's own trajectories. Evaluation checks both **specialist transfer and general-capability retention**, feeding observed failure patterns into the next iteration.
 
 The team's [SF-MOPD paper](https://arxiv.org/abs/2610.02324) studies capability preservation during multi-teacher training. See [methodological context](docs/BACKGROUND.md) for its relationship to external MOPD and the distinction between training-time slow/fast models and inference-time fast/slow reasoning.
 
-## One Foundation, Cooperative Fast and Slow Modes
-
-[![Rule-guided fast-slow cooperation: direct decisions and evidence analysis share model capabilities; RI-Mask supports parallel fast rule assessment](assets/images/fast-slow-assessment.png)](assets/images/fast-slow-assessment.png)
-
-*Figure 4. Both modes emit a short judgment first. Fast mode stops there; slow mode continues in the same sequence with evidence and rule analysis, without revising the judgment. RI-Mask supports fast multi-rule assessment only.*
-
-**Fast mode** stops after the short rule-level judgment; **slow mode** continues with evidence, conditions and exceptions in the same sequence. There is no second final verdict or inference-time router. RI-Mask shares the content prefix and isolates rule branches to reduce repeated content computation in fast assessment only; it does not accelerate slow continuation. Inference does not require calling the independent specialist models in turn.
-
 ## Safety Adaptation: Four Stages to Six Functional Roles
 
 For content safety, the general construction adds **refusal calibration** and **safety-knowledge continual pre-training (CPT)**, while cognition is instantiated through safety-domain knowledge experts.
 
-[![SingVL safety adaptation: refusal calibration and safety-knowledge CPT extend specialist strengthening, SFT, MOPD and evaluation](assets/images/safety-adaptation.png)](assets/images/safety-adaptation.png)
-
-*Figure 5. Safety adaptation preserves the general construction. Six functional components do not mean six serial parameter updates.*
+See the yellow dashed box in [Figure 4](assets/images/general-construction.png). The six functional roles are not six sequential parameter updates.
 
 Refusal calibration targets inappropriate refusal on legitimate analysis; safety-knowledge CPT expands domain context. Specialists can be developed independently, and evaluation produces measurements and update directions rather than a new checkpoint. The figure describes the construction, not measured results or release status for every model variant.
 
@@ -78,9 +78,9 @@ Refusal calibration targets inappropriate refusal on legitimate analysis; safety
 
 [![SingVL evaluation system: four benchmark categories, unified evaluation and evidence-driven attribution](assets/images/evaluation-system.png)](assets/images/evaluation-system.png)
 
-*Figure 6. Public general, public safety, in-house specialist, and in-house end-to-end assessment verify retention, safety generalization, specialist transfer and complete-task effectiveness.*
+*Figure 5. Public general, public safety, in-house specialist, and in-house end-to-end assessment verify retention, safety generalization, specialist transfer and complete-task effectiveness.*
 
-Attribution reuses evaluation outputs to inspect decisive evidence and guide specialist, SFT or MOPD updates; it is not a fifth benchmark category. Held-out examples remain evaluation-only. This schematic includes no private results or case media. Figure numbers follow repository display order, not report numbering.
+Atomic checks and case clustering turn per-example results into a diagnostic suite for model training and application. Attribution is not a fifth benchmark category. Held-out examples remain evaluation-only.
 
 ## Research and Resources
 
