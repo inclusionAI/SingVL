@@ -10,7 +10,7 @@
 
 [English](README.md) · **简体中文**
 
-[研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md) · [最新进展](CHANGELOG.zh-CN.md) · [引用](CITATION.md)
+**[交互式技术导览](https://www.inclusion-ai.org/SingVL/)** · [研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md) · [最新进展](CHANGELOG.zh-CN.md) · [引用](CITATION.md)
 
 </div>
 
