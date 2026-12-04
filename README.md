@@ -10,7 +10,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**[Interactive Technical Overview](https://www.inclusion-ai.org/SingVL/)** · [Papers](papers/README.md) · [Model weights](models/README.md) · [Datasets](datasets/README.md) · [Progress](CHANGELOG.md) · [Citation](CITATION.md)
+**[Interactive Technical Overview](https://www.inclusion-ai.org/SingVL/)** · [Papers](papers/README.md) · [Model weights](models/README.md) · [Datasets](datasets/README.md)
 
 </div>
 
@@ -186,10 +186,6 @@ These research tracks support capability unification and application; they are n
 
 <!-- END GENERATED CATALOG -->
 
-## Progress
-
-[Progress](CHANGELOG.md) records resource updates and research milestones. Continuing work focuses on specialist transfer, general-capability retention, evidence grounding, and broader domain evaluation.
-
 ## Status and Release Notes
 
 <details>
@@ -205,8 +201,6 @@ Private business data, internal scores, and unapproved examples are excluded. Sp
 
 </details>
 
-## Citation, License, and Contributions
-
-Cite the underlying work using [CITATION.md](CITATION.md) and [BibTeX](papers/references.bib). The formal unified-report citation is pending.
+## License and Contributions
 
 Models and datasets retain their upstream terms; no blanket license is assigned to them or to unreleased SingVL assets. See [license policy](LICENSE_POLICY.md), [contribution guidance](CONTRIBUTING.md), [maintenance](docs/MAINTENANCE.md), and [release checks](docs/RELEASE.md).

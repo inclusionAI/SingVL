@@ -10,7 +10,7 @@
 
 [English](README.md) · **简体中文**
 
-**[交互式技术导览](https://www.inclusion-ai.org/SingVL/)** · [研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md) · [最新进展](CHANGELOG.zh-CN.md) · [引用](CITATION.md)
+**[交互式技术导览](https://www.inclusion-ai.org/SingVL/)** · [研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md)
 
 </div>
 
@@ -186,10 +186,6 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 <!-- END GENERATED CATALOG -->
 
-## 进展
-
-[进展记录](CHANGELOG.zh-CN.md)整理资源更新与研究节点。当前持续推进专项能力迁移、通用能力保持、证据忠实度与更广泛的领域评测。
-
 ## 状态与开放说明
 
 <details>
@@ -205,8 +201,6 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 </details>
 
-## 引用、许可与贡献
-
-通过[引用说明](CITATION.md)与 [BibTeX](papers/references.bib)引用具体原始工作，统一报告的正式引用待公布。
+## 许可与贡献
 
 模型与数据集保留各自上游条款，不统一授权，也不为未开放 SingVL 资产预设许可。参见[许可说明](LICENSE_POLICY.md)、[贡献说明](CONTRIBUTING.md)、[维护流程](docs/MAINTENANCE.md)与[发布检查](docs/RELEASE.md)。
