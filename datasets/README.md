@@ -10,6 +10,7 @@ Keep training and evaluation separate. A paper description is not a dataset down
 
 | Asset | Category | Capabilities | Status | Resource | License source | Paper |
 | --- | --- | --- | --- | --- | --- | --- |
+| DocGallery | evaluation | Perception | Publicly available | [Access](https://huggingface.co/datasets/inclusionAI/DocGallery) | [CC BY-NC 4.0](https://huggingface.co/datasets/inclusionAI/DocGallery) | [DocGallery](https://arxiv.org/abs/2612.01118) |
 | ZoomGain-RL-Data | training | Perception | Publicly available | [Access](https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data) | Not announced | [ZoomGain](https://arxiv.org/abs/2611.14076) |
 | ZoomGainBench | evaluation | Perception | Publicly available | [Access](https://huggingface.co/datasets/inclusionAI/ZoomGainBench) | Not announced | [ZoomGain](https://arxiv.org/abs/2611.14076) |
 | ZwZ2-RL-VQA | training | Perception | Publicly available | [Access](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) | Not announced | [ZwZ2](https://arxiv.org/abs/2610.37037) |

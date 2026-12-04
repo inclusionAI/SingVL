@@ -36,6 +36,7 @@ Papers, models and datasets are grouped by capability family and specialist dire
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
+| [DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents](https://arxiv.org/abs/2612.01118) | Tests whether models can combine evidence across regions of a rich document. Its 932 questions come with program-computed answers, evidence regions and intermediate results.<br>[Public preprint](https://arxiv.org/abs/2612.01118) | Benchmarks: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
 | FineRich: Towards Holistic Fine-Grained Text-Rich Image Understanding via Versatile HTML-Based Synthesis | Uses HTML-based synthesis for fine-grained text-rich image understanding.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
 | ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts | Studies content comparison across document layouts.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
 

@@ -96,9 +96,9 @@ Resource snapshot: 2026-12-04.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
-| [Papers](papers/README.md) | 11 | 3 |
+| [Papers](papers/README.md) | 12 | 3 |
 | [Model weights](models/README.md) | 14 | 1 |
-| [Datasets](datasets/README.md) | 6 | 2 |
+| [Datasets](datasets/README.md) | 7 | 2 |
 | Open model interface (Jev-style structured decisions) | [SingVL_S1_27B model card and usage](https://huggingface.co/inclusionAI/SingVL_S1_27B)<br>[SingVL S1 collection](https://huggingface.co/collections/inclusionAI/singvl-s1) | – |
 
 Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count.
@@ -131,6 +131,7 @@ Browse by capability family and specialist direction, with related papers, model
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
+| [DocGallery](https://arxiv.org/abs/2612.01118) | Tests whether models can combine evidence across regions of a rich document. Its 932 questions come with program-computed answers, evidence regions and intermediate results.<br>[Public preprint](https://arxiv.org/abs/2612.01118) | Benchmarks: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
 | FineRich | Uses HTML-based synthesis for fine-grained text-rich image understanding.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
 | ReflowDiff | Studies content comparison across document layouts.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
 

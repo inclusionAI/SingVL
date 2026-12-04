@@ -27,6 +27,15 @@
   ],
   "papers": [
     {
+      "id": "docgallery", "name": "DocGallery", "title": "DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents",
+      "authors": ["Zhiheng Li","Zongyi Li","Hengrui Zhang","Ziyu Su","Jun Lan","Beibei Zhang","Yansi Li","Linhan Cao","Zhiyin Yu","Jiaxian Chen","Jianing Zhang","Haobo Lin","Hao Yu","Kang Liu","Linnan Zhao","Huijia Zhu","Weiqiang Wang","Zongyang Ma","Ziqi Zhang","Chunfeng Yuan","Bing Li","Weiming Hu"], "year": 2026, "arxiv": "2612.01118",
+      "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
+      "summary": {"en": "Tests whether models can combine evidence across regions of a rich document. Its 932 questions come with program-computed answers, evidence regions and intermediate results.", "zh": "评测模型能否串联富文档不同区域的证据。932 道题均提供程序计算的参考答案、证据区域与中间结果。"},
+      "url": "https://arxiv.org/abs/2612.01118", "availability": "open",
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2612.01118", "source_type": "public", "release_review_required": false},
+      "code": null, "verified_on": "2026-12-04"
+    },
+    {
       "id": "zwz", "name": "ZwZ", "title": "Zooming without Zooming: Region-to-Image Distillation for Fine-Grained Multimodal Perception",
       "authors": ["Lai Wei", "Liangbo He", "Jun Lan", "Lingzhong Dong", "Yutong Cai", "Siyuan Li", "Huijia Zhu", "Weiqiang Wang", "Linghe Kong", "Yue Wang", "Zhuosheng Zhang", "Weiran Huang"],
       "year": 2026, "arxiv": "2602.11858", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
@@ -176,6 +185,7 @@
     {"id": "singvl-unified", "name": "SingVL (unified)", "paper": null, "capabilities": ["perception", "reasoning", "cognition"], "track": "unified", "availability": "pending", "url": null, "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "datasets": [
+    {"id": "docgallery-benchmark", "name": "DocGallery", "paper": "docgallery", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/DocGallery", "description_url": "https://arxiv.org/abs/2612.01118", "license": "CC BY-NC 4.0", "license_source": "https://huggingface.co/datasets/inclusionAI/DocGallery", "license_note": "upstream-data-terms", "verified_on": "2026-12-04"},
     {"id": "zoomgain-rl-data", "name": "ZoomGain-RL-Data", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data", "description_url": "https://arxiv.org/abs/2611.14076", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data", "license_note": "upstream-data-terms", "verified_on": "2026-11-23"},
     {"id": "zoomgainbench", "name": "ZoomGainBench", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomGainBench", "description_url": "https://arxiv.org/abs/2611.14076", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomGainBench", "license_note": "upstream-data-terms", "verified_on": "2026-11-23"},
     {"id": "zwz2-rl-vqa", "name": "ZwZ2-RL-VQA", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "description_url": "https://arxiv.org/abs/2610.37037", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "license_note": "upstream-data-terms", "verified_on": "2026-11-04"},

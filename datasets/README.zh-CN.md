@@ -10,6 +10,7 @@
 
 | 资产 | 类别 | 能力 | 状态 | 资源 | 许可来源 | 论文 |
 | --- | --- | --- | --- | --- | --- | --- |
+| DocGallery | 评测 | 感知 | 已开放 | [下载入口](https://huggingface.co/datasets/inclusionAI/DocGallery) | [CC BY-NC 4.0](https://huggingface.co/datasets/inclusionAI/DocGallery) | [DocGallery](https://arxiv.org/abs/2612.01118) |
 | ZoomGain-RL-Data | 训练 | 感知 | 已开放 | [下载入口](https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data) | 未公布 | [ZoomGain](https://arxiv.org/abs/2611.14076) |
 | ZoomGainBench | 评测 | 感知 | 已开放 | [下载入口](https://huggingface.co/datasets/inclusionAI/ZoomGainBench) | 未公布 | [ZoomGain](https://arxiv.org/abs/2611.14076) |
 | ZwZ2-RL-VQA | 训练 | 感知 | 已开放 | [下载入口](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) | 未公布 | [ZwZ2](https://arxiv.org/abs/2610.37037) |

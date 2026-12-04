@@ -96,9 +96,9 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 | 资源 | 已有公开入口 | 待开放 / 链接待补 |
 | --- | --- | --- |
-| [研究论文](papers/README.zh-CN.md) | 11 | 3 |
+| [研究论文](papers/README.zh-CN.md) | 12 | 3 |
 | [模型权重](models/README.zh-CN.md) | 14 | 1 |
-| [数据集](datasets/README.zh-CN.md) | 6 | 2 |
+| [数据集](datasets/README.zh-CN.md) | 7 | 2 |
 | 开放的模型接口（Jev 式结构化研判） | [SingVL_S1_27B 模型卡与用法](https://huggingface.co/inclusionAI/SingVL_S1_27B)<br>[SingVL S1 系列合集](https://huggingface.co/collections/inclusionAI/singvl-s1) | – |
 
 按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，链接待补稿件不计入公开论文数。
@@ -131,6 +131,7 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
+| [DocGallery](https://arxiv.org/abs/2612.01118) | 评测模型能否串联富文档不同区域的证据。932 道题均提供程序计算的参考答案、证据区域与中间结果。<br>[公开预印本](https://arxiv.org/abs/2612.01118) | 评测集: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
 | FineRich | 通过 HTML 合成研究细粒度富文本图像理解。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
 | ReflowDiff | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
 

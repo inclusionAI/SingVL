@@ -36,6 +36,7 @@
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
+| [DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents](https://arxiv.org/abs/2612.01118) | 评测模型能否串联富文档不同区域的证据。932 道题均提供程序计算的参考答案、证据区域与中间结果。<br>[公开预印本](https://arxiv.org/abs/2612.01118) | 评测集: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
 | FineRich: Towards Holistic Fine-Grained Text-Rich Image Understanding via Versatile HTML-Based Synthesis | 通过 HTML 合成研究细粒度富文本图像理解。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
 | ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
 

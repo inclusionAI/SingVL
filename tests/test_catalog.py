@@ -20,8 +20,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 11, "pending": 3}, "models": {"open": 14, "pending": 1},
-            "datasets": {"open": 6, "pending": 2}})
+            "papers": {"open": 12, "pending": 3}, "models": {"open": 14, "pending": 1},
+            "datasets": {"open": 7, "pending": 2}})
 
     def test_s1_interface_and_collection_links(self):
         model = next(m for m in self.data["models"] if m["id"] == "singvl-s1-27b")
@@ -160,8 +160,8 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("PerceptVLM", generated[name])
             self.assertNotIn("（团队确认）", generated[name])
             self.assertNotIn("team-confirmed", generated[name].lower())
-        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 11, "pending": 3})
-        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 11)
+        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 12, "pending": 3})
+        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 12)
         self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
         self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")
 
