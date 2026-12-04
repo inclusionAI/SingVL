@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-25",
+  "as_of": "2026-12-04",
   "project": "SingVL",
   "capabilities": [
     {"id": "perception", "en": "Perception", "zh": "感知"},
@@ -22,6 +22,7 @@
     {"id": "construction", "en": "Capability unification", "zh": "能力统一构建"},
     {"id": "safety-adaptation", "en": "Safety adaptation", "zh": "安全场景扩展"},
     {"id": "analysis", "en": "Mechanistic analysis", "zh": "机制分析"},
+    {"id": "decision-interface", "en": "Decision interface", "zh": "研判接口"},
     {"id": "unified", "en": "Unified SingVL", "zh": "统一 SingVL"}
   ],
   "papers": [
@@ -158,6 +159,7 @@
     {"id": "ctrl", "name": "CTRL", "capabilities": ["perception"], "directions": ["video"], "state": "research", "source_type": "team_confirmed", "summary": {"en": "Cross-frame aggregation and event localization; formal paper title pending.", "zh": "跨帧聚合与事件时间定位；正式论文题名待定。"}}
   ],
   "models": [
+    {"id": "singvl-s1-27b", "name": "SingVL_S1_27B", "paper": null, "capabilities": ["perception", "reasoning"], "track": "decision-interface", "availability": "open", "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B", "collection_url": "https://huggingface.co/collections/inclusionAI/singvl-s1", "license": "Apache-2.0", "license_source": "https://huggingface.co/inclusionAI/SingVL_S1_27B", "license_note": "upstream-base-terms", "verified_on": "2026-12-04"},
     {"id": "zoomgain-4b", "name": "ZoomGain-4B", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZoomGain-4B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZoomGain-4B", "license_note": "upstream-base-terms", "verified_on": "2026-11-23"},
     {"id": "zoomgain-9b", "name": "ZoomGain-9B", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZoomGain-9B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZoomGain-9B", "license_note": "upstream-base-terms", "verified_on": "2026-11-23"},
     {"id": "zwz2-4b", "name": "ZwZ2-4B", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "availability": "open", "url": "https://huggingface.co/inclusionAI/ZwZ2-4B", "license": null, "license_source": "https://huggingface.co/inclusionAI/ZwZ2-4B", "license_note": "upstream-base-terms", "verified_on": "2026-11-04"},

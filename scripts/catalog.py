@@ -87,7 +87,7 @@ def validate(data):
         for item in data[kind]:
             extra = ("title authors year arxiv directions summary publication code" if kind == "papers"
                      else "paper license license_source license_note")
-            if kind == "papers" and "collection_url" in item:
+            if kind in ("papers", "models") and "collection_url" in item:
                 extra += " collection_url"
                 public_url(item["collection_url"])
                 require((item["collection_url"] or "").startswith("https://huggingface.co/collections/"),
@@ -304,6 +304,8 @@ def index(data, kind, lang):
         rows = []
         for item in data[kind]:
             access = link("下载入口" if zh else "Access", item["url"]) if item["url"] else ("无已核实入口" if zh else "No verified access")
+            if item.get("collection_url"):
+                access += "<br>" + link("系列合集" if zh else "Series collection", item["collection_url"])
             license_text = link(item["license"], item["license_source"]) if item["license"] else ("未公布" if zh else "Not announced")
             paper = papers.get(item["paper"])
             related = link(paper["name"], paper["url"]) if paper else ("技术报告待开放" if zh else "Report pending")
@@ -323,10 +325,20 @@ def homepage(data, lang):
     zh = lang == "zh"
     c = counts(data)
     suffix = ".zh-CN" if zh else ""
+    rows = [[link(label, f"{kind}/README{suffix}.md"), c[kind].get("open", 0), c[kind].get("pending", 0)]
+            for kind, label in zip(("papers", "models", "datasets"),
+                                   ("研究论文", "模型权重", "数据集") if zh else ("Papers", "Model weights", "Datasets"))]
+    for model in data["models"]:
+        if model["track"] == "decision-interface" and model["availability"] == "open":
+            label = model["name"] + (" 模型卡与用法" if zh else " model card and usage")
+            links = [link(label, model["url"])]
+            if model.get("collection_url"):
+                links.append(link("SingVL S1 系列合集" if zh else "SingVL S1 collection", model["collection_url"]))
+            rows.append(["开放的模型接口（Jev 式结构化研判）" if zh else
+                         "Open model interface (Jev-style structured decisions)", "<br>".join(links), "–"])
     out = [(f"资源核对日期：{data['as_of']}。" if zh else f"Resource snapshot: {data['as_of']}."), "",
            table(["资源", "已有公开入口", "待开放 / 链接待补"] if zh else ["Resource", "Publicly accessible", "Pending release / link"],
-                 [[link(label, f"{kind}/README{suffix}.md"), c[kind].get("open", 0), c[kind].get("pending", 0)]
-                  for kind, label in zip(("papers", "models", "datasets"), ("研究论文", "模型权重", "数据集") if zh else ("Papers", "Model weights", "Datasets"))]), ""]
+                 rows), ""]
     out += [("按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，链接待补稿件不计入公开论文数。" if zh else
             "Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count."), "",
             research_sections(data, lang, 3)]

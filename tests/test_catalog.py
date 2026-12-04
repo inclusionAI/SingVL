@@ -20,8 +20,16 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 11, "pending": 3}, "models": {"open": 13, "pending": 1},
+            "papers": {"open": 11, "pending": 3}, "models": {"open": 14, "pending": 1},
             "datasets": {"open": 6, "pending": 2}})
+
+    def test_s1_interface_and_collection_links(self):
+        model = next(m for m in self.data["models"] if m["id"] == "singvl-s1-27b")
+        for lang in catalog.LANGS:
+            row = next(line for line in catalog.homepage(self.data, lang).splitlines() if "Jev" in line)
+            for url in (model["url"], model["collection_url"]):
+                self.assertIn(f"]({url})", row)
+                self.assertIn(f"]({url})", catalog.index(self.data, "models", lang))
 
     def test_generated_files_match(self):
         first = catalog.render(self.data)
