@@ -7,7 +7,7 @@
 <meta name="description" content="SingVL strengthens eight specialist capabilities in perception, reasoning and cognition and unifies them in one vision-language model through expert-augmented SFT and multi-teacher on-policy distillation.">
 <meta property="og:title" content="SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models">
 <meta property="og:description" content="Eight specialists, one deployable student, rule-guided fast and slow assessment.">
-<link rel="icon" type="image/svg+xml" href="assets/a1692ea88496ee5d584f.svg">
+<link rel="icon" type="image/png" href="assets/singvl-logo-5ae92ec834bc.png">
 <style>
 /* SingVL project page. Brand colours from the logo: indigo #16245A, teal #10AD9F, coral #FF6A4A. */
 
@@ -50,16 +50,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav.show { transform: none; }
 .nav .wrap { display: flex; align-items: center; gap: 28px; width: 100%; }
 .nav .brand { display: flex; align-items: center; gap: 10px; font: 650 19px/1 var(--display); color: var(--indigo); letter-spacing: -.01em; }
-.nav .brand img { width: 30px; height: 30px; }
+.nav .brand img { width: 36px; height: auto; }
 .nav .brand:hover { text-decoration: none; }
 .nav ul { display: flex; gap: 2px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 .nav li a { display: block; padding: 8px 13px; border-radius: 999px; color: var(--ink-2); font: 500 14px/1 var(--sans); transition: background .2s, color .2s; }
 .nav li a:hover { background: rgba(17, 24, 51, .06); text-decoration: none; }
 .nav li a.active { background: var(--indigo); color: #fff; }
-.nav .brand .b-dark { display: none; }
 .nav.dark { background: rgba(10, 15, 44, .78); border-bottom-color: rgba(255, 255, 255, .09); }
 .nav.dark .brand { color: #fff; }
-.nav.dark .brand .b-light { display: none; } .nav.dark .brand .b-dark { display: block; }
 .nav.dark li a { color: rgba(255, 255, 255, .76); }
 .nav.dark li a:hover { background: rgba(255, 255, 255, .1); }
 .nav.dark li a.active { background: #fff; color: var(--indigo); }
@@ -82,7 +80,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-mask-image: radial-gradient(120% 90% at 30% 0%, #000 0%, transparent 78%); mask-image: radial-gradient(120% 90% at 30% 0%, #000 0%, transparent 78%); }
 .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--brand-grad); opacity: .9; }
 .hero-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 20px; align-items: center; }
-.hero .logo { width: 292px; margin: 0 0 30px -4px; }
+.wordmark { display: inline-flex; align-items: center; gap: .24em; color: inherit; font: 700 1em/1 Arial, sans-serif; }
+.wordmark img { display: block; height: 1.1em; width: auto; }
+.hero .wordmark { font-size: 58px; margin: 0 0 30px; }
 .hero h1 { font: 600 clamp(30px, 3.45vw, 44px)/1.12 var(--display); letter-spacing: -.025em; margin: 0 0 20px; }
 .nw { white-space: nowrap; }
 .hero h1 .grad { background: linear-gradient(92deg, #5FE3D3 0%, #B9C3FF 48%, #FFB09A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -375,6 +375,7 @@ footer { padding: 30px 0 38px; background: #0A0F2C; border-top: 1px solid rgba(2
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 footer img { height: 30px; width: auto; }
 footer .f-brand { display: flex; align-items: center; gap: 14px; }
+footer .wordmark { color: #fff; font-size: 24px; }
 
 /* ---------- reveal on scroll ---------- */
 .fade { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
@@ -404,7 +405,7 @@ footer .f-brand { display: flex; align-items: center; gap: 14px; }
 @media (max-width: 680px) {
   .wrap { padding: 0 16px; }
   .hero { padding-top: 40px; }
-  .hero .logo { width: 220px; }
+  .hero .wordmark { font-size: 44px; }
   section.block { padding: 72px 0 68px; }
   .night section.block { padding: 68px 0 28px; }
   .night section.block + section.block { padding: 36px 0 68px; }
@@ -466,7 +467,7 @@ footer .f-brand { display: flex; align-items: center; gap: 14px; }
 
 <nav class="nav" id="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="b-light" src="assets/a1692ea88496ee5d584f.svg" alt=""><img class="b-dark" src="assets/33d70ac56fe832cca9e0.svg" alt="">SingVL</a>
+    <a class="brand" href="#top"><img src="assets/singvl-logo-5ae92ec834bc.png" width="147" height="114" alt="">SingVL</a>
     <ul>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#fastslow">Fast and slow</a></li>
@@ -484,7 +485,7 @@ footer .f-brand { display: flex; align-items: center; gap: 14px; }
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero-main">
     <div>
-      <img class="logo" src="assets/db555e6c790a1ece6246.svg" alt="SingVL">
+      <div class="wordmark"><img src="assets/singvl-logo-5ae92ec834bc.png" width="147" height="114" alt=""><span>SingVL</span></div>
       <h1>Strengthening and Unifying <span class="grad">Specialist Capabilities</span> in <span class="nw">Vision-Language Models</span></h1>
       <div class="meta"><span>Ant AI Safety Lab</span><span class="dot"></span><span>Technical Report</span><span class="dot"></span><span>November 2026</span></div>
       <div class="btns">
@@ -700,7 +701,7 @@ footer .f-brand { display: flex; align-items: center; gap: 14px; }
 
 <footer>
   <div class="wrap">
-    <div class="f-brand"><img src="assets/db555e6c790a1ece6246.svg" alt="SingVL"><span>Ant AI Safety Lab</span></div>
+    <div class="f-brand"><span class="wordmark"><img src="assets/singvl-logo-5ae92ec834bc.png" width="147" height="114" alt="">SingVL</span><span>Ant AI Safety Lab</span></div>
     <span>Figures and numbers on this page are taken from the SingVL technical report.</span>
   </div>
 </footer>
@@ -963,7 +964,7 @@ function initOrbit() {
   const pulses = [0, 1].map(() => S('circle', { cx, cy, r: 66, fill: 'none', stroke: '#fff', 'stroke-width': 1.4, 'stroke-opacity': 0 }, svg));
   const cring = S('circle', { cx, cy, r: 72, fill: 'none', stroke: 'url(#oring)', 'stroke-width': 2.6, 'stroke-dasharray': '118 32.8', 'stroke-linecap': 'round' }, svg);
   const disc = S('circle', { cx, cy, r: 63, fill: '#fff' }, svg);
-  S('image', { href: 'assets/a1692ea88496ee5d584f.svg', x: cx - 46, y: cy - 48, width: 92, height: 92 }, svg);
+  S('image', { href: 'assets/singvl-logo-5ae92ec834bc.png', x: cx - 46, y: cy - 48, width: 92, height: 92 }, svg);
   // nodes
   nodes.forEach((n, i) => {
     const f = FAM[n.s.fam], s = n.s;
@@ -1030,7 +1031,7 @@ const tip = () => $('#tip');
 function showTip(e, html) { const t = tip(); t.innerHTML = html; t.classList.add('on'); moveTip(e); }
 function moveTip(e) { const t = tip(); const x = Math.min(window.innerWidth - t.offsetWidth - 12, e.clientX + 14); t.style.left = x + 'px'; t.style.top = (e.clientY - t.offsetHeight - 12) + 'px'; }
 function hideTip() { tip().classList.remove('on'); }
-const ICON_SRC = { singvl: 'assets/a1692ea88496ee5d584f.svg', qwen: 'assets/25c443cd39526b4cb102.svg', kimi: 'assets/f069a7443946e4c3f650.svg' };
+const ICON_SRC = { singvl: 'assets/singvl-logo-5ae92ec834bc.png', qwen: 'assets/25c443cd39526b4cb102.svg', kimi: 'assets/f069a7443946e4c3f650.svg' };
 
 function initCompare() {
   const host = $('#panels');
@@ -1125,7 +1126,7 @@ function initDecision() {
   const gM = S('g', { opacity: 0 }, svg);
   arrow(gM, 'M170 89 H198');
   box(gM, 202, 50, 84, 80, { stroke: '#CFE9E5', fill: '#F3FBFA' });
-  S('image', { href: 'assets/a1692ea88496ee5d584f.svg', x: 222, y: 58, width: 44, height: 44 }, gM);
+  S('image', { href: 'assets/singvl-logo-5ae92ec834bc.png', x: 222, y: 58, width: 44, height: 44 }, gM);
   label(gM, 244, 120, 'SingVL', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: C.indigo });
   label(gM, 244, 40, 'first-token readout', { 'text-anchor': 'middle', 'font-size': 10.5, fill: C.muted });
   // fast judgement + gauge
@@ -1234,7 +1235,7 @@ function initRIMask() {
   label(svg, 72, 188, 'content tokens', { 'text-anchor': 'middle', 'font-size': 10.5, fill: C.muted });
   // model bar
   const bar = S('rect', { x: 156, y: 96, width: 262, height: 38, rx: 10, fill: C.indigo }, svg);
-  S('image', { href: 'assets/33d70ac56fe832cca9e0.svg', x: 214, y: 104, width: 22, height: 22 }, svg);
+  S('image', { href: 'assets/singvl-logo-5ae92ec834bc.png', x: 214, y: 104, width: 22, height: 22 }, svg);
   label(svg, 242, 120, 'SingVL + RI-Mask', { 'font-size': 14, 'font-weight': 600, fill: '#fff', 'font-style': 'italic' });
   arrow(svg, 'M134 115 H152');
   label(svg, 287, 22, 'Parallel fast judgements', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.ink });
@@ -1374,17 +1375,16 @@ function initTable1() {
 }
 
 function initBirdKey() {
-  // the logo, with each part labelled by the family it stands for
   const svg = $('#birdKey');
-  const parts = [
-    { f: 'p', fill: '#10AD9F', d: 'M166.67 222.44L161.26 229.48A149.46 149.46 0 0 0 144.51 256.97L60.99 434.70Q56.37 444.52 65.77 439.09L148.23 391.48L169.09 401.96A137.40 137.40 0 0 0 416.84 310.96L379.33 149.35L384.13 122.19A110.89 110.89 0 0 0 246.28 144.03Z' },
-    { f: 'c', fill: '#16245A', d: 'M400.54 122.83L393.31 132.47L367.46 135.24A91.60 91.60 0 0 0 272.29 146.04L269.32 142.24L166.67 222.44L285.78 67.43A65.09 65.09 0 0 1 395.89 78.55Q401.05 93.55 415.08 90.02L448.62 81.56Q455.63 79.79 449.93 84.24Z' },
-    { f: 'r', fill: '#FF6A4A', d: 'M361.74 127.64Q377.59 133.43 400.54 122.83L453.28 117.29Q460.48 116.53 454.05 119.85L406.56 144.37Q396.93 149.35 399.13 159.97L426.12 290.21A149.46 149.46 0 0 1 148.23 391.48L176.57 375.12A96.42 96.42 0 0 0 361.74 337.42Z' },
-  ];
-  const g = S('g', { transform: 'translate(0 20)' }, svg);
-  parts.forEach(p => S('path', { d: p.d, fill: p.fill, 'data-f': p.f, style: 'transition:opacity .3s' }, g));
-  S('path', { d: 'M365.35 129.04A96.42 96.42 0 0 0 283.42 303.36A38.57 38.57 0 1 1 227.63 345.64L176.57 375.12A96.42 96.42 0 0 0 177.58 377.43L173.20 379.43A101.24 101.24 0 0 0 366.54 339.18L361.72 339.10A96.42 96.42 0 0 0 310.58 252.28A38.57 38.57 0 1 1 365.35 206.25Z', fill: '#fff' }, g);
-  S('circle', { cx: 351.85, cy: 85.39, r: 12.66, fill: '#fff' }, g);
+  S('image', { href: 'assets/singvl-logo-5ae92ec834bc.png', x: 60, y: 70, width: 400, height: 310 }, svg);
+  // Invisible hit areas retain filtering without redrawing or tinting the logo.
+  const hits = {
+    c: '218,175 301,72 458,72 458,118 355,150 300,130',
+    r: '295,160 355,142 420,126 396,292 297,370 106,374 162,320 293,315',
+    p: '65,375 88,265 218,155 291,140 310,184 282,268 184,307'
+  };
+  for (const [f, points] of Object.entries(hits))
+    S('polygon', { points, fill: 'transparent', 'data-f': f }, svg);
   const L = [
     { f: 'c', from: [330, 108], to: [560, 70], name: 'Cognition', sub: 'indigo head' },
     { f: 'r', from: [404, 262], to: [560, 250], name: 'Reasoning', sub: 'coral breast' },
@@ -1456,7 +1456,7 @@ function initPipeline() {
   // output
   const gO = S('g', {}, svg);
   S('rect', { x: 852, y: 74, width: 134, height: 112, rx: 16, fill: '#EAF8F6', stroke: '#9EDCD3' }, gO);
-  S('image', { href: 'assets/a1692ea88496ee5d584f.svg', x: 889, y: 84, width: 60, height: 60 }, gO);
+  S('image', { href: 'assets/singvl-logo-5ae92ec834bc.png', x: 889, y: 84, width: 60, height: 60 }, gO);
   label(gO, 919, 168, 'SingVL', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: C.indigo, 'font-style': 'italic' });
   // bottom row
   const gB = S('g', {}, svg);
