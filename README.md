@@ -10,7 +10,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**[Interactive Technical Overview](https://www.inclusion-ai.org/SingVL/)** · [Papers](papers/README.md) · [Model weights](models/README.md) · [Datasets](datasets/README.md)
+**[SingVL Project Page](https://www.inclusion-ai.org/SingVL/)** · [Papers](papers/README.md) · [Model weights](models/README.md) · [Datasets](datasets/README.md)
 
 </div>
 
