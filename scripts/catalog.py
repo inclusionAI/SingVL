@@ -328,14 +328,6 @@ def homepage(data, lang):
     rows = [[link(label, f"{kind}/README{suffix}.md"), c[kind].get("open", 0), c[kind].get("pending", 0)]
             for kind, label in zip(("papers", "models", "datasets"),
                                    ("研究论文", "模型权重", "数据集") if zh else ("Papers", "Model weights", "Datasets"))]
-    for model in data["models"]:
-        if model["track"] == "decision-interface" and model["availability"] == "open":
-            label = model["name"] + (" 模型卡与用法" if zh else " model card and usage")
-            links = [link(label, model["url"])]
-            if model.get("collection_url"):
-                links.append(link("SingVL S1 系列合集" if zh else "SingVL S1 collection", model["collection_url"]))
-            rows.append(["开放的模型接口（Jev 式结构化研判）" if zh else
-                         "Open model interface (Jev-style structured decisions)", "<br>".join(links), "–"])
     out = [(f"资源核对日期：{data['as_of']}。" if zh else f"Resource snapshot: {data['as_of']}."), "",
            table(["资源", "已有公开入口", "待开放 / 链接待补"] if zh else ["Resource", "Publicly accessible", "Pending release / link"],
                  rows), ""]

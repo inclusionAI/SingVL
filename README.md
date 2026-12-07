@@ -30,7 +30,7 @@ SingVL (27B) outperforms its Qwen3.6-27B baseline in all four categories and lea
 - **Cooperative assessment**: emit a short judgment first; fast mode stops there, while slow mode continues with evidence and rule analysis in the same sequence.
 - **Adaptable applications**: extend the general construction with domain knowledge and adaptation, accounting for quality and inference budgets.
 
-> **Release status**: the **SingVL S1** decision model is public. See [Research and Resources](#research-and-resources) for the model card and series collection. The full technical report is still in preparation.
+See [Research and Resources](#research-and-resources) for papers, specialist models, and datasets.
 
 ## SingVL Overview
 
@@ -92,14 +92,13 @@ Atomic checks and case clustering turn per-example results into a diagnostic sui
 
 <!-- BEGIN GENERATED CATALOG -->
 
-Resource snapshot: 2026-12-04.
+Resource snapshot: 2026-12-07.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
 | [Papers](papers/README.md) | 12 | 3 |
-| [Model weights](models/README.md) | 14 | 1 |
+| [Model weights](models/README.md) | 13 | 1 |
 | [Datasets](datasets/README.md) | 7 | 2 |
-| Open model interface (Jev-style structured decisions) | [SingVL_S1_27B model card and usage](https://huggingface.co/inclusionAI/SingVL_S1_27B)<br>[SingVL S1 collection](https://huggingface.co/collections/inclusionAI/singvl-s1) | – |
 
 Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count.
 
@@ -193,7 +192,7 @@ These research tracks support capability unification and application; they are n
 
 Disclosure and anonymous-review requirements must be checked before publication. Submission is not acceptance. Manuscripts awaiting a public link and the CTRL research line appear in their specialist groups but do not count as publicly accessible papers.
 
-The model index distinguishes the S1 decision model from independent specialist checkpoints. A public paper does not imply that its code or data is available. See the [status policy](docs/PUBLICATION_POLICY.md).
+A public paper does not imply that its code or data is available. See the [status policy](docs/PUBLICATION_POLICY.md).
 
 Six functional components do not mean six serial parameter updates; evaluation produces measurements, not a new checkpoint. Both modes begin with a short judgment: fast stops, while slow continues with evidence and rule analysis in the same sequence. Method publication does not establish adoption in every checkpoint, calibrated probabilities, or completed factuality validation.
 
