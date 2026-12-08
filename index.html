@@ -1315,7 +1315,7 @@ function initSpecialists() {
   const grid = $('#specGrid');
   grid.innerHTML = SPECIALISTS.map(s => {
     const f = FAM[s.fam];
-    const imagePath = `assets/figure3/${s.id}.webp`;
+    const imagePath = `assets/figure3/${s.id}.webp?v=6c2ef946`;
     const thumb = `<a class="thumb" href="${imagePath}" target="_blank" rel="noopener" aria-label="Open full-size ${s.name} example in a new tab"><img src="${imagePath}" alt="${s.alt}" loading="lazy"></a>`;
     const opts = s.opts ? `<div class="opts">${s.opts.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>` : '';
     const res = s.gain != null
