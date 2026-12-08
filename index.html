@@ -802,7 +802,7 @@ const SPECIALISTS = [
   { id: 'instr', fam: 'r', icon: 'instr', name: 'Instruction Following', short: 'Instruction', alt: 'Horizontal bars compare average annualized costs by industry in millions of U.S. dollars.',
     q: 'Which rule conjunction matches this chart?',
     ctx: 'R2: Utilities above Software. R8: Correct x-axis label. R10: Insurance = 15.76. R11: Energy &gt; US Federal. R12: High-tech is highest.',
-    ref: 'Reference: <b>A</b><br>Banking ranks first at 18.37, ahead of High tech at 14.69, so R12 is false.',
+    ref: 'Reference: <b>A</b><br>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12<br>Banking ranks first at 18.37, ahead of High tech at 14.69, so R12 is false.',
     how: 'Image questions and reasoning traces are decomposed into conditions; attribute, count and spatial changes generate near-negative alternatives, and Boolean expressions are built with a unique correct answer. The model follows the supplied expression instead of inferring an unstated policy priority.',
     gain: null, ret: null, unified: [77.49, 85.75] },
   { id: 'know', fam: 'c', icon: 'know', name: 'Knowledge Injection', short: 'Knowledge', alt: 'Close-up portrait of the horned animal to be identified.',
