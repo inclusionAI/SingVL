@@ -355,14 +355,15 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .night .eyebrow { color: #7EE6D8; }
 .night .eyebrow .idx { color: #FFA48E; }
 .night h2 { color: #fff; }
-.find-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.find-group { margin: 32px 0 12px; color: #fff; font: 600 22px/1.3 var(--display); }
+.find-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .find { padding: 24px 24px 22px; position: relative; overflow: hidden; }
 .night .find { background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .3s, transform .3s; }
 .night .find.fade.in { transition: opacity .7s ease, transform .7s ease, border-color .3s; }
 .night .find:hover { border-color: color-mix(in srgb, var(--fl) 55%, transparent); }
 .find.p { --fl: #5FE3D3; } .find.r { --fl: #FFA48E; } .find.c { --fl: #AFBCF7; }
 .find::before { content: ''; position: absolute; right: -50px; top: -50px; width: 150px; height: 150px; border-radius: 50%; background: var(--fl); opacity: .12; }
-.find .no { display: flex; align-items: baseline; gap: 12px; font: 600 11.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--fl); }
+.find .no { display: flex; align-items: baseline; gap: 12px; font: 600 12px/1.35 var(--sans); letter-spacing: 0; text-transform: uppercase; color: var(--fl); }
 .find .no span { font: 600 40px/1 var(--display); letter-spacing: -.03em; color: #fff; opacity: .92; }
 .find b { display: block; position: relative; z-index: 1; font: 600 18px/1.35 var(--display); letter-spacing: -.005em; color: #fff; margin: 16px 0 8px; }
 .find p { position: relative; z-index: 1; margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
@@ -668,13 +669,23 @@ footer .wordmark { color: #fff; font-size: 24px; }
   <div class="wrap">
     <div class="eyebrow"><span class="idx">06</span>Findings</div>
     <h2>What the construction taught us</h2>
+    <h3 class="find-group">Specialist capabilities</h3>
     <div class="find-grid">
-      <div class="card find p fade"><div class="no"><span>01</span>PERCEPTION</div><b>Seeing details and connecting evidence are complementary targets.</b><p>ZwZ transfers privileged local observations into full-image perception, and ZwZ2 extends supervision to relationships among several relevant regions. The progression builds evidence discovery into the model rather than a longer chain of crop calls at inference.</p></div>
-      <div class="card find p fade"><div class="no"><span>02</span>VIDEO</div><b>Local temporal evidence and global context constrain each other.</b><p>Localized actions support whole-video interpretation, while events elsewhere determine what a brief segment means. Aggregation, temporal order and context therefore need complementary supervision and evaluation.</p></div>
-      <div class="card find p fade"><div class="no"><span>03</span>TEXT-RICH</div><b>The supervision unit is a correspondence, not an isolated string.</b><p>Question, region, text, structure and answer must remain aligned across data construction, learning and evaluation, which links fine-grained recognition to parsing and grounded document reasoning.</p></div>
-      <div class="card find c fade"><div class="no"><span>04</span>KNOWLEDGE</div><b>Reweighting generated facts does not supply facts never generated.</b><p>RoCo strengthens reference-supported content along the student&rsquo;s rollout, while ACE supplies direct supervision for missing factual anchors. Knowledge injection needs both.</p></div>
-      <div class="card find r fade"><div class="no"><span>05</span>DOMAIN</div><b>Domain assessment must learn both the decision and the use of its rule.</b><p>Dynamic-rule examples make the judgment conditional on the supplied criteria, and correctness-gated process rewards refine the analysis only when the conclusion is right.</p></div>
-      <div class="card find r fade"><div class="no"><span>06</span>SAFETY</div><b>Lower refusal is an entry condition, not an assessment score.</b><p>A model that answers more review requests is not necessarily a better moderator. The quality of its judgments, general retention and responses to harmful requests are evaluated separately.</p></div>
+      <div class="card find p fade"><div class="no"><span>01</span>Fine-Grained Image Perception</div><b>A model must find and connect details in the full image, not just recognize them in a crop.</b></div>
+      <div class="card find p fade"><div class="no"><span>02</span>Video Understanding</div><b>A decisive moment must be located in the video and interpreted in the context of the full sequence.</b></div>
+      <div class="card find p fade"><div class="no"><span>03</span>Adversarial OCR</div><b>Even when text is faint or distorted, a reading must be supported by visible strokes rather than a plausible guess.</b></div>
+      <div class="card find p fade"><div class="no"><span>04</span>Text-Rich Understanding</div><b>Correctly transcribed text can still yield the wrong answer when linked to the wrong part of a document.</b></div>
+      <div class="card find r fade"><div class="no"><span>05</span>Intent Understanding</div><b>Recover the same intent across different wording without discarding conditions that change the request.</b></div>
+      <div class="card find r fade"><div class="no"><span>06</span>Instruction Following</div><b>The supplied rule, not a familiar label, should govern the decision.</b></div>
+      <div class="card find c fade"><div class="no"><span>07</span>Knowledge Injection</div><b>New domain and long-tail knowledge must transfer to unfamiliar contexts without displacing general capabilities.</b></div>
+      <div class="card find c fade"><div class="no"><span>08</span>Domain Expertise</div><b>Domain expertise means knowing when the available facts justify a decision, not just which facts matter.</b></div>
+    </div>
+    <h3 class="find-group">Training stages</h3>
+    <div class="find-grid">
+      <div class="card find r fade"><div class="no"><span>09</span>Refusal Suppression</div><b>Elicit the model&rsquo;s existing risk knowledge before deciding which knowledge is missing.</b></div>
+      <div class="card find r fade"><div class="no"><span>10</span>Safety Knowledge CPT</div><b>Teach the background needed to interpret risk, not verdicts tied to today&rsquo;s rules.</b></div>
+      <div class="card find c fade"><div class="no"><span>11</span>Expert-Augmented SFT</div><b>Demonstrations narrow the gap between student and specialists; pooling them does not itself unify expertise.</b></div>
+      <div class="card find c fade"><div class="no"><span>12</span>Multi-Teacher On-Policy Distillation</div><b>Route each task to its teacher so the student receives guidance even when its response diverges from demonstrations.</b></div>
     </div>
   </div>
 </section>
