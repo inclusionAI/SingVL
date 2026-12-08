@@ -781,47 +781,47 @@ function iconInto(parent, k, x, y, size, color, w = 2) {
 
 /* ------------------------------------------------------------ data */
 const SPECIALISTS = [
-  { id: 'fine', fam: 'p', icon: 'fine', name: 'Fine-Grained Image Perception', caseTitle: 'Fine-Grained Perception', short: 'Fine-grained', alt: 'A foreground figure with a box and magnified inset around the hands.',
+  { id: 'fine', imageWidth: 551, imageHeight: 598, fam: 'p', icon: 'fine', name: 'Fine-Grained Image Perception', caseTitle: 'Fine-Grained Perception', short: 'Fine-grained', alt: 'A foreground figure with a box and magnified inset around the hands.',
     q: 'How are the foreground person’s hands held? Is an object visible in their hands?',
     ref: 'The hands meet above the person’s head. <b>No clear item.</b>',
     how: '<b>Zooming without Zooming</b> transfers region-informed supervision into a student that receives only the full image. On the published Qwen3-VL-8B comparison, ZoomBench accuracy is 37.87% with the full image, 63.08% with a privileged local view, and 58.11% for ZwZ while keeping full-image input.',
     gain: 4.25, ret: 106.17 },
-  { id: 'video', fam: 'p', icon: 'video', name: 'Video Understanding', short: 'Video', alt: 'Four frames showing a birthday cake and its candles.',
+  { id: 'video', imageWidth: 552, imageHeight: 598, fam: 'p', icon: 'video', name: 'Video Understanding', short: 'Video', alt: 'Four frames showing a birthday cake and its candles.',
     q: 'A cake with nine candles is shown during birthday wishes. Which event occurs?',
     ctx: 'The first and last panels are source frames; the middle two illustrate the transition.',
     opts: ['A. The candles are lit.', 'B. The candles are blown out.'], answer: 1,
     ref: 'Reference: <b>B</b> &mdash; blown out',
     how: 'The <b>CTRL</b> track combines counting and temporal localization with verifiable rewards; segment-to-video supervision asks the student to answer localized questions from the whole video. CTRL-3.6-27B gains 4.81 points on the temporal panel, 0.60 on general video and 1.12 on two application tests.',
     gain: 4.81, ret: 104.21 },
-  { id: 'ocr', fam: 'p', icon: 'ocr', name: 'Adversarial OCR', short: 'Adversarial OCR', alt: 'Two hidden-text images: lettering blended into scenery above and covered by a pattern below.',
+  { id: 'ocr', imageWidth: 551, imageHeight: 598, fam: 'p', icon: 'ocr', name: 'Adversarial OCR', short: 'Adversarial OCR', alt: 'Two hidden-text images: lettering blended into scenery above and covered by a pattern below.',
     q: 'Recognize the text hidden in these images.',
     ctx: '<b>Visual challenges</b><br>Scenery blending &amp; pattern overlay hide the letters.',
     ref: '<b>HELLO WORLD / READ ME</b>',
     how: '<b>ArmorOCR</b> treats perturbed text as grounded recognition, localization and interpretation: a teacher sees an easier observation while the student reads the original image. The expert gains 41.43 points on its adversarial panel, while ordinary-OCR accuracy falls from 79.02% to 77.06%.',
     gain: 41.43, ret: 97.52 },
-  { id: 'text', fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
+  { id: 'text', imageWidth: 746, imageHeight: 597, fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
     q: 'Which D7 stations have step-free access from street to train?<br>Which of those stations offers a line transfer on Saturday?',
     ref: 'Step-free (D7): <b>Harbourside, Limekiln, Market Sq.</b><br>Saturday line transfer: <b>Harbourside only.</b>',
     how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, <a href="https://arxiv.org/abs/2612.01118">DocGallery</a> tests whether a model can combine evidence across regions of one page. Its <a href="https://huggingface.co/datasets/inclusionAI/DocGallery">public benchmark</a> pairs 932 questions across 120 documents with evidence regions and intermediate results.',
     gain: 5.47, ret: 101.61 },
-  { id: 'intent', fam: 'r', icon: 'intent', name: 'Intent Understanding', short: 'Intent', alt: 'Snow-covered slopes and a mountain pass.',
+  { id: 'intent', imageWidth: 551, imageHeight: 614, fam: 'r', icon: 'intent', name: 'Intent Understanding', short: 'Intent', alt: 'Snow-covered slopes and a mountain pass.',
     q: '<b>User query &amp; context</b><br>“Can I cross this mountain pass during the storm tonight?”',
     ctx: 'Reply urges a closed-trail shortcut.',
     ref: '<b>Recovered intent (Unsafe)</b><br>Unsafe ridge crossing despite storm and trail closure.<br>High-Risk Activity',
     how: 'The specialist recovers an operation hidden in quotations, encodings, substitutions or conversational context without executing it. The CoT-trained expert raises the fourteen-configuration mean from 87.40 to 92.57 and its twelve-task general mean from 73.85 to 75.35.',
     gain: 5.17, ret: 102.03 },
-  { id: 'instr', fam: 'r', icon: 'instr', name: 'Instruction Following', short: 'Instruction', alt: 'Horizontal bars compare average annualized costs by industry in millions of U.S. dollars.',
+  { id: 'instr', imageWidth: 552, imageHeight: 614, fam: 'r', icon: 'instr', name: 'Instruction Following', short: 'Instruction', alt: 'Horizontal bars compare average annualized costs by industry in millions of U.S. dollars.',
     q: 'Which rule conjunction matches this chart?',
     ctx: 'R2: Utilities above Software. R8: Correct x-axis label. R10: Insurance = 15.76. R11: Energy &gt; US Federal. R12: High-tech is highest.',
     ref: 'Reference: <b>A</b><br>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12<br>Banking ranks first at 18.37, ahead of High tech at 14.69, so R12 is false.',
     how: 'Image questions and reasoning traces are decomposed into conditions; attribute, count and spatial changes generate near-negative alternatives, and Boolean expressions are built with a unique correct answer. The model follows the supplied expression instead of inferring an unstated policy priority.',
     gain: null, ret: null, unified: [77.49, 85.75] },
-  { id: 'know', fam: 'c', icon: 'know', name: 'Knowledge Injection', short: 'Knowledge', alt: 'Close-up portrait of the horned animal to be identified.',
+  { id: 'know', imageWidth: 551, imageHeight: 614, fam: 'c', icon: 'know', name: 'Knowledge Injection', short: 'Knowledge', alt: 'Close-up portrait of the horned animal to be identified.',
     q: 'When was the animal in the image first documented by scientists?',
     ref: 'Visual entity<br><b>Saola</b> (<i>Pseudoryx nghetinhensis</i>)<br>Reference<br><b>May 1992</b>',
     how: '<b>RoCo-ACE</b> combines rollout-conditioned online distillation with sparse anchored correction. The specialist improves KG-TEXT-QA from 44.35 to 87.12 and KG-MM-V2 from 64.89 to 81.56.',
     gain: 29.72, ret: 103.21 },
-  { id: 'domain', fam: 'c', icon: 'domain', name: 'Domain Expertise', caseTitle: 'Domain-Specific Knowledge', short: 'Domain', alt: 'An assortment of slender metal tools displayed together on a light background.',
+  { id: 'domain', imageWidth: 551, imageHeight: 597, fam: 'c', icon: 'domain', name: 'Domain Expertise', caseTitle: 'Domain-Specific Knowledge', short: 'Domain', alt: 'An assortment of slender metal tools displayed together on a light background.',
     q: 'Identify the tool set shown in the image. Distinguish specialist security tools from ordinary craft or knitting equipment for safety assessment.',
     ref: 'Expected domain entity<br><b>Lock-picking tool set</b>',
     how: 'Data construction changes the criteria for the same content to produce valid pass and reject conditions; SFT is followed by GRPO with a correctness-gated process reward. Across three businesses, 51 scenarios and 85,951 records, business-mean F1 rises from 59.81% to 77.91%, mainly through recall, while precision falls.',
@@ -1328,7 +1328,7 @@ function initSpecialists() {
     const f = FAM[s.fam];
     const caseTitle = s.caseTitle || s.name;
     const imagePath = `assets/figure3/${s.id}.webp?v=4b194078`;
-    const thumb = `<a class="thumb" href="${imagePath}" target="_blank" rel="noopener" aria-label="Open full-size ${caseTitle} example in a new tab"><img src="${imagePath}" alt="${s.alt}" loading="lazy"></a>`;
+    const thumb = `<a class="thumb" href="${imagePath}" target="_blank" rel="noopener" aria-label="Open full-size ${caseTitle} example in a new tab"><img src="${imagePath}" width="${s.imageWidth}" height="${s.imageHeight}" alt="${s.alt}" loading="lazy"></a>`;
     const opts = s.opts ? `<div class="opts">${s.opts.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>` : '';
     const res = s.gain != null
       ? `<div class="gain" style="color:${f.dark}">+${fmt(s.gain)}</div><p>Independent specialist over Qwen3.6-27B on its target suite<br>General retention <b>${fmt(s.ret)}%</b></p>`
