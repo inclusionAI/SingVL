@@ -162,7 +162,8 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 @container (min-width: 1160px) { .model-key ol { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @container (max-width: 620px) { .model-key ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pgroups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 0; }
-.pgroups span { text-align: center; font: 600 11.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.pgroups span, .panel-row-title { text-align: center; font: 600 11.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.panel-row-title { display: none; grid-column: 1 / -1; margin: 0; }
 .size-legend i.hatch { background: repeating-linear-gradient(45deg, var(--coral) 0 3px, #FFE3DB 3px 6px); border: 1px solid var(--coral-2); }
 .model-key .striped { background-image: repeating-linear-gradient(135deg, transparent 0 4px, #fff8 4px 5px); }
 .panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -403,6 +404,8 @@ footer .wordmark { color: #fff; font-size: 24px; }
   .sec-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 32px; }
   .sec-head .prose { padding-top: 0; }
   .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .pgroups { display: none; }
+  .panel-row-title { display: block; }
   .two, .spec-grid { grid-template-columns: minmax(0, 1fr); }
   .families { grid-template-columns: minmax(0, 1fr); }
   .bird-key { max-width: 260px; margin: 0 auto; }
@@ -1063,6 +1066,11 @@ function initCompare() {
   };
   const bars = [];
   COMPARE.panels.forEach((p, pi) => {
+    if (p.group !== COMPARE.panels[pi - 1]?.group) {
+      const title = document.createElement('h4');
+      title.className = 'panel-row-title'; title.textContent = p.group;
+      host.appendChild(title);
+    }
     const div = document.createElement('div'); div.className = 'panel';
     const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p.title}: ` + COMPARE.models.map((m, i) => `${i + 1}. ${m.label}: ${fmt(p.v[i])}`).join(', ') });
     div.appendChild(svg);
