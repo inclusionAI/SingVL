@@ -535,11 +535,12 @@ footer .wordmark { color: #fff; font-size: 24px; }
           <span><i style="background:#3C8DBC"></i><em>Kimi-K3 (<b class="par">2.8T</b>)</em></span>
           <span><i style="background:#7FCFC2"></i><em>Qwen3.5-<b class="par">397B</b>-A17B</em></span>
           <span><i style="background:#D3EEE9"></i><em>Qwen3.5-<b class="par">122B</b>-A10B</em></span>
+          <span><i style="background:#E4AE70"></i><em>Gemma 4 <b class="par">31B</b> IT</em></span>
         </div>
       </div>
       <div class="pgroups"><span>Public benchmarks</span><span>In-house benchmarks</span></div>
       <div class="panels" id="panels"></div>
-      <p class="note">Category means on a 0 to 100 scale; axis ranges differ across panels, so compare the reported scores rather than bar heights across categories. With 27B parameters, SingVL ranks first among the five models on Public Safety, In-House Specialist and End-to-End Content Moderation; on Public General it scores 79.60, close to Qwen3.5-397B-A17B (79.81). Hover a bar for its gap to the foundation.</p>
+      <p class="note">Category means on a 0 to 100 scale; axis ranges differ across panels, so compare the reported scores rather than bar heights across categories. With 27B parameters, SingVL ranks first among the six models on Public Safety, In-House Specialist and End-to-End Content Moderation; on Public General it scores 79.60, close to Qwen3.5-397B-A17B (79.81). Hover a bar for its gap to the foundation. <a href="https://github.com/inclusionAI/SingVL/blob/main/assets/images/benchmark-comparison.png">View the report figure</a>.</p>
     </div>
   </div>
 </section>
@@ -835,12 +836,13 @@ const COMPARE = {
     { name: 'Kimi-K3', par: '2.8T', icon: 'kimi', fill: '#3C8DBC' },
     { name: 'Qwen3.5-', par: '397B', tail: '-A17B', icon: 'qwen', fill: '#7FCFC2' },
     { name: 'Qwen3.5-', par: '122B', tail: '-A10B', icon: 'qwen', fill: '#D3EEE9' },
+    { name: 'Gemma 4 ', par: '31B', tail: ' IT', icon: 'gemma', fill: '#E4AE70' },
   ],
   panels: [
-    { title: 'Public General', n: 12, group: 'Public benchmarks', range: [70, 85], ticks: [70, 75, 80, 85], v: [79.60, 74.53, 82.09, 79.81, 78.96] },
-    { title: 'Public Safety', n: 20, group: 'Public benchmarks', range: [70, 85], ticks: [70, 75, 80, 85], v: [81.12, 79.77, 78.88, 77.55, 75.91] },
-    { title: 'In-House Specialist', n: 55, group: 'In-house benchmarks', range: [50, 75], ticks: [50, 55, 60, 65, 70, 75], v: [70.61, 60.00, 62.99, 58.36, 59.92] },
-    { title: 'End-to-End Content Moderation', n: 20, group: 'In-house benchmarks', range: [60, 95], ticks: [60, 70, 80, 90], v: [89.52, 72.40, 83.08, 68.03, 65.08] },
+    { title: 'Public General', n: 12, group: 'Public benchmarks', range: [70, 85], ticks: [70, 75, 80, 85], v: [79.60, 74.53, 82.09, 79.81, 78.96, 76.41] },
+    { title: 'Public Safety', n: 20, group: 'Public benchmarks', range: [70, 85], ticks: [70, 75, 80, 85], v: [81.12, 79.77, 78.88, 77.55, 75.91, 76.54] },
+    { title: 'In-House Specialist', n: 55, group: 'In-house benchmarks', range: [50, 75], ticks: [50, 55, 60, 65, 70, 75], v: [70.61, 60.00, 62.99, 58.36, 59.92, 56.68] },
+    { title: 'End-to-End Content Moderation', n: 20, group: 'In-house benchmarks', range: [60, 95], ticks: [60, 70, 80, 90], v: [89.52, 72.40, 83.08, 68.03, 65.08, 74.50] },
   ],
 };
 const fullName = m => m.name + m.par + (m.tail || '');
@@ -1039,11 +1041,11 @@ const tip = () => $('#tip');
 function showTip(e, html) { const t = tip(); t.innerHTML = html; t.classList.add('on'); moveTip(e); }
 function moveTip(e) { const t = tip(); const x = Math.min(window.innerWidth - t.offsetWidth - 12, e.clientX + 14); t.style.left = x + 'px'; t.style.top = (e.clientY - t.offsetHeight - 12) + 'px'; }
 function hideTip() { tip().classList.remove('on'); }
-const ICON_SRC = { singvl: 'assets/singvl-logo-5ae92ec834bc.png', qwen: 'assets/25c443cd39526b4cb102.svg', kimi: 'assets/f069a7443946e4c3f650.svg' };
+const ICON_SRC = { singvl: 'assets/singvl-logo-5ae92ec834bc.png', qwen: 'assets/25c443cd39526b4cb102.svg', kimi: 'assets/f069a7443946e4c3f650.svg', gemma: 'assets/gemma-mark-blue-6b7a8e17.png' };
 
 function initCompare() {
   const host = $('#panels');
-  const W = 240, H = 274, top = 54, bot = 262, left = 30, bw = 30, gap = 10;
+  const W = 240, H = 274, top = 54, bot = 262, left = 30, bw = 25, gap = 8;
   const barPath = (x, h, r = 4) => {
     if (h < 0.05) return `M${x} ${bot}h${bw}`;
     const rr = Math.min(r, h), y = bot - h;
@@ -1064,7 +1066,7 @@ function initCompare() {
       if (t !== lo) S('line', { x1: left, x2: W - 4, y1: y(t), y2: y(t), stroke: '#ECEAE4', 'stroke-width': 1 }, svg);
       T('text', { x: left - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 11, fill: C.muted, 'font-family': 'Inter' }, t, svg);
     });
-    const x0 = left + 14;
+    const x0 = left + (W - 4 - left - COMPARE.models.length * (bw + gap) + gap) / 2;
     const hits = [];
     COMPARE.models.forEach((m, i) => {
       const x = x0 + i * (bw + gap), v = p.v[i], own = i === 0;
