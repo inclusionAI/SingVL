@@ -150,14 +150,21 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .chart-card { padding: 28px 28px 20px; }
 .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; margin-bottom: 8px; }
 .chart-head h3 { margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--ink-2); }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.legend em { font-style: normal; }
+.chart-card { container-type: inline-size; }
+.model-key { margin-top: 18px; padding: 12px 0; border-block: 1px solid var(--line); }
+.model-key h4 { margin: 0 0 8px; font: 600 14px/1.3 var(--sans); color: var(--ink); }
+.model-key ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; list-style: none; margin: 0; padding: 0; }
+.model-key li { display: flex; align-items: center; gap: 5px; font: 500 13px/1.35 var(--sans); color: var(--ink); min-width: 0; }
+.model-key .swatch { display: grid; place-items: center; flex: 0 0 19px; height: 19px; border: 1px solid rgba(17,24,51,.45); border-radius: 3px; font: 700 11px/1 var(--sans); color: #101629; }
+.model-key .on-dark { color: white; }
+.model-key img { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.model-key .model-name { overflow-wrap: anywhere; }
+@container (min-width: 1160px) { .model-key ol { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container (max-width: 620px) { .model-key ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pgroups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 0; }
 .pgroups span { text-align: center; font: 600 11.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 9px; border-bottom: 1px solid var(--line); }
-.legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(17, 24, 51, .55); display: inline-block; }
-.legend i.hatch, .size-legend i.hatch { background: repeating-linear-gradient(45deg, var(--coral) 0 3px, #FFE3DB 3px 6px); border: 1px solid var(--coral-2); }
-.legend .par { color: var(--coral-2); font-weight: 600; }
+.size-legend i.hatch { background: repeating-linear-gradient(45deg, var(--coral) 0 3px, #FFE3DB 3px 6px); border: 1px solid var(--coral-2); }
+.model-key .striped { background-image: repeating-linear-gradient(135deg, transparent 0 4px, #fff8 4px 5px); }
 .panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .panel svg { width: 100%; height: auto; overflow: visible; }
 .panel .bar { transition: opacity .2s; }
@@ -529,17 +536,10 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="card chart-card fade">
       <div class="chart-head">
         <h3>SingVL against its foundation and larger models</h3>
-        <div class="legend">
-          <span><i class="hatch"></i><em>SingVL (<b class="par">27B</b>)</em></span>
-          <span><i style="background:#2B3F8C"></i><em>Qwen3.6-<b class="par">27B</b> (base)</em></span>
-          <span><i style="background:#3C8DBC"></i><em>Kimi-K3 (<b class="par">2.8T</b>)</em></span>
-          <span><i style="background:#7FCFC2"></i><em>Qwen3.5-<b class="par">397B</b>-A17B</em></span>
-          <span><i style="background:#D3EEE9"></i><em>Qwen3.5-<b class="par">122B</b>-A10B</em></span>
-          <span><i style="background:#E4AE70"></i><em>Gemma 4 <b class="par">31B</b> IT</em></span>
-        </div>
       </div>
       <div class="pgroups"><span>Public benchmarks</span><span>In-house benchmarks</span></div>
       <div class="panels" id="panels"></div>
+      <div class="model-key"><h4 id="model-key-title">Models (left to right in each panel)</h4><ol id="model-key" aria-labelledby="model-key-title"></ol></div>
       <p class="note">Category means on a 0 to 100 scale; axis ranges differ across panels, so compare the reported scores rather than bar heights across categories. With 27B parameters, SingVL ranks first among the six models on Public Safety, In-House Specialist and End-to-End Content Moderation; on Public General it scores 79.60, close to Qwen3.5-397B-A17B (79.81). Hover a bar for its gap to the foundation. <a href="https://github.com/inclusionAI/SingVL/blob/main/assets/images/benchmark-comparison.png">View the report figure</a>.</p>
     </div>
   </div>
@@ -831,12 +831,12 @@ const SPECIALISTS = [
 
 const COMPARE = {
   models: [
-    { name: 'SingVL', par: '27B', icon: 'singvl', fill: 'url(#hatch)', stroke: C.coral2 },
-    { name: 'Qwen3.6', par: '27B', note: 'base', icon: 'qwen', fill: '#2B3F8C' },
-    { name: 'Kimi-K3', par: '2.8T', icon: 'kimi', fill: '#3C8DBC' },
-    { name: 'Qwen3.5-', par: '397B', tail: '-A17B', icon: 'qwen', fill: '#7FCFC2' },
-    { name: 'Qwen3.5-', par: '122B', tail: '-A10B', icon: 'qwen', fill: '#D3EEE9' },
-    { name: 'Gemma 4 ', par: '31B', tail: ' IT', icon: 'gemma', fill: '#E4AE70' },
+    { label: 'SingVL (27B)', icon: 'singvl', fill: '#1F2A74' },
+    { label: 'Qwen3.6-27B (base)', icon: 'qwen', fill: '#2C68B1' },
+    { label: 'Kimi-K3 (2.8T)', icon: 'kimi', fill: '#3A9DC0' },
+    { label: 'Qwen3.5-397B-A17B', icon: 'qwen', fill: '#8AD5C3' },
+    { label: 'Qwen3.5-122B-A10B', icon: 'qwen', fill: '#D3F0E6' },
+    { label: 'Gemma 4 31B IT', icon: 'gemma', fill: '#E4AE70' },
   ],
   panels: [
     { title: 'Public General', n: 12, group: 'Public benchmarks', range: [70, 85], ticks: [70, 75, 80, 85], v: [79.60, 74.53, 82.09, 79.81, 78.96, 76.41] },
@@ -845,7 +845,6 @@ const COMPARE = {
     { title: 'End-to-End Content Moderation', n: 20, group: 'In-house benchmarks', range: [60, 95], ticks: [60, 70, 80, 90], v: [89.52, 72.40, 83.08, 68.03, 65.08, 74.50] },
   ],
 };
-const fullName = m => m.name + m.par + (m.tail || '');
 
 const STAGES = { // Table 2: base, SFT, SingVL (MOPD)
   rows: [
@@ -1045,7 +1044,18 @@ const ICON_SRC = { singvl: 'assets/singvl-logo-5ae92ec834bc.png', qwen: 'assets/
 
 function initCompare() {
   const host = $('#panels');
-  const W = 240, H = 274, top = 54, bot = 262, left = 30, bw = 25, gap = 8;
+  const legend = $('#model-key');
+  COMPARE.models.forEach((m, i) => {
+    const item = document.createElement('li'), swatch = document.createElement('span');
+    swatch.className = 'swatch' + (i < 2 ? ' on-dark' : '') + (i === 0 ? ' striped' : '');
+    swatch.style.backgroundColor = m.fill;
+    swatch.textContent = i + 1;
+    const icon = document.createElement('img'), name = document.createElement('span');
+    icon.src = ICON_SRC[m.icon]; icon.alt = '';
+    name.className = 'model-name'; name.textContent = m.label;
+    item.append(swatch, icon, name); legend.appendChild(item);
+  });
+  const W = 240, H = 284, top = 54, bot = 262, left = 30, bw = 25, gap = 8;
   const barPath = (x, h, r = 4) => {
     if (h < 0.05) return `M${x} ${bot}h${bw}`;
     const rr = Math.min(r, h), y = bot - h;
@@ -1054,12 +1064,12 @@ function initCompare() {
   const bars = [];
   COMPARE.panels.forEach((p, pi) => {
     const div = document.createElement('div'); div.className = 'panel';
-    const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p.title}: ` + COMPARE.models.map((m, i) => `${fullName(m)} ${fmt(p.v[i])}`).join(', ') });
+    const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${p.title}: ` + COMPARE.models.map((m, i) => `${i + 1}. ${m.label}: ${fmt(p.v[i])}`).join(', ') });
     div.appendChild(svg);
     const defs = S('defs', {}, svg);
     const pat = S('pattern', { id: 'hatch' + pi, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-    S('rect', { width: 6, height: 6, fill: '#FFE3DB' }, pat);
-    S('rect', { width: 3, height: 6, fill: C.coral }, pat);
+    S('rect', { width: 6, height: 6, fill: COMPARE.models[0].fill }, pat);
+    S('rect', { width: 1, height: 6, fill: 'white' }, pat);
     const [lo, hi] = p.range;
     const y = v => bot - (v - lo) / (hi - lo) * (bot - top);
     p.ticks.forEach(t => {
@@ -1071,12 +1081,13 @@ function initCompare() {
     COMPARE.models.forEach((m, i) => {
       const x = x0 + i * (bw + gap), v = p.v[i], own = i === 0;
       const g = S('g', { class: 'bar' }, svg);
-      const r = S('path', { d: barPath(x, 0), fill: own ? `url(#hatch${pi})` : m.fill, stroke: own ? C.coral2 : 'rgba(17,24,51,.5)', 'stroke-width': own ? 1.5 : 0.8, 'stroke-linejoin': 'round' }, g);
-      const lbl = T('text', { x: x + bw / 2, y: bot - 6, 'text-anchor': 'middle', 'font-size': own ? 13 : 11.5, 'font-weight': own ? 700 : 600, fill: own ? C.coral2 : C.ink2, 'font-family': 'Outfit', opacity: 0 }, fmt(v), g);
+      const r = S('path', { d: barPath(x, 0), fill: own ? `url(#hatch${pi})` : m.fill, stroke: own ? m.fill : 'rgba(17,24,51,.5)', 'stroke-width': own ? 1.5 : 0.8, 'stroke-linejoin': 'round' }, g);
+      T('text', { x: x + bw / 2, y: bot + 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.ink2 }, i + 1, g);
+      const lbl = T('text', { x: x + bw / 2, y: bot - 6, 'text-anchor': 'middle', 'font-size': own ? 13 : 11.5, 'font-weight': own ? 700 : 600, fill: own ? m.fill : C.ink2, 'font-family': 'Outfit', opacity: 0 }, fmt(v), g);
       const ic = S('image', { href: ICON_SRC[m.icon], x: x + bw / 2 - 9, y: bot - 40, width: 18, height: 18, opacity: 0 }, g);
       const dv = v - p.v[1];
       const hit = S('rect', { x: x - gap / 2, y: top - 34, width: bw + gap, height: bot - top + 34, fill: 'transparent' });
-      hit.addEventListener('mouseenter', e => { div.classList.add('hov'); g.classList.add('on'); showTip(e, `<b>${fullName(m)}</b>${m.note ? ' (base)' : ''}<br>${p.title}: <b>${fmt(v)}</b>${i === 1 ? '' : `<br><span class="${dv >= 0 ? 'up' : 'dn'}">${signed(dv)}</span> vs Qwen3.6-27B`}`); });
+      hit.addEventListener('mouseenter', e => { div.classList.add('hov'); g.classList.add('on'); showTip(e, `<b>${m.label}</b><br>${p.title}: <b>${fmt(v)}</b>${i === 1 ? '' : `<br><span class="${dv >= 0 ? 'up' : 'dn'}">${signed(dv)}</span> vs Qwen3.6-27B`}`); });
       hit.addEventListener('mousemove', moveTip);
       hit.addEventListener('mouseleave', () => { div.classList.remove('hov'); g.classList.remove('on'); hideTip(); });
       hits.push(hit);
