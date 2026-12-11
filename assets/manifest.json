@@ -100,17 +100,17 @@
     {
       "path": "assets/images/benchmark-comparison.png",
       "media_type": "image/png",
-      "sha256": "ce657a27f68be2444ae8cb14a5d882e3386e4f879db182cc494ef46e6bdd02ad",
+      "sha256": "62cdc86c84b0e1854ad1b0e0fc9f8369e48903961215649beb9f1ffe8e43624a",
       "width": 3744,
       "height": 1424,
-      "description": "Five-model comparison across general, safety, specialist and end-to-end benchmarks.",
+      "description": "Six-model comparison across general, safety, specialist and end-to-end benchmarks.",
       "provenance": {
         "source": "SingVL English technical report front-page benchmark chart",
         "source_filename": "singvl_benchmark.png",
         "report_figure": "front-benchmark",
-        "approved_on": "2026-12-01",
-        "source_png_sha256": "ce657a27f68be2444ae8cb14a5d882e3386e4f879db182cc494ef46e6bdd02ad",
-        "source_pdf_sha256": "9a35f209da3144c9291274de857d08ab2556c8d1f87edb3030de142546898763",
+        "approved_on": "2026-12-11",
+        "source_png_sha256": "62cdc86c84b0e1854ad1b0e0fc9f8369e48903961215649beb9f1ffe8e43624a",
+        "source_pdf_sha256": "dc82b281b127e85b5ae412e7b02cb31f653212f3eeb0fafb006b5525f85f9022",
         "method": "Byte-for-byte copy of the approved full-page PNG; decoded RGBA verified identical."
       }
     }

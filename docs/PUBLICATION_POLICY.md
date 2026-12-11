@@ -13,7 +13,7 @@ Resource access and scholarly review status are separate axes.
 
 Explicit team confirmation is first-hand information and is preserved in catalog provenance metadata even when external pages have not yet reflected it. Such entries retain `source_type: team_confirmed` and a pre-publication disclosure/anonymous-review check, without a provenance suffix in displayed status labels. Their status is not downgraded to preprint solely because public search did not find the venue decision; no public proof URL is fabricated.
 
-CaptionOPD 已公开预印本，计入公开论文数。FineRich、ReflowDiff 按正式题名与投稿状态归入对应专项；在有公开论文入口前，不计入公开论文数。ZwZ2 仅保留一个正式条目及其投稿状态与公开资源。CTRL 题名未定，仅列为研究线。技术报告首页五模型对比图中的四类均分已获准公开；这一许可不涵盖其他内部评测分数、逐样本结果或原始业务素材。员工分工和内部网址也不公开。
+CaptionOPD 已公开预印本，计入公开论文数。FineRich、ReflowDiff 按正式题名与投稿状态归入对应专项；在有公开论文入口前，不计入公开论文数。ZwZ2 仅保留一个正式条目及其投稿状态与公开资源。CTRL 题名未定，仅列为研究线。技术报告首页六模型对比图（含 Gemma 4 31B IT）中的四类均分已获准公开；这一许可不涵盖其他内部评测分数、逐样本结果或原始业务素材。员工分工和内部网址也不公开。
 
 ## Current Evidence Boundaries
 

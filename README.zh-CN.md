@@ -18,9 +18,9 @@
 
 ## 评测结果
 
-[![四类评测、五个模型对比。SingVL 在公开通用、公开安全、内部专精能力、内部端到端审核上的均分分别为 79.60、81.12、70.61、89.52。](assets/images/benchmark-comparison.png)](assets/images/benchmark-comparison.png)
+[![四类评测、六个模型对比。SingVL 在公开通用、公开安全、内部专精能力、内部端到端审核上的均分分别为 79.60、81.12、70.61、89.52。](assets/images/benchmark-comparison.png)](assets/images/benchmark-comparison.png)
 
-SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在其中三类居五个模型之首；公开通用类由 Kimi-K3 领先。图中分数为百分制类别均分，各子图纵轴范围不同，柱高应在**同一子图内**比较。
+SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在其中三类居六个模型之首；公开通用类由 Kimi-K3 领先。图中分数为百分制类别均分，各子图纵轴范围不同，柱高应在**同一子图内**比较。
 
 ## SingVL 能做什么
 

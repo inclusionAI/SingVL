@@ -375,9 +375,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(media), 7)
         chart = media["assets/images/benchmark-comparison.png"]["provenance"]
         self.assertEqual(chart["source_png_sha256"],
-                         "ce657a27f68be2444ae8cb14a5d882e3386e4f879db182cc494ef46e6bdd02ad")
+                         "62cdc86c84b0e1854ad1b0e0fc9f8369e48903961215649beb9f1ffe8e43624a")
         self.assertEqual(chart["source_pdf_sha256"],
-                         "9a35f209da3144c9291274de857d08ab2556c8d1f87edb3030de142546898763")
+                         "dc82b281b127e85b5ae412e7b02cb31f653212f3eeb0fafb006b5525f85f9022")
         for slug, figure, checksum in expected:
             record = media[f"assets/images/{slug}.png"]
             self.assertEqual(record["provenance"]["source_png_sha256"], checksum)

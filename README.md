@@ -18,9 +18,9 @@
 
 ## Benchmark Results
 
-[![Five-model comparison across four benchmark categories. SingVL scores 79.60 on public general, 81.12 on public safety, 70.61 on in-house specialist, and 89.52 on in-house end-to-end moderation.](assets/images/benchmark-comparison.png)](assets/images/benchmark-comparison.png)
+[![Six-model comparison across four benchmark categories. SingVL scores 79.60 on public general, 81.12 on public safety, 70.61 on in-house specialist, and 89.52 on in-house end-to-end moderation.](assets/images/benchmark-comparison.png)](assets/images/benchmark-comparison.png)
 
-SingVL (27B) outperforms its Qwen3.6-27B baseline in all four categories and leads the five models in three; Kimi-K3 leads on public general. Bars show category means on a 100-point scale. Compare models **within** each panel: the four vertical axes have different ranges.
+SingVL (27B) outperforms its Qwen3.6-27B baseline in all four categories and leads the six models in three; Kimi-K3 leads on public general. Bars show category means on a 100-point scale. Compare models **within** each panel: the four vertical axes have different ranges.
 
 ## What SingVL Brings
 
