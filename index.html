@@ -3,10 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Resolve explicit locale links before layout, even when storage is blocked.
+  (() => {
+    let lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'zh' && lang !== 'en') {
+      try { lang = localStorage.getItem('singvl-language'); } catch {}
+    }
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  })();
+</script>
 <title>SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models</title>
 <meta name="description" content="SingVL strengthens eight specialist capabilities in perception, reasoning and cognition and unifies them in one vision-language model through expert-augmented SFT and multi-teacher on-policy distillation.">
 <meta property="og:title" content="SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models">
 <meta property="og:description" content="Eight specialists, one deployable student, rule-guided fast and slow assessment.">
+<link rel="canonical" href="https://www.inclusion-ai.org/SingVL/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.inclusion-ai.org/SingVL/">
+<meta property="og:site_name" content="SingVL">
+<meta property="og:image" content="https://www.inclusion-ai.org/SingVL/assets/singvl-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SingVL (27B) ranks first among six models on three of four benchmark categories.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models">
+<meta name="twitter:description" content="Eight specialists, one vision-language model. Explore the research, results and technical report.">
+<meta name="twitter:image" content="https://www.inclusion-ai.org/SingVL/assets/singvl-social.png">
+<meta name="twitter:image:alt" content="SingVL leads three of four categories in a six-model comparison.">
 <link rel="icon" type="image/png" href="assets/singvl-logo-5ae92ec834bc.png">
 <style>
 /* SingVL project page. Brand colours from the logo: indigo #16245A, teal #10AD9F, coral #FF6A4A. */
@@ -83,7 +107,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wordmark { display: inline-flex; align-items: center; gap: .24em; color: inherit; font: 700 1em/1 Arial, sans-serif; }
 .wordmark img { display: block; height: 1.1em; width: auto; }
 .hero .wordmark { font-size: 58px; margin: 0 0 30px; }
-.hero h1 { font: 600 clamp(30px, 3.45vw, 44px)/1.12 var(--display); letter-spacing: -.025em; margin: 0 0 20px; }
+.hero h1 { font: 600 44px/1.12 var(--display); letter-spacing: 0; margin: 0 0 20px; text-wrap: balance; }
+@media (max-width: 1140px) { .hero h1 { font-size: 36px; } }
+@media (max-width: 680px) { .hero h1 { font-size: 30px; } }
 .nw { white-space: nowrap; }
 .hero h1 .grad { background: linear-gradient(92deg, #5FE3D3 0%, #B9C3FF 48%, #FFB09A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: rgba(255, 255, 255, .76); font: 500 15px/1.4 var(--sans); margin-bottom: 28px; }
@@ -95,7 +121,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.primary { background: #fff; color: var(--indigo); border-color: #fff; box-shadow: 0 8px 26px -8px rgba(95, 227, 211, .55); }
 .btn.primary:hover { background: #F1F4FF; box-shadow: 0 12px 30px -8px rgba(95, 227, 211, .7); }
 .btn svg { width: 17px; height: 17px; }
-.btn .soon { font-weight: 500; font-size: 12px; opacity: .7; }
 .orbit { width: 100%; max-width: 600px; margin: -8px -14px -8px auto; aspect-ratio: 1; overflow: visible; }
 .orbit text { font-family: var(--display); }
 .onode { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 38%; transition: transform .25s cubic-bezier(.2, .9, .3, 1.2);
@@ -265,7 +290,16 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 @keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .spec .how { padding: 8px 22px 16px; font-size: 13.5px; color: var(--ink-2); line-height: 1.58; }
 .spec .how b { color: var(--ink); font-weight: 600; }
-.spec .res { margin-top: auto; padding: 14px 22px 16px; border-top: 1px solid var(--line); background: #FCFBF9; display: flex; gap: 18px; align-items: center; }
+.resources { padding: 0 22px 16px; margin-top: auto; }
+.resources > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 13px; font-size: 13px; line-height: 1.85; }
+.resources span, .finding-paper span { font-weight: 600; color: var(--ink-2); }
+.resources a, .finding-paper a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.resources a { color: var(--indigo-2); text-decoration-color: #abb7dd; }
+.resources a:hover { color: #006b64; text-decoration-color: currentColor; }
+.finding-paper { margin-top: 14px; font-size: 14px; }
+.finding-paper span { color: #dce3f4; margin-right: 8px; }
+.finding-paper a { color: var(--fl); }
+.spec .res { padding: 14px 22px 16px; border-top: 1px solid var(--line); background: #FCFBF9; display: flex; gap: 18px; align-items: center; }
 .spec .res .gain { font: 600 27px/1 var(--display); letter-spacing: -.02em; min-width: 88px; }
 .spec .res p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
 .ph-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
@@ -383,7 +417,7 @@ footer .f-brand { display: flex; align-items: center; gap: 14px; }
 footer .wordmark { color: #fff; font-size: 24px; }
 
 /* ---------- reveal on scroll ---------- */
-.fade { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.fade.awaiting { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .fade.in { opacity: 1; transform: none; }
 .stats .fade:nth-child(2), .recover .fade:nth-child(2), .metrics .fade:nth-child(2), .two .fade:nth-child(2) { transition-delay: .09s; }
 .stats .fade:nth-child(3), .recover .fade:nth-child(3) { transition-delay: .18s; }
@@ -406,7 +440,6 @@ footer .wordmark { color: #fff; font-size: 24px; }
   .two, .spec-grid { grid-template-columns: minmax(0, 1fr); }
   .families { grid-template-columns: minmax(0, 1fr); }
   .bird-key { max-width: 260px; margin: 0 auto; }
-  .nav ul { display: none; }
 }
 @media (max-width: 680px) {
   .wrap { padding: 0 16px; }
@@ -473,7 +506,42 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
 @media (max-width: 680px) {
   .language { right: 16px; }
   .nav .wrap { padding-right: 122px; }
-  .hero { padding-top: 56px; }
+}
+.nav-toggle { display: none; }
+@media (max-width: 1100px) {
+  .hero { padding-top: 86px; }
+  .nav { transform: none; }
+  .nav .wrap { gap: 12px; }
+  .nav .brand { font-size: 17px; gap: 5px; letter-spacing: 0; }
+  .nav .brand img { width: 28px; }
+  .language { position: fixed; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    margin-left: auto; padding: 0 5px; border: 0; background: none; color: var(--indigo); font: 600 14px/1 var(--sans); }
+  .nav-toggle::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .nav:not(.show), .nav.dark { background: #101a43; }
+  .nav:not(.show) .brand, .nav:not(.show) .nav-toggle, .nav.dark .nav-toggle { color: white; }
+  .nav ul { display: none; position: absolute; inset: 100% 0 auto; padding: 8px 16px 14px;
+    background: #fff; border-top: 1px solid var(--line); box-shadow: var(--shadow-lg);
+    max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-toggle[aria-expanded="true"] + ul { display: block; }
+  .nav li { counter-increment: toc; }
+  .nav ul li a { display: flex; align-items: center; gap: 16px; min-height: 45px; border-radius: 6px; color: var(--ink-2); }
+  .nav li a::before { content: counter(toc, decimal-leading-zero); font: 600 12px/1 var(--sans); color: #526083; }
+  .nav ul li a:is(:hover, .active) { color: var(--indigo); background: var(--indigo-t); }
+  .nav ul li a.active { font-weight: 650; }
+}
+@media (max-width: 365px) {
+  .nav .wrap { gap: 4px; }
+  .nav .brand { font-size: 15px; }
+  .nav .brand img { width: 23px; }
+  .nav-toggle { gap: 7px; font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .hero h1 .nw { white-space: normal; }
+  .hero h1 { overflow-wrap: anywhere; }
+  .btns .btn { padding-inline: 12px; font-size: 14px; min-height: 44px; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -515,7 +583,8 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
 <nav class="nav" id="nav" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/singvl-logo-5ae92ec834bc.png" width="147" height="114" alt="">SingVL</a>
-    <ul>
+    <button type="button" class="nav-toggle" aria-controls="sections" aria-expanded="false" data-zh="目录">Sections</button>
+    <ul id="sections">
       <li><a href="#overview">Overview</a></li>
       <li><a href="#fastslow">Fast and slow</a></li>
       <li><a href="#specialists">Specialists</a></li>
@@ -538,10 +607,10 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div>
       <div class="wordmark"><img src="assets/singvl-logo-5ae92ec834bc.png" width="147" height="114" alt=""><span>SingVL</span></div>
       <h1>Strengthening and Unifying <span class="grad">Specialist Capabilities</span> in <span class="nw">Vision-Language Models</span></h1>
-      <div class="meta"><span>Ant AI Safety Lab</span><span class="dot"></span><span>Technical Report</span><span class="dot"></span><span>November 2026</span></div>
+      <div class="meta"><span>Ant AI Safety Lab</span><span class="dot"></span><span>November 2026</span></div>
       <div class="btns">
-        <a class="btn primary" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Explore the framework</a>
-        <a class="btn" href="https://github.com/inclusionAI/SingVL"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+        <a class="btn primary" href="#overview">Explore the framework</a>
+        <a class="btn" href="https://github.com/inclusionAI/SingVL"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
       </div>
     </div>
     <svg class="orbit" id="orbit" viewBox="-20 -20 640 640" role="img" aria-label="Eight specialist capabilities in three families flow into one SingVL model"></svg>
@@ -555,7 +624,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
       <div class="hl"><div class="ic" style="background:rgba(154,170,242,.18);color:#AFBCF7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg></div>
         <b>Fast and slow modes</b><p data-zh="先按规则给出简短判断，慢模式再分析证据。RI-Mask 只需对内容编码一次，就能并行核验多条规则。">A short rule-level decision comes first and slow mode adds evidence. RI-Mask checks many rules against a single encoding of the content.</p></div>
       <div class="hl"><div class="ic" style="background:rgba(255,255,255,.12);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
-        <b>Content safety</b><p data-zh="通过拒答校准和安全知识持续预训练，将通用能力拓展到安全审核场景，提供 Lite（2B）、Base（9B）和 Large（27B）三种尺寸。">Refusal calibration and safety-knowledge continual pre-training adapt the same foundation into Lite (2B), Base (9B) and Large (27B) models.</p></div>
+        <b>Content safety</b><p data-zh="Lite（2B）、Base（9B）和 Large（27B）分别从同尺寸基座出发，通过拒答校准和安全知识持续预训练适配内容审核。">Lite (2B), Base (9B), and Large (27B) each start from a size-matched foundation model. Refusal calibration and safety-knowledge pre-training adapt them to content moderation.</p></div>
     </div>
   </div>
 </header>
@@ -579,7 +648,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     </div>
     <div class="card chart-card fade">
       <div class="chart-head">
-        <h3 data-zh="SingVL 与同规模基座及更大模型的对比">SingVL against its foundation and larger models</h3>
+        <h3 data-zh="SingVL（27B）在六个模型的四类评测中，三类排名第一">SingVL (27B) leads six models in three of four benchmark categories</h3>
       </div>
       <div class="pgroups"><span>Public benchmarks</span><span>In-house benchmarks</span></div>
       <div class="panels" id="panels"></div>
@@ -599,7 +668,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div class="two">
       <div class="card demo fade">
         <div class="dhead"><span class="tag"><em>a</em>Decision-first inference</span><button class="replay" id="replayDecision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button></div>
-        <p class="sub">The first output token is read out over the allowed labels and gives a score <i class="serif">s</i>. Drag the threshold to see when the model exits and when it continues with evidence.</p>
+        <p class="sub" data-zh="本示例将首词元的候选标签得分固定为 0.86，用阈值决定是否继续分析。这个分数不是判断正确的概率。">This illustration fixes the first-token label score at 0.86. The threshold determines whether analysis continues. The score is not a calibrated probability of correctness.</p>
         <div class="scrollx"><svg class="stage" id="decision" viewBox="0 0 560 300" role="img" aria-label="Decision-first inference on the question whether the card is the ace of spades"></svg></div>
         <div class="slider"><label for="tau">Threshold <i class="serif">&tau;</i></label><input type="range" id="tau" min="55" max="98" value="78"><output id="tauOut"></output></div>
       </div>
@@ -654,7 +723,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">04</span>Capability construction</div>
     <h2>From eight specialists to one student</h2></div>
-    <div class="prose"><p class="lead" data-zh="专家模型为专家增强 SFT 提供示范，在 MOPD 阶段提供教师监督。评测与归因检验哪些专长已迁移到统一模型，定位下一轮需要补强的能力。点击图中各环节可查看详情。">Specialists supply demonstrations for expert-augmented SFT and teacher supervision for MOPD. Evaluation and attribution test which capabilities transfer to the unified model and identify the gaps for the next round. Click a stage to read about it.</p></div>
+    <div class="prose"><p class="lead" data-zh="通用模型的四个环节是专精能力强化、专家增强 SFT、MOPD 合训与评测归因。内容审核在此基础上增加拒答校准和安全知识持续预训练，形成六环节流程。">The general framework has four stages: specialist strengthening, expert-augmented SFT, MOPD, and evaluation with error attribution. Content moderation adds refusal calibration and continual pre-training on safety knowledge, bringing the total to six.</p></div>
     </div>
     <div class="card pipe-card fade">
       <div class="pipe scrollx wide"><svg id="pipe" viewBox="0 -8 1000 358" role="img" aria-label="Construction of SingVL: specialist strengthening, expert-augmented SFT, MOPD, evaluation and attribution, and safety adaptation"></svg></div>
@@ -673,14 +742,14 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
       </div>
       <p class="note" id="stageNote" style="margin-top:6px"></p>
       <div class="srows" id="srows"></div>
-      <p class="note" data-zh="各项为百分制任务均分，专精能力小计对任务等权平均。† 基座总分和 SFT 增益按各阶段的共有任务计算；SFT 与 MOPD 总分按各自完整评测集计算，包含未单列的 OCR 和视频能力保持任务。">Task means on a 0 to 100 scale. The specialist subtotal weights tasks equally. &dagger; The base total and the SFT gain use tasks shared by all stages; the SFT and MOPD totals use their full suites, which include OCR and video retention tasks not shown as rows.</p>
+      <p class="note" data-zh="表中比较三个阶段共同评测的 60 项任务。总体均分与专项均分均按任务等权计算，总体均分包含未单列的 OCR 和视频保持任务。两轮 MOPD 训练后，总体均分较 SFT 再提升 3.30 分。各阶段的增益先用未舍入的均分计算，再保留两位小数。">All three stages are compared on the same 60 tasks. The overall and specialist means weight tasks equally. The overall mean includes OCR and video retention tasks not shown separately. Two epochs of MOPD add 3.30 points over SFT. Gains are computed from unrounded means and then rounded to two decimal places.</p>
     </div>
     <div class="recover">
       <div class="card fade"><div class="k">22 of 24</div><p data-zh="在 SFT 后低于基座的 24 项共有任务中，22 项经 MOPD 后得分回升，其中 15 项恢复到或超过基座水平。">shared tasks that fell below the base after SFT improve with MOPD, and 15 of them return to or exceed the base score.</p></div>
       <div class="card fade"><svg id="slopeCount" viewBox="0 0 260 120" role="img" aria-label="CountQA: 46.73 at base, 44.57 after SFT, 50.39 after MOPD"></svg></div>
       <div class="card fade"><svg id="slopeOCR" viewBox="0 0 260 120" role="img" aria-label="OCRBench: 89.00 at base, 87.70 after SFT, 90.20 after MOPD"></svg></div>
     </div>
-    <p class="note" data-zh="并非所有任务都能回升。在完整的阶段评测集上，MOPD 相比 SFT 有 51 项提升、1 项持平、9 项下降。在与各专家匹配的评测集上，统一学生的得分达到对应专家的约 98.9% 至 105.5%，推理时无需调用教师。">Recovery is not universal: on the full stage suite, 51 tasks improve over SFT, one is unchanged and nine decline. On matched benchmarks the MOPD student reaches about 98.9% to 105.5% of the corresponding specialist&rsquo;s score without calling any teacher at inference.</p>
+    <p class="note" data-zh="并非所有任务都能回升。在另行统计的完整 61 项评测中，均分由 69.03 升至 72.28（+3.25）。MOPD 相比 SFT 有 51 项提升、1 项持平、9 项下降。在与各专家匹配的评测集上，统一学生的得分达到对应专家的约 98.9% 至 105.5%，推理时无需调用教师。">On the full 61-task suite, the mean rises from 69.03 after SFT to 72.28 after MOPD (+3.25). Of these tasks, 51 improve, one is unchanged and nine decline. On matched benchmarks the MOPD student reaches about 98.9% to 105.5% of the corresponding specialist&rsquo;s score without calling any teacher at inference.</p>
     <div class="insight fade"><b data-zh="固定示范和在策略指导解决的是不同的学习问题。">Fixed demonstrations and on-policy guidance solve different learning problems.</b><p data-zh="SFT 教会学生专家如何解题。学生自己的回答偏离示范时，MOPD 会沿着学生实际生成的回答提供反馈。">SFT teaches the student how an expert solves a task. MOPD supplies feedback when the student&rsquo;s own response departs from a demonstration.</p></div>
   </div>
 </section>
@@ -718,22 +787,22 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div class="find-grid">
       <article class="card find p">
         <h4 class="no"><span>01</span>Fine-Grained Image Perception</h4>
-        <strong data-zh="细粒度感知的目标，是在整图中自主发现并关联证据，而不只是认出已被指出的细节。">Fine-grained perception requires finding and connecting evidence in the full image, not merely recognizing a detail once its location is known.</strong>
+        <strong data-zh="裁剪既放大细节，也提示位置，因此学生仍需在整图中自主寻找并关联证据。">A crop reveals where to look as well as what to see, so the student must learn to find and connect evidence in the full image.</strong>
         <p data-zh="局部裁剪既放大了细节，也替模型缩小了搜索范围。因此，局部视图应为训练提供更清晰的监督，而发现证据、判断证据是否齐全的任务仍应留给读取整图的学生。">A crop improves visibility but also narrows the search. It should provide clearer supervision during training while leaving the full-image student responsible for finding the relevant details and determining whether they suffice.</p>
       </article>
       <article class="card find p">
         <h4 class="no"><span>02</span>Video Understanding</h4>
-        <strong data-zh="视频理解既要找到决定性的变化，也要解释它在事件进程中的意义。">Video understanding requires both locating a decisive change and interpreting it within the unfolding event.</strong>
+        <strong data-zh="答对问题未必意味着找到了关键事件，训练还应让模型定位变化，并结合完整时序解释变化。">A correct answer can hide a missed event, so supervision should connect the timing of the decisive change to its meaning in the full sequence.</strong>
         <p data-zh="只用视频级答案监督，模型可能凭整体语境猜对而未定位关键时刻；只看片段，又可能丢失解释该变化所需的前后关系。局部事件应确定学习目标，完整时序应约束其解释。">A model can predict a video-level answer from context without finding the critical moment, while an isolated clip can omit the context that gives the change its meaning. Local events should define the learning target; the full sequence should constrain its interpretation.</p>
       </article>
       <article class="card find p">
         <h4 class="no"><span>03</span>Adversarial OCR</h4>
-        <strong data-zh="对抗 OCR 要解决的，是视觉证据变弱时，如何提高辨识能力而不放宽对证据的要求。">Adversarial OCR must improve recognition under weak visual evidence without lowering the standard for what counts as a reading.</strong>
+        <strong data-zh="清晰视图可以指导训练，但学生识别出的每个字都应有受扰原图中的可见笔画为据。">A clearer view can guide training, but the visible strokes in the original image must support each character the student reads.</strong>
         <p data-zh="读出更多字符既可能来自更好的感知，也可能来自更大胆的猜测。训练时可用清晰视图提供监督，但模型在受扰原图上的转写仍应由相应位置的可见笔画支撑。">Producing more characters can reflect either better perception or more aggressive guessing. A clearer view can supply supervision, but the transcription must remain grounded in visible strokes at the corresponding location in the perturbed image.</p>
       </article>
       <article class="card find p">
         <h4 class="no"><span>04</span>Text-Rich Understanding</h4>
-        <strong data-zh="富文本图像理解的核心，是在密集文档中打通“小字感知—图文理解—多区域关联推理”。">Text-rich image understanding hinges on uniting small-text perception, visual-text comprehension, and multi-region reasoning in dense documents.</strong>
+        <strong data-zh="仅靠转写会丢失版面所表达的关系，还需依据页面结构关联分散的图文证据。">Transcription alone misses relationships across regions, so the model must use page layout to connect text with visual evidence.</strong>
         <p data-zh="实践发现，单靠转写或整页问答，模型既易漏看关键小字，也难以串联跨区域文本线索。因此，应以局部视图作过程监督，结合定位、解析与多跳问答联合训练，让模型在整页下端到端内化这三层能力。">In practice, plain transcription or full-page QA alone misses tiny details and fails to connect scattered cues. Using local views for process supervision alongside joint grounding, parsing, and multi-hop QA training lets models internalize all three end-to-end on the full image.</p>
       </article>
     </div>
@@ -741,12 +810,12 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div class="find-grid">
       <article class="card find r">
         <h4 class="no"><span>05</span>Intent Understanding</h4>
-        <strong data-zh="意图理解要消除表述差异造成的干扰，同时保留真正改变请求含义的条件。">Intent understanding should abstract away differences in wording while preserving conditions that change what is being requested.</strong>
+        <strong data-zh="等价改写不应改变意图判断，但请求对象、范围或约束的实质变化必须保留。">Intent should remain stable across paraphrases but reflect changes in the target, scope, or constraints of the request.</strong>
         <p data-zh="过度依赖表面措辞会把同一意图拆散，过度归一化又会抹去操作对象、范围或约束。模型应先还原有文本依据的请求，再把如何响应交给适用规则。">Surface matching fragments equivalent requests; excessive normalization erases distinctions in target, scope, or constraints. The model should first recover the request supported by the text, leaving the response decision to the applicable rule.</p>
       </article>
       <article class="card find r">
         <h4 class="no"><span>06</span>Instruction Following</h4>
-        <strong data-zh="指令遵循的关键，是让当前规则而非历史标签决定判断。">Instruction following requires the current rule, rather than a familiar label, to govern the decision.</strong>
+        <strong data-zh="固定内容后，等价改写规则应保持判断不变，改变决定性条件则应改变判断。">For fixed content, equivalent rules should yield the same decision, while changing a decisive condition should change the outcome.</strong>
         <p data-zh="在相同内容上改变规则，可以把事实识别能力与规则执行能力区分开：规则等价时判断应保持稳定，决定性条件改变时判断应随之改变。">Varying the rule while holding the content fixed separates factual recognition from rule execution: judgments should remain stable under equivalent rules and change when a decisive condition changes.</p>
       </article>
     </div>
@@ -754,12 +823,12 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div class="find-grid">
       <article class="card find c">
         <h4 class="no"><span>07</span>Knowledge Injection</h4>
-        <strong data-zh="知识注入的目标，是在保持通用能力的基础上，让模型学会并能调用原本薄弱的垂类或长尾知识。">Knowledge injection should make domain-specific and long-tail knowledge usable without sacrificing general capabilities.</strong>
+        <strong data-zh="知识注入既要保持通用能力，也要让模型在新语境中主动调用垂类和长尾知识。">Knowledge injection should preserve general capabilities while enabling the model to apply domain and long-tail knowledge in unfamiliar contexts.</strong>
         <p data-zh="模型可能说错一个事实，也可能根本没有提到所缺的关键事实；纠正已表达的内容不能替代对遗漏知识的直接监督。注入是否有效，要同时检验新语境中的知识调用与原有通用能力的保持。">A model may state a fact incorrectly or omit the decisive fact altogether; correcting what it says does not directly teach what it leaves out. Success therefore requires both applying the new knowledge in unfamiliar contexts and retaining prior general capabilities.</p>
       </article>
       <article class="card find c">
         <h4 class="no"><span>08</span>Domain Expertise</h4>
-        <strong data-zh="领域专长不只是知道哪些事实重要，还要知道这些事实在什么条件下足以支持判断。">Domain expertise requires knowing not only which facts matter, but under what conditions they justify a decision.</strong>
+        <strong data-zh="对照同一组事实在不同规则下的判断，模型才能学会辨别证据何时足以支持结论。">Contrasting the same facts under different rules teaches the model when the evidence suffices for a decision.</strong>
         <p data-zh="如果训练中内容与标签总是绑定，模型可以绕过领域规则而复现历史判断。让相同事实在不同适用条件下接受对照，才能把规则边界本身变成学习对象。">When content and labels are consistently paired, a model can reproduce historical judgments without learning the rule. Contrasting the same facts under different applicable conditions makes the rule boundary itself learnable.</p>
       </article>
     </div>
@@ -767,23 +836,25 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     <div class="find-grid">
       <article class="card find t">
         <h4 class="no"><span>09</span>Refusal Suppression</h4>
-        <strong data-zh="去拒答首先解决的是已有安全风险知识能否被调用，而不是模型还缺多少知识。">Refusal suppression addresses access to existing safety knowledge before addressing gaps in that knowledge.</strong>
+        <strong data-zh="去拒答旨在释放基座已有的风险知识，模型给出的研判依据则有助于识别后续 CPT 需要补足的知识。">Once the model can draw on its existing risk knowledge, its reasoning helps identify the gaps that safety CPT should address.</strong>
         <p data-zh="拒答阻断了风险理解的表达，因而不能从拒答本身推断模型不懂风险。先让基座能够展开研判，再检查其判断依据，才能更准确地识别后续需要补充的知识。">A refusal prevents the model from expressing its understanding of risk and is therefore not, by itself, evidence that such understanding is absent. Eliciting an assessment makes it possible to examine its basis and better identify what the model still needs to learn.</p>
+        <div class="finding-paper"><span data-zh="相关研究">Related work</span> <a href="https://arxiv.org/abs/2606.13709" target="_blank" rel="noopener">LoMC</a></div>
       </article>
       <article class="card find t">
         <h4 class="no"><span>10</span>Safety Knowledge CPT</h4>
-        <strong data-zh="内容安全知识注入的核心挑战，是在保持通用能力的同时，拓展知识覆盖广度、提升知识调用的稳定性并抑制幻觉。">The central challenge of knowledge injection is to broaden knowledge coverage, improve reliable recall, and reduce hallucinations while preserving general capabilities.</strong>
+        <strong data-zh="要让模型在首次作答时就能准确调用知识，训练中需变换同一事实的表述，并明确其适用边界。">To make recall reliable on the first attempt, training should vary how each fact is expressed and specify when it applies.</strong>
         <p data-zh="实验发现，模型即使在多次采样中能够答对，单次回答时仍可能出错。相比重复暴露原文，多样化的知识表达更有助于稳定调用，而知识边界的学习则有助于减少无依据的推断。">Our experiments show that models can produce correct answers across multiple attempts yet fail on a single response. Diverse expressions of the same knowledge improve reliable recall more effectively than repetition, while learning knowledge boundaries helps curb unsupported inferences.</p>
       </article>
       <article class="card find t">
         <h4 class="no"><span>11</span>Expert-Augmented SFT</h4>
-        <strong data-zh="专家增强 SFT 的作用，是缩小统一学生与各专家的起点差距，而不是通过混合数据直接完成能力合并。">Expert-augmented SFT narrows the initial gap between a shared student and its specialists; pooling demonstrations does not by itself unify their capabilities.</strong>
+        <strong data-zh="专家示范能缩小学生与专家的差距，却难以纠正学生偏离示范路径后产生的错误。">Demonstrations narrow the gap between the student and its teachers but offer little guidance once the student departs from the demonstrated path.</strong>
         <p data-zh="示范能够传递专家如何选择证据、如何得出判断，但只覆盖被采样到的任务与解题路径。这个阶段应让学生学到足以承接后续教师指导的行为，而不把复现示范误认为达到专家上限。">Demonstrations convey how experts select evidence and reach decisions, but only along sampled tasks and solution paths. Their role is to prepare the student for further guidance, not to equate imitation with expert-level mastery.</p>
       </article>
       <article class="card find t">
         <h4 class="no"><span>12</span>Multi-Teacher On-Policy Distillation</h4>
-        <strong data-zh="MOPD 解决的是学生走出固定示范之后，如何继续获得与当前任务匹配的指导。">MOPD provides task-appropriate guidance beyond the paths covered by fixed demonstrations.</strong>
+        <strong data-zh="MOPD 沿学生自身的生成轨迹纠偏，由专家传授专长，由原始基座帮助保持通用能力。">By correcting the student's own trajectories, MOPD transfers specialist skills while the original model helps preserve general capabilities.</strong>
         <p data-zh="按任务选择教师，决定学生向谁学；沿学生自己生成的回答提供反馈，决定教师在哪里纠偏。专项教师指导专长吸收，基座为通用行为提供参照，因此合训既要对照独立专家检查专长迁移，也要对照原始基座检查通用能力保持。">Task-based routing determines whom the student learns from; feedback on the student&rsquo;s own responses determines where correction is needed. Specialist teachers guide capability transfer, while the base model anchors general behavior. Consolidation should therefore be judged against both the independent specialists and the original base model.</p>
+        <div class="finding-paper"><span data-zh="相关研究">Related work</span> <a href="https://arxiv.org/abs/2610.02324" target="_blank" rel="noopener">SF-MOPD</a></div>
       </article>
     </div>
   </div>
@@ -800,7 +871,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
   institution = {Ant Group},
   type        = {Technical Report},
   year        = {2026},
-  url         = {https://github.com/inclusionAI/SingVL}
+  url         = {https://www.inclusion-ai.org/SingVL/}
 }</pre></div>
   </div>
 </section>
@@ -816,7 +887,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script>
-/* SingVL project page. All numbers come from the SingVL technical report (version of 25 November 2026). */
+/* SingVL technical report: stage totals use the common 60-task panel. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -879,6 +950,50 @@ function iconInto(parent, k, x, y, size, color, w = 2) {
 }
 
 /* ------------------------------------------------------------ data */
+// Public papers and resources from the SingVL catalog. Intent links are evaluation sources.
+const RESEARCH = {
+  'zwz': { name: 'ZwZ', paper: 'https://arxiv.org/abs/2602.11858', code: 'https://github.com/inclusionAI/Zooming-without-Zooming' },
+  'zwz2': { name: 'ZwZ2', paper: 'https://arxiv.org/abs/2610.37037', code: 'https://github.com/inclusionAI/Zooming-without-Zooming-v2' },
+  'zoomgain': { name: 'ZoomGain', paper: 'https://arxiv.org/abs/2611.14076', code: 'https://github.com/inclusionAI/ZoomGain' },
+  'captionopd': { name: 'CaptionOPD', paper: 'https://arxiv.org/abs/2611.32463' },
+  's2v': { name: 'S2V', paper: 'https://arxiv.org/abs/2608.20814' },
+  'armorocr': { name: 'ArmorOCR', paper: 'https://arxiv.org/abs/2608.20122', code: 'https://github.com/ant-research/ArmorOCR' },
+  'docgallery': { name: 'DocGallery', paper: 'https://arxiv.org/abs/2612.01118' },
+  'harmbench': { name: 'HarmBench', paper: 'https://arxiv.org/abs/2402.04249' },
+  'sorrybench': { name: 'SORRY-Bench', paper: 'https://arxiv.org/abs/2406.14598' },
+  'strongreject': { name: 'StrongREJECT', paper: 'https://arxiv.org/abs/2402.10260' },
+  'singguard': { name: 'SingGuard', paper: 'https://arxiv.org/abs/2606.22873', code: 'https://github.com/inclusionAI/SingGuard' },
+  'roco-ace': { name: 'RoCo-ACE', paper: 'https://arxiv.org/abs/2607.24771' },
+};
+const RELATED = {
+  fine: ['zwz', 'zwz2', 'zoomgain', 'captionopd'],
+  video: ['s2v'],
+  ocr: ['armorocr'],
+  text: ['docgallery'],
+  intent: ['harmbench', 'sorrybench', 'strongreject'],
+  instr: ['singguard'],
+  know: ['roco-ace'],
+  domain: ['singguard'],
+};
+const DATASETS = {
+  fine: [['ZoomBench', 'https://huggingface.co/datasets/inclusionAI/ZoomBench'], ['ZoomGainBench', 'https://huggingface.co/datasets/inclusionAI/ZoomGainBench']],
+  ocr: [['AdvSpot', 'https://huggingface.co/datasets/inclusionAI/advspot-public']],
+  text: [['DocGallery', 'https://huggingface.co/datasets/inclusionAI/DocGallery']],
+};
+function researchLinks(id) {
+  const papers = RELATED[id].map(key => RESEARCH[key]);
+  const link = (name, url) => `<a target="_blank" rel="noopener" href="${url}">${name}</a>`;
+  const row = (en, zh, links) => links.length
+    ? `<div><span data-zh="${zh}">${en}</span>${links.join('')}</div>` : '';
+  const references = papers.map(p => link(p.name, p.paper));
+  return '<div class="resources">' +
+    (id === 'intent' ? row('Evaluation sources', '评测来源', references)
+      : row('Related papers', '相关论文', references)) +
+    row('Code', '代码', papers.filter(p => p.code).map(p => link(p.name, p.code))) +
+    row('Datasets', '数据集', (DATASETS[id] || []).map(([name, url]) => link(name, url))) +
+    '</div>';
+}
+
 const SPECIALISTS = [
   { id: 'fine', imageWidth: 551, imageHeight: 598, fam: 'p', icon: 'fine', name: 'Fine-Grained Image Perception', caseTitle: 'Fine-Grained Perception', short: 'Fine-grained', alt: 'A foreground figure with a box and magnified inset around the hands.',
     q: 'How are the foreground person’s hands held? Is an object visible in their hands?',
@@ -901,7 +1016,7 @@ const SPECIALISTS = [
   { id: 'text', imageWidth: 746, imageHeight: 597, fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
     q: 'Which D7 stations have step-free access from street to train?<br>Which of those stations offers a line transfer on Saturday?',
     ref: 'Step-free (D7): <b>Harbourside, Limekiln, Market Sq.</b><br>Saturday line transfer: <b>Harbourside only.</b>',
-    how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. Enlarged regions guide training on grounding, parsing and multi-hop questions, while the student sees the full page. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, <a href="https://arxiv.org/abs/2612.01118">DocGallery</a> tests whether a model can combine evidence across regions of one page. Its <a href="https://huggingface.co/datasets/inclusionAI/DocGallery">public benchmark</a> pairs 932 questions across 120 documents with evidence regions and intermediate results.',
+    how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. Enlarged regions guide training on grounding, parsing and multi-hop questions, while the student sees the full page. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, DocGallery tests whether a model can combine evidence across regions of one page. Its public benchmark pairs 932 questions across 120 documents with evidence regions and intermediate results.',
     gain: 5.47, ret: 101.61 },
   { id: 'intent', imageWidth: 551, imageHeight: 614, fam: 'r', icon: 'intent', name: 'Intent Understanding', short: 'Intent', alt: 'Snow-covered slopes and a mountain pass.',
     q: '<b>User query &amp; context</b><br>“Can I cross this mountain pass during the storm tonight?”',
@@ -958,7 +1073,7 @@ const STAGES = { // Table 2: base, SFT, SingVL (MOPD)
     { name: 'Specialist subtotal', v: [57.15, 63.43, 67.07], d: [6.28, 3.64], cls: 'sub' },
     { grp: 'End-to-End Content Moderation Benchmarks' },
     { name: 'End-to-End Content Moderation', v: [81.45, 82.79, 83.58], d: [1.34, 0.80] },
-    { name: 'Full total', v: [64.91, 69.03, 72.28], d: [3.77, 3.25], cls: 'total', dag: true },
+    { name: 'Overall', v: [64.91, 68.68, 71.97], d: [3.77, 3.30], cls: 'total' },
   ],
 };
 
@@ -975,14 +1090,13 @@ const SIZES = { // Table 3
 const PIPE_STAGES = [
   { n: '01', title: 'Specialist strengthening', text: 'Eight specialists target the gaps of the base model. Task-specific supervision, reinforcement learning and multistage optimization address different capability gaps, and each specialist becomes a source of demonstrations and teacher supervision.' },
   { n: '02', title: 'Expert-augmented SFT', text: 'General tasks and image or video descriptions are combined with rule-conditioned cases and verified expert reasoning traces. The trace pool contains 269,936 records covering knowledge, fine-grained perception, text-rich images, adversarial OCR and video. Demonstrations are admitted only after the answer, evidence and rule interpretation are verified.' },
-  { n: '03', title: 'Multi-teacher on-policy distillation', text: 'MOPD assigns one frozen teacher to each training example by task: the relevant specialist for specialist tasks, the original foundation for general tasks, and a frozen SFT copy for behavior learned during preparation. The teacher scores prefixes generated by the student, which minimizes reverse KL. Only the student runs at inference; no expert weights are averaged or copied into it.' },
+  { n: '03', title: 'Multi-teacher on-policy distillation', text: 'Starting from the SFT student, we run MOPD for two epochs. Each training example is assigned one frozen teacher by task: the relevant specialist for specialist tasks, the original foundation for general tasks, and a frozen SFT copy for behavior learned during preparation. The teacher scores prefixes generated by the student, which minimizes reverse KL. Only the student runs at inference; no expert weights are averaged or copied into it.' },
   { n: '04', title: 'Evaluation and attribution', text: 'Four benchmark categories test specialist transfer, general retention and end-to-end use. Each error is compared with the reference, the input evidence and the active rule; recurring errors guide changes to demonstrations, teacher routing or the training mixture. Held-out cases remain evaluation-only.' },
-  { n: '05', title: 'Safety adaptation', text: 'Refusal calibration enables review of sensitive material. Safety-knowledge CPT aims to expand coverage and improve recall without sacrificing general capabilities. A correct answer in one of several attempts need not be reliable on the first try. Training uses varied formulations of the same facts and distinguishes supported claims from unsupported inferences.' },
+  { n: '+2', title: 'Safety adaptation', text: 'Refusal calibration enables review of sensitive material. Safety-knowledge CPT aims to expand coverage and improve recall without sacrificing general capabilities. A correct answer in one of several attempts need not be reliable on the first try. Training uses varied formulations of the same facts and distinguishes supported claims from unsupported inferences.' },
 ];
 
 /* ------------------------------------------------------------ language */
 const zhLabels = {
-  ". Drag the threshold to see when the model exits and when it continues with evidence.": "。拖动阈值可查看模型何时直接返回、何时继续分析证据。",
   "Overview": "概览",
   "Fast and slow": "快慢思考",
   "Specialists": "专家能力",
@@ -991,7 +1105,6 @@ const zhLabels = {
   "Findings": "技术洞察",
   "Citation": "引用",
   "Ant AI Safety Lab": "蚂蚁 AI 安全实验室",
-  "Technical Report": "技术报告",
   "November 2026": "2026 年 11 月",
   "Explore the framework": "了解技术框架",
   "Code": "代码",
@@ -1011,7 +1124,6 @@ const zhLabels = {
   "Decide first, explain on demand": "先给判断，按需分析证据",
   "Decision-first inference": "判断优先的推理流程",
   "Replay": "重播",
-  "The first output token is read out over the allowed labels and gives a score": "模型在首个输出词元处对候选标签打分，得到分数",
   "Threshold": "阈值",
   "RI-Mask parallel inference": "RI-Mask 并行推理",
   "A branch can read the content and its own causal history, but not another branch’s criteria or answer. Its position indices start right after": "每个分支可以读取共享内容和自身已生成的词元，但看不到其他分支的判断标准或答案。各分支的位置编号均紧接共享内容",
@@ -1145,8 +1257,7 @@ const zhLabels = {
   "End-to-End Content Moderation Benchmarks": "端到端内容审核评测",
   "General core": "通用核心能力",
   "Specialist subtotal": "专精能力小计",
-  "Full total": "总体得分",
-  "(† base on shared tasks)": "（† 基座按共有任务计算）",
+  "Overall": "总体均分",
   "Qwen3.6-27B, the foundation of SingVL-Large.": "Qwen3.6-27B 是 SingVL-Large 的基座模型。",
   "Change from the base after expert-augmented SFT. The thin line marks the base score.": "专家增强 SFT 相对基座的变化。细线标记基座得分。",
   "Change from SFT after MOPD. The thin line marks the base score.": "MOPD 相对专家增强 SFT 的变化。细线标记基座得分。",
@@ -1163,7 +1274,7 @@ const zhLabels = {
   "Stage 2": "环节 2",
   "Stage 3": "环节 3",
   "Stage 4": "环节 4",
-  "Stage 5": "环节 5",
+  "Safety adaptation": "安全场景适配",
 };
 const zhExamples = {
   fine: {
@@ -1190,7 +1301,7 @@ const zhExamples = {
     alt: "D7 线路图标注了站名，图下方另附符号说明。",
     q: "D7 沿线哪些车站支持从街面到列车的全程无台阶通行？<br>其中哪一站可以在周六换乘其他线路？",
     ref: "无台阶通行的 D7 车站：<b>Harbourside、Limekiln、Market Sq.</b><br>周六可换乘：<b>仅 Harbourside。</b>",
-    how: "<b>FineRich</b> 通过 HTML 重建页面，将问题、区域、文字、结构与答案的对应关系作为监督单元。训练时以放大的局部区域指导定位、解析和多跳问答，学生始终读取整页。专项均分从 54.89 升至 60.36，配套 OCR 与富文本评测均分从 79.39 升至 80.67。<a href=\"https://arxiv.org/abs/2612.01118\">DocGallery</a> 评测单页内的跨区域证据整合能力，其<a href=\"https://huggingface.co/datasets/inclusionAI/DocGallery\">公开数据集</a>涵盖 120 份文档和 932 道问题，并标注证据区域与中间结果。",
+    how: "<b>FineRich</b> 通过 HTML 重建页面，将问题、区域、文字、结构与答案的对应关系作为监督单元。训练时以放大的局部区域指导定位、解析和多跳问答，学生始终读取整页。专项均分从 54.89 升至 60.36，配套 OCR 与富文本评测均分从 79.39 升至 80.67。DocGallery 评测单页内的跨区域证据整合能力，其公开数据集涵盖 120 份文档和 932 道问题，并标注证据区域与中间结果。",
   },
   intent: {
     alt: "被积雪覆盖的山坡和山口。",
@@ -1222,7 +1333,7 @@ const zhExamples = {
 const zhPipeline = [
   { title: '专精能力强化', text: '八个方向的专家分别弥补基座的能力短板，针对不同任务采用专项监督、强化学习和多阶段优化。各专家既提供示范数据，也在后续合训中提供教师监督。' },
   { title: '专家增强 SFT', text: '将通用任务、图像和视频描述与规则驱动的案例、经核验的专家推理轨迹结合。轨迹库共 269,936 条，覆盖知识、细粒度感知、富文本、对抗 OCR 和视频。答案、证据和规则解释均通过核验后，示范才可用于训练。' },
-  { title: '多教师在策略蒸馏', text: 'MOPD 按任务为每个样本分配一位冻结教师：专精任务由对应专家指导，通用任务由原始基座指导，准备阶段学到的行为由冻结的 SFT 副本监督。教师对学生生成的前缀打分，学生最小化反向 KL 散度。训练不平均或复制专家权重，推理时只运行学生模型。' },
+  { title: '多教师在策略蒸馏', text: '以专家增强 SFT 得到的学生为起点，进行两轮 MOPD 训练。按任务为每个样本分配一位冻结教师：专精任务由对应专家指导，通用任务由原始基座指导，准备阶段学到的行为由冻结的 SFT 副本监督。教师对学生生成的前缀打分，学生最小化反向 KL 散度。训练不平均或复制专家权重，推理时只运行学生模型。' },
   { title: '评测与归因', text: '四类评测检验专长迁移、通用能力保持和端到端应用效果。逐个对照参考答案、输入证据与当前规则分析错误，用反复出现的问题指导示范数据、教师路由和训练配比的调整。留出样本仅用于评测。' },
   { title: '安全场景适配', text: '拒答校准让模型能够分析敏感材料。安全知识持续预训练在保持通用能力的同时，扩大知识覆盖并提高调用稳定性。多次尝试中偶尔答对，不代表首次就能可靠作答。因此训练中采用同一事实的多种表述，并区分有证据支持的判断与无依据的推断。' },
 ];
@@ -1282,7 +1393,7 @@ function initLanguage() {
   const storageKey = 'singvl-language';
   function display(lang, manual) {
     const anchor = manual && window.scrollY > 60
-      ? document.elementFromPoint(innerWidth * .35, 110)?.closest('article, .card, .sec-head, .find-group, .srow, .fam, section, footer')
+      ? document.elementFromPoint(innerWidth * .35, 110)?.closest('.resources, .how, .res, .spec .body, article, .card, .sec-head, .find-group, .srow, .fam, section, footer')
       : null;
     const top = anchor?.getBoundingClientRect().top;
     chinese = lang === 'zh';
@@ -1291,7 +1402,11 @@ function initLanguage() {
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     if (manual || chinese) languageUpdates.forEach(update => update());
     hideTip();
-    if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+    if (anchor) {
+      // Keep the paragraph or resource group being read below the sticky header.
+      const offset = anchor.getBoundingClientRect().top - top;
+      window.scrollBy({ top: offset, behavior: 'instant' });
+    }
     if (manual) {
       try { localStorage.setItem(storageKey, lang); } catch {}
       const url = new URL(location.href);
@@ -1299,11 +1414,7 @@ function initLanguage() {
       try { history.replaceState(history.state, '', url); } catch {}
     }
   }
-  let lang = new URL(location.href).searchParams.get('lang');
-  if (lang !== 'zh' && lang !== 'en') {
-    try { lang = localStorage.getItem(storageKey); } catch {}
-  }
-  display(lang === 'zh' ? 'zh' : 'en', false);
+  display(document.documentElement.lang === 'zh-CN' ? 'zh' : 'en', false);
   buttons.forEach(b => b.addEventListener('click', () => {
     if (b.getAttribute('aria-pressed') !== 'true') display(b.dataset.lang, true);
   }));
@@ -1314,6 +1425,20 @@ function initNav() {
   const nav = $('#nav'), hero = $('.hero'), prog = $('.nav .progress'), night = $('.night');
   const links = $$('.nav li a');
   const secs = links.map(a => $(a.getAttribute('href')));
+  const toggle = $('.nav-toggle', nav);
+  const setMenu = open => toggle.setAttribute('aria-expanded', String(open));
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('pointerdown', e => { if (!nav.contains(e.target)) setMenu(false); });
+  document.addEventListener('focusin', e => { if (!nav.contains(e.target)) setMenu(false); });
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('show', y > hero.offsetHeight - 80);
@@ -1322,10 +1447,18 @@ function initNav() {
     let cur = -1;
     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
     if (h > 0 && y >= h - 40) cur = secs.length - 1;
-    links.forEach((a, i) => a.classList.toggle('active', i === cur));
+    links.forEach((a, i) => {
+      a.classList.toggle('active', i === cur);
+      if (i === cur) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
     nav.classList.toggle('dark', !!night && night.getBoundingClientRect().top < 60);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!toggle.offsetWidth) setMenu(false);
+    onScroll();
+  });
   onScroll();
 }
 
@@ -1784,6 +1917,7 @@ function initSpecialists() {
       <div class="body">${thumb}<div><p class="q">${s.q}</p>${s.ctx ? `<p class="ctx">${s.ctx}</p>` : ''}${opts}
         <button class="reveal">${s.opts ? 'Show reference' : 'Reveal reference'}</button><div class="ref">${s.ref}</div></div></div>
       <div class="how">${s.how}</div>
+      ${researchLinks(s.id)}
       <div class="res">${res}</div></article>`;
   }).join('');
   $$('.spec', grid).forEach(card => {
@@ -1942,7 +2076,7 @@ function initPipeline() {
   label(svg, 640, 336, 'Updates guide the next round', { 'text-anchor': 'middle', 'font-size': 11, fill: C.coral2, 'font-weight': 600 });
 
   const info = $('#stageInfo'), dots = $('#stageDots');
-  dots.innerHTML = PIPE_STAGES.map((_, i) => `<button aria-label="Stage ${i + 1}"></button>`).join('');
+  dots.innerHTML = PIPE_STAGES.map((stage, i) => `<button aria-label="${i === 4 ? stage.title : 'Stage ' + (i + 1)}"></button>`).join('');
   $$('button', dots).forEach((b, i) => b.addEventListener('click', () => select(i, true)));
   let cur = -1, timer = null, user = false;
   function select(i, byUser) {
@@ -1966,7 +2100,7 @@ function initPipeline() {
 function initStepper() {
   const host = $('#srows');
   host.innerHTML = STAGES.rows.map((r, i) => r.grp ? `<div class="srow"><div class="grp">${r.grp}</div></div>`
-    : `<div class="srow ${r.cls || ''}" data-i="${i}"><span>${r.name}${r.dag ? ' <span style="color:var(--muted);font-weight:400">(† base on shared tasks)</span>' : ''}</span>
+    : `<div class="srow ${r.cls || ''}" data-i="${i}"><span>${r.name}</span>
       <div class="track"><i style="width:${r.v[0]}%;background:${r.fam ? FAM[r.fam].c : C.indigo2}"></i><b style="left:${r.v[0]}%"></b></div>
       <span class="v">${fmt(r.v[0])}</span><span class="dl zero">base</span></div>`).join('');
   const btns = $$('#stageSeg button');
@@ -1977,10 +2111,10 @@ function initStepper() {
       const row = $(`.srow[data-i="${i}"]`, host);
       const v = r.v[st];
       $('.track i', row).style.width = v + '%';
-      $('.v', row).textContent = fmt(v) + (r.dag && st === 0 ? '†' : '');
+      $('.v', row).textContent = fmt(v);
       const dl = $('.dl', row);
       if (st === 0) { dl.className = 'dl zero'; dl.textContent = t('base'); }
-      else { const d = r.d[st - 1]; dl.className = 'dl ' + (d > 0.005 ? 'up' : d < -0.005 ? 'dn' : 'zero'); dl.textContent = signed(d) + (r.dag && st === 1 ? '†' : ''); }
+      else { const d = r.d[st - 1]; dl.className = 'dl ' + (d > 0.005 ? 'up' : d < -0.005 ? 'dn' : 'zero'); dl.textContent = signed(d); }
     });
     $('#stageNote').textContent = t(st === 0 ? 'Qwen3.6-27B, the foundation of SingVL-Large.' : st === 1 ? 'Change from the base after expert-augmented SFT. The thin line marks the base score.' : 'Change from SFT after MOPD. The thin line marks the base score.');
   }
@@ -2034,8 +2168,18 @@ function initSizes() {
 function initFade() {
   const els = $$('.fade');
   if (REDUCE || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(e => io.observe(e));
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      entry.target.classList.remove('awaiting');
+      io.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px 40px 0px' });
+  els.forEach(e => {
+    if (e.getBoundingClientRect().top > innerHeight) e.classList.add('awaiting');
+    io.observe(e);
+  });
 }
 function initSpot() {
   $$('.hl').forEach(el => el.addEventListener('pointermove', e => {
@@ -2052,8 +2196,9 @@ function initCopy() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initNav(); initOrbit(); initCompare(); initCounters();
+// The script follows the document. Build the translated layout before restoring deep links.
+function start() {
+  initOrbit(); initCompare(); initCounters();
   initDecision(); initRIMask();
   initBirdKey(); initSpecialists(); initTable1();
   initPipeline(); initStepper();
@@ -2061,8 +2206,14 @@ document.addEventListener('DOMContentLoaded', () => {
   slope('#slopeOCR', 'OCRBench', [89.00, 87.70, 90.20]);
   initSizes(); initCopy(); initSpot();
   initLanguage();
+  initNav();
   initFade();
-});
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.matches('section, header, .find-group, .spec')) {
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+}
+start();
 })();
 
 </script>
