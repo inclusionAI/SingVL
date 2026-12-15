@@ -22,6 +22,21 @@
 
 SingVL (27B) outperforms its Qwen3.6-27B baseline in all four categories and leads the six models in three; Kimi-K3 leads on public general. Bars show category means on a 100-point scale. Compare models **within** each panel: the four vertical axes have different ranges.
 
+### [Results by model size](https://www.inclusion-ai.org/SingVL/#sizes)
+
+All three sizes improve on end-to-end content moderation. The 9B model gains the most (+30.22 points), with a 0.07-point drop on Public General.
+
+| Evaluation | Lite (2B) | Base (9B) | Large (27B) |
+| :--- | ---: | ---: | ---: |
+| Matched baseline | Qwen3.5-2B | Qwen3.5-9B | Qwen3.6-27B |
+| Public General | 64.97 (+0.64) | 75.78 (−0.07) | 79.60 (+5.07) |
+| In-House Specialist | 59.16 (+12.53) | 66.27 (+10.18) | 70.61 (+10.61) |
+| End-to-End Content Moderation | 76.00 (+28.74) | 85.90 (+30.22) | 89.52 (+17.12) |
+| Business Adaptation | 79.63 (+17.83) | 84.52 (+10.59) | 85.93 (+3.23) |
+| Global | 65.91 (+14.98) | 73.70 (+12.86) | 77.41 (+10.09) |
+
+Scores are on a 100-point scale. Parentheses show the point difference from the matched baseline. Business Adaptation measures application-specific tasks, distinct from Public Safety in the chart above. Global is an independent aggregate, not the mean of the four rows.
+
 ## What SingVL Brings
 
 **SingVL** strengthens and unifies specialist capabilities while preserving the general abilities of a vision-language model. It supports image question answering, document understanding and video analysis, as well as rule-guided fast-slow cooperative assessment. **Content safety is a principal application, not the only purpose of the model.**
@@ -45,6 +60,8 @@ See [Research and Resources](#research-and-resources) for papers, specialist mod
 *Figure 2. Both modes emit a short judgment first. Fast mode stops there; slow mode continues in the same sequence to check evidence and rules. RI-Mask applies to fast multi-rule assessment only.*
 
 The ace-of-spades example illustrates how the first-token judgment and its confidence can be used to stop or continue the analysis. In the lower panel, several questions share the computation on one image. Each branch sees only the shared content and its own question and options, so one forward pass returns all short judgments.
+
+**[RI-Mask latency in fast mode](https://www.inclusion-ai.org/SingVL/#fastslow).** Checking 30 rules against a shared 2,048-token text took **266.0 ms** with RI-Mask. With identical 4B weights and per-rule prompts, SGLang Batch took 5,212.0 ms without prefix caching and 655.0 ms with caching. RI-Mask was **19.59×** and **2.46×** faster, respectively.
 
 ## Three Capability Families, One Foundation
 
@@ -87,6 +104,15 @@ Refusal calibration targets inappropriate refusal on legitimate analysis; safety
 *Figure 5. Public general, public safety, in-house specialist, and in-house end-to-end assessment verify retention, safety generalization, specialist transfer and complete-task effectiveness.*
 
 Atomic checks and case clustering turn per-example results into a diagnostic suite for model training and application. Attribution is not a fifth benchmark category. Held-out examples remain evaluation-only.
+
+## [12 Technical Insights](https://www.inclusion-ai.org/SingVL/#findings)
+
+| Area | Specialist capabilities and training stages |
+| :--- | :--- |
+| [Perception](https://www.inclusion-ai.org/SingVL/#findings-perception) | Fine-Grained Image Perception, Video Understanding, Adversarial OCR, Text-Rich Understanding |
+| [Reasoning](https://www.inclusion-ai.org/SingVL/#findings-reasoning) | Intent Understanding, Instruction Following |
+| [Cognition](https://www.inclusion-ai.org/SingVL/#findings-cognition) | Knowledge Injection, Domain Expertise |
+| [Training](https://www.inclusion-ai.org/SingVL/#findings-training) | Refusal Suppression, Safety Knowledge CPT, Expert-Augmented SFT, Multi-Teacher On-Policy Distillation (MOPD) |
 
 ## Research and Resources
 
