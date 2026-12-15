@@ -452,6 +452,29 @@ footer .wordmark { color: #fff; font-size: 24px; }
   .size-bars .sb:last-child { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
   #sizeSeg button { padding-inline: 7px; }
 }
+/* One switch at the top of the cover and in the sticky reading bar. */
+.nav .wrap { padding-right: 146px; gap: 16px; }
+.nav li a { padding-inline: 10px; white-space: nowrap; }
+.language { position: absolute; z-index: 51; top: 12px; right: max(28px, calc((100% - 1124px) / 2));
+  display: flex; padding: 3px; border: 1px solid rgba(255,255,255,.32); border-radius: 22px;
+  background: rgba(255,255,255,.1); color: #fff; }
+.language button { width: 46px; height: 28px; border: 0; padding: 0; border-radius: 18px;
+  background: transparent; font: 600 13px/1 var(--sans); letter-spacing: 0; }
+.language button:hover { background: rgba(150,165,202,.2); }
+.language button[aria-pressed="true"] { background: #fff; color: var(--indigo); }
+.nav.show + .language { position: fixed; }
+.nav.show:not(.dark) + .language { color: var(--indigo); background: #edf0f9; border-color: #d9dfef; }
+.nav.show:not(.dark) + .language button[aria-pressed="true"] { color: #fff; background: var(--indigo); }
+html:lang(zh) .hero h1 { line-height: 1.3; letter-spacing: 0; }
+html:lang(zh) :is(h2, h3, h4, .eyebrow, .find strong, .nav a) { letter-spacing: 0; }
+html:lang(zh) .find strong { line-height: 1.55; }
+html:lang(zh) :is(.find p, .prose p, .spec .how) { line-height: 1.8; }
+html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
+@media (max-width: 680px) {
+  .language { right: 16px; }
+  .nav .wrap { padding-right: 122px; }
+  .hero { padding-top: 56px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade { opacity: 1; transform: none; transition: none; }
@@ -504,6 +527,10 @@ footer .wordmark { color: #fff; font-size: 24px; }
   </div>
   <div class="progress"></div>
 </nav>
+<div class="language" id="language" role="group" aria-label="Language / 语言">
+  <button type="button" lang="en" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+  <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false" aria-label="中文">中文</button>
+</div>
 
 <header class="hero" id="top">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -522,13 +549,13 @@ footer .wordmark { color: #fff; font-size: 24px; }
   <div class="wrap hl-wrap">
     <div class="highlights">
       <div class="hl"><div class="ic" style="background:rgba(95,227,211,.16);color:#5FE3D3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div>
-        <b>Eight specialists</b><p>Fine-grained perception, video, adversarial OCR, text-rich understanding, intent, instruction following, knowledge and domain expertise, each strengthened by a dedicated expert.</p></div>
+        <b>Eight specialists</b><p data-zh="围绕细粒度感知、视频理解、对抗 OCR、富文本理解、意图理解、指令遵循、知识注入和领域专长，分别训练专家模型。">Fine-grained perception, video, adversarial OCR, text-rich understanding, intent, instruction following, knowledge and domain expertise, each strengthened by a dedicated expert.</p></div>
       <div class="hl"><div class="ic" style="background:rgba(255,164,142,.16);color:#FFA48E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 7.1C12 8.5 13 11 15.5 12M8.3 16.9C12 15.5 13 13 15.5 12"/></svg></div>
-        <b>One deployable student</b><p>Expert-augmented SFT and multi-teacher on-policy distillation transfer the specialists into one model. No expert runs at inference.</p></div>
+        <b>One deployable student</b><p data-zh="通过专家增强 SFT 和多教师在策略蒸馏，把各项专长汇入一个学生模型。部署时无需调用专家。">Expert-augmented SFT and multi-teacher on-policy distillation transfer the specialists into one model. No expert runs at inference.</p></div>
       <div class="hl"><div class="ic" style="background:rgba(154,170,242,.18);color:#AFBCF7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg></div>
-        <b>Fast and slow modes</b><p>A short rule-level decision comes first and slow mode adds evidence. RI-Mask checks many rules against a single encoding of the content.</p></div>
+        <b>Fast and slow modes</b><p data-zh="先按规则给出简短判断，慢模式再分析证据。RI-Mask 只需对内容编码一次，就能并行核验多条规则。">A short rule-level decision comes first and slow mode adds evidence. RI-Mask checks many rules against a single encoding of the content.</p></div>
       <div class="hl"><div class="ic" style="background:rgba(255,255,255,.12);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
-        <b>Content safety</b><p>Refusal calibration and safety-knowledge continual pre-training adapt the same foundation into Lite (2B), Base (9B) and Large (27B) models.</p></div>
+        <b>Content safety</b><p data-zh="通过拒答校准和安全知识持续预训练，将通用能力拓展到安全审核场景，提供 Lite（2B）、Base（9B）和 Large（27B）三种尺寸。">Refusal calibration and safety-knowledge continual pre-training adapt the same foundation into Lite (2B), Base (9B) and Large (27B) models.</p></div>
     </div>
   </div>
 </header>
@@ -538,21 +565,21 @@ footer .wordmark { color: #fff; font-size: 24px; }
   <div class="wrap">
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">01</span>Overview</div>
-    <h2>General competence is not specialist competence</h2>
+    <h2 data-zh="通用能力强，为什么还需要专家？">General competence is not specialist competence</h2>
     <div class="stats">
       <div class="stat fade"><div class="num" data-count="8">8</div><div class="lbl">specialist capabilities in three families</div></div>
-      <div class="stat fade"><div class="num" data-count="3">3</div><div class="lbl">model sizes: Lite (2B), Base (9B) and Large (27B)</div></div>
-      <div class="stat fade"><div class="num" data-count="107">107</div><div class="lbl">evaluation configurations in four benchmark categories</div></div>
-      <div class="stat fade"><div class="num coral" data-count="17.12" data-prefix="+">+17.12</div><div class="lbl">points over its foundation on End-to-End Content Moderation</div></div>
+      <div class="stat fade"><div class="num" data-count="3">3</div><div class="lbl" data-zh="种模型尺寸：Lite（2B）、Base（9B）和 Large（27B）">model sizes: Lite (2B), Base (9B) and Large (27B)</div></div>
+      <div class="stat fade"><div class="num" data-count="107">107</div><div class="lbl" data-zh="项评测配置，覆盖四类评测">evaluation configurations in four benchmark categories</div></div>
+      <div class="stat fade"><div class="num coral" data-count="17.12" data-prefix="+">+17.12</div><div class="lbl" data-zh="分，27B 模型在端到端内容审核上相对基座的提升">points over its foundation on End-to-End Content Moderation</div></div>
     </div></div>
     <div class="prose">
-      <p class="lead">General multimodal competence can coexist with weak local perception, temporal reasoning, perturbed-text recognition and domain-knowledge application. Improving these abilities separately does not ensure that a single model can use them together.</p>
+      <p class="lead" data-zh="通用多模态模型仍可能漏看局部细节、误判事件时序、读错受干扰的文字，或无法准确运用领域知识。逐项补强这些能力，并不意味着同一个模型就能协同运用它们。">General multimodal competence can coexist with weak local perception, temporal reasoning, perturbed-text recognition and domain-knowledge application. Improving these abilities separately does not ensure that a single model can use them together.</p>
       <p class="lead"><b>SingVL</b> preserves general capabilities while strengthening and integrating specialist abilities in perception, reasoning and cognition. Eight expert tracks supply demonstrations and teacher supervision, expert-augmented SFT and multi-teacher on-policy distillation consolidate them into one student, and multidimensional evaluation with attribution locates the errors that guide the next iteration.</p>
     </div>
     </div>
     <div class="card chart-card fade">
       <div class="chart-head">
-        <h3>SingVL against its foundation and larger models</h3>
+        <h3 data-zh="SingVL 与同规模基座及更大模型的对比">SingVL against its foundation and larger models</h3>
       </div>
       <div class="pgroups"><span>Public benchmarks</span><span>In-house benchmarks</span></div>
       <div class="panels" id="panels"></div>
@@ -567,7 +594,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">02</span>Rule-guided assessment</div>
     <h2>Decide first, explain on demand</h2></div>
-    <div class="prose"><p class="lead">Assessment takes multimodal content and explicit active rules as input. Both modes emit the same short rule-level decision first: fast mode stops there, and slow mode continues with evidence and an analysis of the applicable conditions and exceptions.</p></div>
+    <div class="prose"><p class="lead" data-zh="模型以多模态内容和当前适用的规则为输入。两种模式都先逐条给出简短判断：快模式直接返回，慢模式继续分析证据，并核对规则的适用条件和例外。">Assessment takes multimodal content and explicit active rules as input. Both modes emit the same short rule-level decision first: fast mode stops there, and slow mode continues with evidence and an analysis of the applicable conditions and exceptions.</p></div>
     </div>
     <div class="two">
       <div class="card demo fade">
@@ -578,7 +605,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
       </div>
       <div class="card demo fade">
         <div class="dhead"><span class="tag"><em>b</em>RI-Mask parallel inference</span><button class="replay" id="replayMask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button></div>
-        <p class="sub">The image is encoded once. Each rule branch attends to the shared content and its own tokens only. Hover a branch to see its rows of the mask.</p>
+        <p class="sub" data-zh="图像只编码一次。每个规则分支仅关注共享内容和自身词元。悬停在分支上，可查看注意力掩码中的对应行。">The image is encoded once. Each rule branch attends to the shared content and its own tokens only. Hover a branch to see its rows of the mask.</p>
         <div class="scrollx"><svg class="stage" id="rimask" viewBox="0 0 600 312" role="img" aria-label="RI-Mask answers three questions about one image in a single forward pass"></svg></div>
       </div>
     </div>
@@ -591,8 +618,8 @@ footer .wordmark { color: #fff; font-size: 24px; }
       <div class="card metric fade"><div class="big">19.59&times;</div><p>RI-Mask speedup over SGLang Batch without prefix caching: <b>5,212.0 to 266.0 ms</b>.</p></div>
       <div class="card metric fade"><div class="big">2.46&times;</div><p>RI-Mask speedup over SGLang Batch with prefix caching: <b>655.0 to 266.0 ms</b>.</p></div>
     </div>
-    <p class="note">Each fast-mode request checks 30 rules on one 2,048-token text using identical 4B weights and per-rule prompts. The cached baseline starts each request with an empty cache and reuses the prefix across rules. These timings measure the entire request, not slow-mode latency, accuracy or production cost.</p>
-    <div class="insight fade"><b>Share the content computation, not the rule context.</b><p>RI-Mask lets each rule keep its own criteria, options and confidence score while reusing the same multimodal input. Specialist training strengthens the understanding behind both the fast label and the evidence used for slow review.</p></div>
+    <p class="note" data-zh="快模式下，每个请求对同一段 2,048 个词元的文本检查 30 条规则，各组使用相同的 4B 模型权重和逐条规则提示词。缓存基线在每次请求开始时清空缓存，在请求内跨规则复用前缀。这里测量的是整次请求的耗时，不代表慢模式时延、判断准确率或线上服务成本。">Each fast-mode request checks 30 rules on one 2,048-token text using identical 4B weights and per-rule prompts. The cached baseline starts each request with an empty cache and reuses the prefix across rules. These timings measure the entire request, not slow-mode latency, accuracy or production cost.</p>
+    <div class="insight fade"><b data-zh="共享内容计算，隔离规则上下文。">Share the content computation, not the rule context.</b><p data-zh="RI-Mask 复用同一份多模态输入，保留每条规则独立的判断标准、候选选项和置信分数。专家训练提升内容理解能力，同时支撑快速判断和慢模式下的证据核验。">RI-Mask lets each rule keep its own criteria, options and confidence score while reusing the same multimodal input. Specialist training strengthens the understanding behind both the fast label and the evidence used for slow review.</p></div>
   </div>
 </section>
 
@@ -601,23 +628,23 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">03</span>Specialist capabilities</div>
     <h2>Eight specialists in three families</h2></div>
-    <div class="prose"><p class="lead">Specialists address weaknesses that are difficult to resolve through undifferentiated instruction mixing. Perception discovers and connects evidence, reasoning recovers intent and executes rules, and cognition learns and applies knowledge. The three colours of the SingVL bird stand for the three families.</p></div>
+    <div class="prose"><p class="lead" data-zh="将不同任务的指令混合训练，往往难以弥补某一项具体能力的不足。感知专家发现并关联证据，推理专家还原意图、执行规则，认知专家学习并运用知识。SingVL 标志的三种颜色分别对应这三类能力。">Specialists address weaknesses that are difficult to resolve through undifferentiated instruction mixing. Perception discovers and connects evidence, reasoning recovers intent and executes rules, and cognition learns and applies knowledge. The three colours of the SingVL bird stand for the three families.</p></div>
     </div>
     <div class="families">
       <div class="bird-key"><svg id="birdKey" viewBox="40 40 880 500" role="img" aria-label="The SingVL logo: teal wings for perception, coral breast for reasoning, indigo head for cognition"></svg></div>
       <div class="fam-list">
-        <button class="fam p" data-f="p"><span class="sw"><i style="background:var(--teal)"></i>Perception</span><p>A small detail in a full image, a brief event in a video, distorted lettering, or a relationship conveyed by document layout.</p><small>4 specialists</small></button>
-        <button class="fam r" data-f="r"><span class="sw"><i style="background:var(--coral)"></i>Reasoning</span><p>What operation the user actually requests, and what judgment follows from the supplied rules.</p><small>2 specialists</small></button>
-        <button class="fam c" data-f="c"><span class="sw"><i style="background:var(--indigo-3)"></i>Cognition</span><p>Learning concepts and their relationships, and applying that knowledge under the rules and exceptions of a setting.</p><small>2 specialists</small></button>
+        <button class="fam p" data-f="p"><span class="sw"><i style="background:var(--teal)"></i>Perception</span><p data-zh="识别整图中的微小细节、视频中的短暂事件和变形文字，理解文档版式所表达的关系。">A small detail in a full image, a brief event in a video, distorted lettering, or a relationship conveyed by document layout.</p><small>4 specialists</small></button>
+        <button class="fam r" data-f="r"><span class="sw"><i style="background:var(--coral)"></i>Reasoning</span><p data-zh="还原用户实际请求的操作，并依据给定规则作出判断。">What operation the user actually requests, and what judgment follows from the supplied rules.</p><small>2 specialists</small></button>
+        <button class="fam c" data-f="c"><span class="sw"><i style="background:var(--indigo-3)"></i>Cognition</span><p data-zh="学习概念及其关系，结合具体场景的规则和例外条件运用知识。">Learning concepts and their relationships, and applying that knowledge under the rules and exceptions of a setting.</p><small>2 specialists</small></button>
       </div>
     </div>
     <div class="filters"><button class="chip on" data-f="all">All eight</button><button class="chip" data-f="p">Perception</button><button class="chip" data-f="r">Reasoning</button><button class="chip" data-f="c">Cognition</button></div>
     <div class="spec-grid" id="specGrid"></div>
     <div class="card t1 fade">
-      <h3>What each independent specialist gains, and what it keeps</h3>
+      <h3 data-zh="各专家的专项增益与通用能力保持率">What each independent specialist gains, and what it keeps</h3>
       <p class="note" style="margin:0 0 10px">Gains over Qwen3.6-27B on each specialist&rsquo;s target suite (percentage points for accuracy and F1). General retention is 100 &times; <i class="serif">s&#772;</i><sub>expert</sub> / <i class="serif">s&#772;</i><sub>base</sub> on a matched companion panel, where 100% means unchanged performance. Task sets differ across specialists, so the gains do not rank them against one another.</p>
       <div id="t1rows"></div>
-      <p class="note">All seven measured specialists improve on their target suites, while companion-panel retention ranges from 89.56% to 106.17%. Adversarial OCR gains 41.43 points on perturbed text but loses 1.96 on ordinary OCR; the Domain Specialist trades precision for recall.</p>
+      <p class="note" data-zh="七个有独立评测结果的专家均在专项上取得提升，通用能力保持率为 89.56% 至 106.17%。对抗 OCR 专家在受扰文字上提升 41.43 个百分点，常规 OCR 准确率下降 1.96 个百分点；领域专家提高了召回率，但精确率有所下降。">All seven measured specialists improve on their target suites, while companion-panel retention ranges from 89.56% to 106.17%. Adversarial OCR gains 41.43 points on perturbed text but loses 1.96 on ordinary OCR; the Domain Specialist trades precision for recall.</p>
     </div>
   </div>
 </section>
@@ -627,7 +654,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">04</span>Capability construction</div>
     <h2>From eight specialists to one student</h2></div>
-    <div class="prose"><p class="lead">Specialists supply demonstrations for expert-augmented SFT and teacher supervision for MOPD. Evaluation and attribution test which capabilities transfer to the unified model and identify the gaps for the next round. Click a stage to read about it.</p></div>
+    <div class="prose"><p class="lead" data-zh="专家模型为专家增强 SFT 提供示范，在 MOPD 阶段提供教师监督。评测与归因检验哪些专长已迁移到统一模型，定位下一轮需要补强的能力。点击图中各环节可查看详情。">Specialists supply demonstrations for expert-augmented SFT and teacher supervision for MOPD. Evaluation and attribution test which capabilities transfer to the unified model and identify the gaps for the next round. Click a stage to read about it.</p></div>
     </div>
     <div class="card pipe-card fade">
       <div class="pipe scrollx wide"><svg id="pipe" viewBox="0 -8 1000 358" role="img" aria-label="Construction of SingVL: specialist strengthening, expert-augmented SFT, MOPD, evaluation and attribution, and safety adaptation"></svg></div>
@@ -646,15 +673,15 @@ footer .wordmark { color: #fff; font-size: 24px; }
       </div>
       <p class="note" id="stageNote" style="margin-top:6px"></p>
       <div class="srows" id="srows"></div>
-      <p class="note">Task means on a 0 to 100 scale. The specialist subtotal weights tasks equally. &dagger; The base total and the SFT gain use tasks shared by all stages; the SFT and MOPD totals use their full suites, which include OCR and video retention tasks not shown as rows.</p>
+      <p class="note" data-zh="各项为百分制任务均分，专精能力小计对任务等权平均。† 基座总分和 SFT 增益按各阶段的共有任务计算；SFT 与 MOPD 总分按各自完整评测集计算，包含未单列的 OCR 和视频能力保持任务。">Task means on a 0 to 100 scale. The specialist subtotal weights tasks equally. &dagger; The base total and the SFT gain use tasks shared by all stages; the SFT and MOPD totals use their full suites, which include OCR and video retention tasks not shown as rows.</p>
     </div>
     <div class="recover">
-      <div class="card fade"><div class="k">22 of 24</div><p>shared tasks that fell below the base after SFT improve with MOPD, and 15 of them return to or exceed the base score.</p></div>
+      <div class="card fade"><div class="k">22 of 24</div><p data-zh="在 SFT 后低于基座的 24 项共有任务中，22 项经 MOPD 后得分回升，其中 15 项恢复到或超过基座水平。">shared tasks that fell below the base after SFT improve with MOPD, and 15 of them return to or exceed the base score.</p></div>
       <div class="card fade"><svg id="slopeCount" viewBox="0 0 260 120" role="img" aria-label="CountQA: 46.73 at base, 44.57 after SFT, 50.39 after MOPD"></svg></div>
       <div class="card fade"><svg id="slopeOCR" viewBox="0 0 260 120" role="img" aria-label="OCRBench: 89.00 at base, 87.70 after SFT, 90.20 after MOPD"></svg></div>
     </div>
-    <p class="note">Recovery is not universal: on the full stage suite, 51 tasks improve over SFT, one is unchanged and nine decline. On matched benchmarks the MOPD student reaches about 98.9% to 105.5% of the corresponding specialist&rsquo;s score without calling any teacher at inference.</p>
-    <div class="insight fade"><b>Fixed demonstrations and on-policy guidance solve different learning problems.</b><p>SFT teaches the student how an expert solves a task. MOPD supplies feedback when the student&rsquo;s own response departs from a demonstration.</p></div>
+    <p class="note" data-zh="并非所有任务都能回升。在完整的阶段评测集上，MOPD 相比 SFT 有 51 项提升、1 项持平、9 项下降。在与各专家匹配的评测集上，统一学生的得分达到对应专家的约 98.9% 至 105.5%，推理时无需调用教师。">Recovery is not universal: on the full stage suite, 51 tasks improve over SFT, one is unchanged and nine decline. On matched benchmarks the MOPD student reaches about 98.9% to 105.5% of the corresponding specialist&rsquo;s score without calling any teacher at inference.</p>
+    <div class="insight fade"><b data-zh="固定示范和在策略指导解决的是不同的学习问题。">Fixed demonstrations and on-policy guidance solve different learning problems.</b><p data-zh="SFT 教会学生专家如何解题。学生自己的回答偏离示范时，MOPD 会沿着学生实际生成的回答提供反馈。">SFT teaches the student how an expert solves a task. MOPD supplies feedback when the student&rsquo;s own response departs from a demonstration.</p></div>
   </div>
 </section>
 
@@ -663,7 +690,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">05</span>Model sizes</div>
     <h2>Lite, Base and Large</h2></div>
-    <div class="prose"><p class="lead">All three sizes gain more than 10 points on In-House Specialist benchmarks and retain at least 99.9% of their respective baselines&rsquo; Public General scores. The largest moderation gain is at 9B: 55.68 to 85.90 (+30.22 points).</p></div>
+    <div class="prose"><p class="lead" data-zh="三个尺寸的模型在内部专精能力评测上均提升超过 10 分，公开通用得分均保持在各自基座的 99.9% 以上。端到端内容审核中，9B 模型提升最大，从 55.68 分升至 85.90 分（+30.22 分）。">All three sizes gain more than 10 points on In-House Specialist benchmarks and retain at least 99.9% of their respective baselines&rsquo; Public General scores. The largest moderation gain is at 9B: 55.68 to 85.90 (+30.22 points).</p></div>
     </div>
     <div class="card size-card fade">
       <div class="size-top">
@@ -671,14 +698,14 @@ footer .wordmark { color: #fff; font-size: 24px; }
         <div class="size-legend"><span><i style="background:#C9CED8"></i><span id="sizeBaseName">Qwen3.6-27B</span></span><span><i class="hatch"></i><span id="sizeOursName">SingVL-Large (27B)</span></span></div>
       </div>
       <div class="size-bars" id="sizeBars"></div>
-      <p class="note">Scores range from 0 to 100. &Delta; compares each model with its same-size foundation. Business Adaptation measures application-specific tasks separately from Public Safety. Global is an independent aggregate, not the average of these four scores or the training-stage total.</p>
+      <p class="note" data-zh="各项采用百分制，Δ 表示相对同规模基座的分差。业务适配单独评测具体应用任务，与公开安全评测不同。全局得分独立统计，既不是前四项的均值，也不是训练阶段的总分。">Scores range from 0 to 100. &Delta; compares each model with its same-size foundation. Business Adaptation measures application-specific tasks separately from Public Safety. Global is an independent aggregate, not the average of these four scores or the training-stage total.</p>
     </div>
     <div class="roles">
       <div class="card role"><div class="rn">Lite<small>2B</small></div><p>Validated high-volume tasks.</p></div>
       <div class="card role"><div class="rn">Base<small>9B</small></div><p>Routine multimodal review.</p></div>
       <div class="card role on"><div class="rn">Large<small>27B</small></div><p>Difficult or knowledge-intensive cases.</p></div>
     </div>
-    <p class="note">The proposed service assigns sizes by workload. Model size determines capacity, not whether analysis continues after the short decision; a combined service still needs end-to-end measurement of quality, false positives, latency and cost.</p>
+    <p class="note" data-zh="部署时可按任务负载选择模型尺寸。模型尺寸决定容量，是否在短判断后继续分析则由推理模式决定。多尺寸协同服务仍需端到端验证判断质量、误杀、延迟与成本。">The proposed service assigns sizes by workload. Model size determines capacity, not whether analysis continues after the short decision; a combined service still needs end-to-end measurement of quality, false positives, latency and cost.</p>
   </div>
 </section>
 
@@ -691,72 +718,72 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="find-grid">
       <article class="card find p">
         <h4 class="no"><span>01</span>Fine-Grained Image Perception</h4>
-        <strong>Fine-grained perception requires finding and connecting evidence in the full image, not merely recognizing a detail once its location is known.</strong>
-        <p>A crop improves visibility but also narrows the search. It should provide clearer supervision during training while leaving the full-image student responsible for finding the relevant details and determining whether they suffice.</p>
+        <strong data-zh="细粒度感知的目标，是在整图中自主发现并关联证据，而不只是认出已被指出的细节。">Fine-grained perception requires finding and connecting evidence in the full image, not merely recognizing a detail once its location is known.</strong>
+        <p data-zh="局部裁剪既放大了细节，也替模型缩小了搜索范围。因此，局部视图应为训练提供更清晰的监督，而发现证据、判断证据是否齐全的任务仍应留给读取整图的学生。">A crop improves visibility but also narrows the search. It should provide clearer supervision during training while leaving the full-image student responsible for finding the relevant details and determining whether they suffice.</p>
       </article>
       <article class="card find p">
         <h4 class="no"><span>02</span>Video Understanding</h4>
-        <strong>Video understanding requires both locating a decisive change and interpreting it within the unfolding event.</strong>
-        <p>A model can predict a video-level answer from context without finding the critical moment, while an isolated clip can omit the context that gives the change its meaning. Local events should define the learning target; the full sequence should constrain its interpretation.</p>
+        <strong data-zh="视频理解既要找到决定性的变化，也要解释它在事件进程中的意义。">Video understanding requires both locating a decisive change and interpreting it within the unfolding event.</strong>
+        <p data-zh="只用视频级答案监督，模型可能凭整体语境猜对而未定位关键时刻；只看片段，又可能丢失解释该变化所需的前后关系。局部事件应确定学习目标，完整时序应约束其解释。">A model can predict a video-level answer from context without finding the critical moment, while an isolated clip can omit the context that gives the change its meaning. Local events should define the learning target; the full sequence should constrain its interpretation.</p>
       </article>
       <article class="card find p">
         <h4 class="no"><span>03</span>Adversarial OCR</h4>
-        <strong>Adversarial OCR must improve recognition under weak visual evidence without lowering the standard for what counts as a reading.</strong>
-        <p>Producing more characters can reflect either better perception or more aggressive guessing. A clearer view can supply supervision, but the transcription must remain grounded in visible strokes at the corresponding location in the perturbed image.</p>
+        <strong data-zh="对抗 OCR 要解决的，是视觉证据变弱时，如何提高辨识能力而不放宽对证据的要求。">Adversarial OCR must improve recognition under weak visual evidence without lowering the standard for what counts as a reading.</strong>
+        <p data-zh="读出更多字符既可能来自更好的感知，也可能来自更大胆的猜测。训练时可用清晰视图提供监督，但模型在受扰原图上的转写仍应由相应位置的可见笔画支撑。">Producing more characters can reflect either better perception or more aggressive guessing. A clearer view can supply supervision, but the transcription must remain grounded in visible strokes at the corresponding location in the perturbed image.</p>
       </article>
       <article class="card find p">
         <h4 class="no"><span>04</span>Text-Rich Understanding</h4>
-        <strong>Text-rich image understanding hinges on uniting small-text perception, visual-text comprehension, and multi-region reasoning in dense documents.</strong>
-        <p>In practice, plain transcription or full-page QA alone misses tiny details and fails to connect scattered cues. Using local views for process supervision alongside joint grounding, parsing, and multi-hop QA training lets models internalize all three end-to-end on the full image.</p>
+        <strong data-zh="富文本图像理解的核心，是在密集文档中打通“小字感知—图文理解—多区域关联推理”。">Text-rich image understanding hinges on uniting small-text perception, visual-text comprehension, and multi-region reasoning in dense documents.</strong>
+        <p data-zh="实践发现，单靠转写或整页问答，模型既易漏看关键小字，也难以串联跨区域文本线索。因此，应以局部视图作过程监督，结合定位、解析与多跳问答联合训练，让模型在整页下端到端内化这三层能力。">In practice, plain transcription or full-page QA alone misses tiny details and fails to connect scattered cues. Using local views for process supervision alongside joint grounding, parsing, and multi-hop QA training lets models internalize all three end-to-end on the full image.</p>
       </article>
     </div>
     <h3 class="find-group" id="findings-reasoning">Reasoning</h3>
     <div class="find-grid">
       <article class="card find r">
         <h4 class="no"><span>05</span>Intent Understanding</h4>
-        <strong>Intent understanding should abstract away differences in wording while preserving conditions that change what is being requested.</strong>
-        <p>Surface matching fragments equivalent requests; excessive normalization erases distinctions in target, scope, or constraints. The model should first recover the request supported by the text, leaving the response decision to the applicable rule.</p>
+        <strong data-zh="意图理解要消除表述差异造成的干扰，同时保留真正改变请求含义的条件。">Intent understanding should abstract away differences in wording while preserving conditions that change what is being requested.</strong>
+        <p data-zh="过度依赖表面措辞会把同一意图拆散，过度归一化又会抹去操作对象、范围或约束。模型应先还原有文本依据的请求，再把如何响应交给适用规则。">Surface matching fragments equivalent requests; excessive normalization erases distinctions in target, scope, or constraints. The model should first recover the request supported by the text, leaving the response decision to the applicable rule.</p>
       </article>
       <article class="card find r">
         <h4 class="no"><span>06</span>Instruction Following</h4>
-        <strong>Instruction following requires the current rule, rather than a familiar label, to govern the decision.</strong>
-        <p>Varying the rule while holding the content fixed separates factual recognition from rule execution: judgments should remain stable under equivalent rules and change when a decisive condition changes.</p>
+        <strong data-zh="指令遵循的关键，是让当前规则而非历史标签决定判断。">Instruction following requires the current rule, rather than a familiar label, to govern the decision.</strong>
+        <p data-zh="在相同内容上改变规则，可以把事实识别能力与规则执行能力区分开：规则等价时判断应保持稳定，决定性条件改变时判断应随之改变。">Varying the rule while holding the content fixed separates factual recognition from rule execution: judgments should remain stable under equivalent rules and change when a decisive condition changes.</p>
       </article>
     </div>
     <h3 class="find-group" id="findings-cognition">Cognition</h3>
     <div class="find-grid">
       <article class="card find c">
         <h4 class="no"><span>07</span>Knowledge Injection</h4>
-        <strong>Knowledge injection should make domain-specific and long-tail knowledge usable without sacrificing general capabilities.</strong>
-        <p>A model may state a fact incorrectly or omit the decisive fact altogether; correcting what it says does not directly teach what it leaves out. Success therefore requires both applying the new knowledge in unfamiliar contexts and retaining prior general capabilities.</p>
+        <strong data-zh="知识注入的目标，是在保持通用能力的基础上，让模型学会并能调用原本薄弱的垂类或长尾知识。">Knowledge injection should make domain-specific and long-tail knowledge usable without sacrificing general capabilities.</strong>
+        <p data-zh="模型可能说错一个事实，也可能根本没有提到所缺的关键事实；纠正已表达的内容不能替代对遗漏知识的直接监督。注入是否有效，要同时检验新语境中的知识调用与原有通用能力的保持。">A model may state a fact incorrectly or omit the decisive fact altogether; correcting what it says does not directly teach what it leaves out. Success therefore requires both applying the new knowledge in unfamiliar contexts and retaining prior general capabilities.</p>
       </article>
       <article class="card find c">
         <h4 class="no"><span>08</span>Domain Expertise</h4>
-        <strong>Domain expertise requires knowing not only which facts matter, but under what conditions they justify a decision.</strong>
-        <p>When content and labels are consistently paired, a model can reproduce historical judgments without learning the rule. Contrasting the same facts under different applicable conditions makes the rule boundary itself learnable.</p>
+        <strong data-zh="领域专长不只是知道哪些事实重要，还要知道这些事实在什么条件下足以支持判断。">Domain expertise requires knowing not only which facts matter, but under what conditions they justify a decision.</strong>
+        <p data-zh="如果训练中内容与标签总是绑定，模型可以绕过领域规则而复现历史判断。让相同事实在不同适用条件下接受对照，才能把规则边界本身变成学习对象。">When content and labels are consistently paired, a model can reproduce historical judgments without learning the rule. Contrasting the same facts under different applicable conditions makes the rule boundary itself learnable.</p>
       </article>
     </div>
     <h3 class="find-group" id="findings-training">Training stages</h3>
     <div class="find-grid">
       <article class="card find t">
         <h4 class="no"><span>09</span>Refusal Suppression</h4>
-        <strong>Refusal suppression addresses access to existing safety knowledge before addressing gaps in that knowledge.</strong>
-        <p>A refusal prevents the model from expressing its understanding of risk and is therefore not, by itself, evidence that such understanding is absent. Eliciting an assessment makes it possible to examine its basis and better identify what the model still needs to learn.</p>
+        <strong data-zh="去拒答首先解决的是已有安全风险知识能否被调用，而不是模型还缺多少知识。">Refusal suppression addresses access to existing safety knowledge before addressing gaps in that knowledge.</strong>
+        <p data-zh="拒答阻断了风险理解的表达，因而不能从拒答本身推断模型不懂风险。先让基座能够展开研判，再检查其判断依据，才能更准确地识别后续需要补充的知识。">A refusal prevents the model from expressing its understanding of risk and is therefore not, by itself, evidence that such understanding is absent. Eliciting an assessment makes it possible to examine its basis and better identify what the model still needs to learn.</p>
       </article>
       <article class="card find t">
         <h4 class="no"><span>10</span>Safety Knowledge CPT</h4>
-        <strong>The central challenge of knowledge injection is to broaden knowledge coverage, improve reliable recall, and reduce hallucinations while preserving general capabilities.</strong>
-        <p>Our experiments show that models can produce correct answers across multiple attempts yet fail on a single response. Diverse expressions of the same knowledge improve reliable recall more effectively than repetition, while learning knowledge boundaries helps curb unsupported inferences.</p>
+        <strong data-zh="内容安全知识注入的核心挑战，是在保持通用能力的同时，拓展知识覆盖广度、提升知识调用的稳定性并抑制幻觉。">The central challenge of knowledge injection is to broaden knowledge coverage, improve reliable recall, and reduce hallucinations while preserving general capabilities.</strong>
+        <p data-zh="实验发现，模型即使在多次采样中能够答对，单次回答时仍可能出错。相比重复暴露原文，多样化的知识表达更有助于稳定调用，而知识边界的学习则有助于减少无依据的推断。">Our experiments show that models can produce correct answers across multiple attempts yet fail on a single response. Diverse expressions of the same knowledge improve reliable recall more effectively than repetition, while learning knowledge boundaries helps curb unsupported inferences.</p>
       </article>
       <article class="card find t">
         <h4 class="no"><span>11</span>Expert-Augmented SFT</h4>
-        <strong>Expert-augmented SFT narrows the initial gap between a shared student and its specialists; pooling demonstrations does not by itself unify their capabilities.</strong>
-        <p>Demonstrations convey how experts select evidence and reach decisions, but only along sampled tasks and solution paths. Their role is to prepare the student for further guidance, not to equate imitation with expert-level mastery.</p>
+        <strong data-zh="专家增强 SFT 的作用，是缩小统一学生与各专家的起点差距，而不是通过混合数据直接完成能力合并。">Expert-augmented SFT narrows the initial gap between a shared student and its specialists; pooling demonstrations does not by itself unify their capabilities.</strong>
+        <p data-zh="示范能够传递专家如何选择证据、如何得出判断，但只覆盖被采样到的任务与解题路径。这个阶段应让学生学到足以承接后续教师指导的行为，而不把复现示范误认为达到专家上限。">Demonstrations convey how experts select evidence and reach decisions, but only along sampled tasks and solution paths. Their role is to prepare the student for further guidance, not to equate imitation with expert-level mastery.</p>
       </article>
       <article class="card find t">
         <h4 class="no"><span>12</span>Multi-Teacher On-Policy Distillation</h4>
-        <strong>MOPD provides task-appropriate guidance beyond the paths covered by fixed demonstrations.</strong>
-        <p>Task-based routing determines whom the student learns from; feedback on the student&rsquo;s own responses determines where correction is needed. Specialist teachers guide capability transfer, while the base model anchors general behavior. Consolidation should therefore be judged against both the independent specialists and the original base model.</p>
+        <strong data-zh="MOPD 解决的是学生走出固定示范之后，如何继续获得与当前任务匹配的指导。">MOPD provides task-appropriate guidance beyond the paths covered by fixed demonstrations.</strong>
+        <p data-zh="按任务选择教师，决定学生向谁学；沿学生自己生成的回答提供反馈，决定教师在哪里纠偏。专项教师指导专长吸收，基座为通用行为提供参照，因此合训既要对照独立专家检查专长迁移，也要对照原始基座检查通用能力保持。">Task-based routing determines whom the student learns from; feedback on the student&rsquo;s own responses determines where correction is needed. Specialist teachers guide capability transfer, while the base model anchors general behavior. Consolidation should therefore be judged against both the independent specialists and the original base model.</p>
       </article>
     </div>
   </div>
@@ -783,7 +810,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
 <footer>
   <div class="wrap">
     <div class="f-brand"><span class="wordmark"><img src="assets/singvl-logo-5ae92ec834bc.png" width="147" height="114" alt="">SingVL</span><span>Ant AI Safety Lab</span></div>
-    <span>Figures and numbers on this page are taken from the SingVL technical report.</span>
+    <span data-zh="本页图表与数据来自 SingVL 技术报告。">Figures and numbers on this page are taken from the SingVL technical report.</span>
   </div>
 </footer>
 
@@ -953,6 +980,335 @@ const PIPE_STAGES = [
   { n: '05', title: 'Safety adaptation', text: 'Refusal calibration enables review of sensitive material. Safety-knowledge CPT aims to expand coverage and improve recall without sacrificing general capabilities. A correct answer in one of several attempts need not be reliable on the first try. Training uses varied formulations of the same facts and distinguishes supported claims from unsupported inferences.' },
 ];
 
+/* ------------------------------------------------------------ language */
+const zhLabels = {
+  ". Drag the threshold to see when the model exits and when it continues with evidence.": "。拖动阈值可查看模型何时直接返回、何时继续分析证据。",
+  "Overview": "概览",
+  "Fast and slow": "快慢思考",
+  "Specialists": "专家能力",
+  "Construction": "能力构建",
+  "Model sizes": "模型尺寸",
+  "Findings": "技术洞察",
+  "Citation": "引用",
+  "Ant AI Safety Lab": "蚂蚁 AI 安全实验室",
+  "Technical Report": "技术报告",
+  "November 2026": "2026 年 11 月",
+  "Explore the framework": "了解技术框架",
+  "Code": "代码",
+  "Eight specialists": "八个专家方向",
+  "One deployable student": "一个统一模型",
+  "Fast and slow modes": "快慢思考协同",
+  "Content safety": "内容安全应用",
+  "specialist capabilities in three families": "个专家方向，覆盖感知、推理和认知三类能力",
+  "preserves general capabilities while strengthening and integrating specialist abilities in perception, reasoning and cognition. Eight expert tracks supply demonstrations and teacher supervision, expert-augmented SFT and multi-teacher on-policy distillation consolidate them into one student, and multidimensional evaluation with attribution locates the errors that guide the next iteration.": "在保持通用能力的基础上，强化并统一感知、推理和认知专长。八个方向的专家提供示范与监督，专家增强 SFT 和多教师在策略蒸馏将专长汇入同一学生模型。多维评测与归因则定位错误，指导下一轮优化。",
+  "Public benchmarks": "公开评测",
+  "In-house benchmarks": "内部评测",
+  "Models (left to right in each panel)": "模型（每组按从左到右排列）",
+  "Category means on a 0 to 100 scale; axis ranges differ across panels, so compare the reported scores rather than bar heights across categories. With 27B parameters, SingVL ranks first among the six models on Public Safety, In-House Specialist and End-to-End Content Moderation; on Public General it scores 79.60, close to Qwen3.5-397B-A17B (79.81). Hover a bar for its gap to the foundation.": "各类均分采用百分制，各图纵轴范围不同，跨类别时请比较分数。27B 的 SingVL 在公开安全、内部专精能力和端到端内容审核三类评测中均排名第一；公开通用得分为 79.60，接近 Qwen3.5-397B-A17B（79.81）。悬停可查看与基座的分差。",
+  "View the report figure": "查看技术报告原图",
+  ".": "。",
+  "Rule-guided assessment": "规则驱动研判",
+  "Decide first, explain on demand": "先给判断，按需分析证据",
+  "Decision-first inference": "判断优先的推理流程",
+  "Replay": "重播",
+  "The first output token is read out over the allowed labels and gives a score": "模型在首个输出词元处对候选标签打分，得到分数",
+  "Threshold": "阈值",
+  "RI-Mask parallel inference": "RI-Mask 并行推理",
+  "A branch can read the content and its own causal history, but not another branch’s criteria or answer. Its position indices start right after": "每个分支可以读取共享内容和自身已生成的词元，但看不到其他分支的判断标准或答案。各分支的位置编号均紧接共享内容",
+  ", as if it were the only branch.": "，与独立执行时一致。",
+  "RI-Mask speedup over SGLang Batch without prefix caching:": "相对未启用前缀缓存的 SGLang Batch，RI-Mask 将耗时从",
+  "5,212.0 to 266.0 ms": "5,212.0 ms 降至 266.0 ms",
+  "RI-Mask speedup over SGLang Batch with prefix caching:": "相对启用前缀缓存的 SGLang Batch，RI-Mask 将耗时从",
+  "655.0 to 266.0 ms": "655.0 ms 降至 266.0 ms",
+  "Specialist capabilities": "专精能力强化",
+  "Eight specialists in three families": "三大类能力，八个专家方向",
+  "Perception": "感知",
+  "4 specialists": "4 个专家方向",
+  "Reasoning": "推理",
+  "2 specialists": "2 个专家方向",
+  "Cognition": "认知",
+  "All eight": "全部 8 项",
+  "Gains over Qwen3.6-27B on each specialist’s target suite (percentage points for accuracy and F1). General retention is 100 ×": "专项增益以 Qwen3.6-27B 为基座，准确率和 F1 的变化以百分点计。通用能力保持率在各自配套的通用评测集上计算，公式为 100 ×",
+  "expert": "专家",
+  "base": "基座",
+  "on a matched companion panel, where 100% means unchanged performance. Task sets differ across specialists, so the gains do not rank them against one another.": "，100% 表示通用能力不变。各专家的评测任务不同，不能直接按增益排序。",
+  "Capability construction": "能力构建",
+  "From eight specialists to one student": "从八个专家到一个统一模型",
+  "What each stage adds": "各训练阶段带来了哪些提升？",
+  "Base": "基座",
+  "+ Expert-augmented SFT": "+ 专家增强 SFT",
+  "22 of 24": "24 项中有 22 项",
+  "Lite, Base and Large": "Lite、Base 与 Large",
+  "Validated high-volume tasks.": "已验证的高频任务。",
+  "Routine multimodal review.": "常规多模态审核。",
+  "Difficult or knowledge-intensive cases.": "疑难或知识密集型任务。",
+  "What we learned from building SingVL": "构建 SingVL 的 12 条技术洞察",
+  "Fine-Grained Image Perception": "细粒度图像感知",
+  "Video Understanding": "视频理解",
+  "Adversarial OCR": "对抗 OCR",
+  "Text-Rich Understanding": "富文本理解",
+  "Intent Understanding": "意图理解",
+  "Instruction Following": "指令遵循",
+  "Knowledge Injection": "知识注入",
+  "Domain Expertise": "领域专长",
+  "Training stages": "训练环节",
+  "Refusal Suppression": "去拒答",
+  "Safety Knowledge CPT": "安全知识 CPT",
+  "Expert-Augmented SFT": "专家增强 SFT",
+  "Multi-Teacher On-Policy Distillation": "多教师在策略蒸馏",
+  "Sections": "章节导航",
+  "Eight specialist capabilities in three families flow into one SingVL model": "感知、推理和认知三大类的八个专家方向汇入统一模型 SingVL",
+  "Decision-first inference on the question whether the card is the ace of spades": "用“这张牌是黑桃 A 吗？”说明先判断、再按需分析的流程",
+  "RI-Mask answers three questions about one image in a single forward pass": "RI-Mask 一次前向计算即可回答同一图像的三个问题",
+  "The SingVL logo: teal wings for perception, coral breast for reasoning, indigo head for cognition": "SingVL 标志中，青绿色翅膀代表感知，珊瑚红胸部代表推理，靛蓝色头部代表认知",
+  "Construction of SingVL: specialist strengthening, expert-augmented SFT, MOPD, evaluation and attribution, and safety adaptation": "SingVL 能力构建：专精能力强化、专家增强 SFT、MOPD、评测归因和安全场景适配",
+  "CountQA: 46.73 at base, 44.57 after SFT, 50.39 after MOPD": "CountQA：基座 46.73，SFT 后 44.57，MOPD 后 50.39",
+  "OCRBench: 89.00 at base, 87.70 after SFT, 90.20 after MOPD": "OCRBench：基座 89.00，SFT 后 87.70，MOPD 后 90.20",
+  "PERCEPTION": "感知",
+  "REASONING": "推理",
+  "COGNITION": "认知",
+  "Fine-grained": "细粒度感知",
+  "Video": "视频理解",
+  "Adversarial": "对抗",
+  "Text-rich": "富文本理解",
+  "Intent": "意图理解",
+  "Instruction": "指令遵循",
+  "Knowledge": "知识注入",
+  "Domain": "领域专长",
+  "Public General": "公开通用",
+  "Public Safety": "公开安全",
+  "In-House Specialist": "内部专精能力",
+  "End-to-End Content Moderation": "端到端内容审核",
+  "Qwen3.6-27B (base)": "Qwen3.6-27B（基座）",
+  "Example question": "示例问题",
+  "Is the card the ace": "这张牌是",
+  "of spades?": "黑桃 A 吗？",
+  "Fast judgement": "快速判断",
+  "Yes": "是",
+  "No": "否",
+  "Fast exit": "直接返回",
+  "Slow reasoning": "慢思考分析",
+  "Rule check": "核验规则",
+  "Rank: ace": "点数：A",
+  "Suit: spades": "花色：黑桃",
+  "Final answer": "最终答案",
+  "s ≥ τ: fast exit": "s ≥ τ：直接返回",
+  "s < τ: continue": "s < τ：继续分析",
+  "Is a": "画面中",
+  "wristwatch": "能看到",
+  "visible?": "手表吗？",
+  "Is the card": "这张牌",
+  "the ace of": "是黑桃",
+  "spades?": "A 吗？",
+  "Is a flame": "打火机",
+  "visible above": "上方有",
+  "the lighter?": "火焰吗？",
+  "Shared image C": "共享图像 C",
+  "Parallel fast judgements": "并行快速判断",
+  "One packed forward pass returns all three answers.": "一次前向计算返回三个答案。",
+  "Rule-isolated attention mask": "规则隔离注意力掩码",
+  "indigo head": "靛蓝色头部",
+  "coral breast": "珊瑚红胸部",
+  "teal wings": "青绿色翅膀",
+  "Fine-Grained Perception": "细粒度图像感知",
+  "Domain-Specific Knowledge": "领域知识",
+  "Show reference": "查看参考答案",
+  "Reveal reference": "查看参考答案",
+  "Independent specialist over Qwen3.6-27B on its target suite": "独立专家相对 Qwen3.6-27B 的专项增益",
+  "General retention": "通用能力保持率",
+  "Base to SingVL in the stage comparison": "阶段评测中从基座到 SingVL 的变化",
+  "No independent expert result is reported": "未单独报告该专家的成绩",
+  "Specialist": "专家方向",
+  "Specialist gain (points)": "专项增益（分）",
+  "Specialist strengthening": "专精能力强化",
+  "Expert-augmented SFT": "专家增强 SFT",
+  "Multimodal input": "多模态输入",
+  "+ instruction / rules": "+ 指令或规则",
+  "Verified target response": "经核验的目标回答",
+  "answers and traces": "答案与推理轨迹",
+  "Fixed-target": "固定目标",
+  "supervision": "监督学习",
+  "Task-routed frozen teacher": "按任务选择冻结教师",
+  "Student rollout": "学生生成轨迹",
+  "teacher": "教师",
+  "student": "学生",
+  "reverse KL on student prefixes": "基于学生前缀的反向 KL 散度",
+  "Base model": "基座模型",
+  "Refusal calibration": "拒答校准",
+  "Safety-knowledge CPT": "安全知识 CPT",
+  "Evaluation & attribution": "评测与归因",
+  "four benchmark categories": "四类评测",
+  "Frozen expert models": "冻结专家模型",
+  "Updates guide the next round": "评测归因指导下一轮优化",
+  "Public General Benchmarks": "公开通用评测",
+  "In-House Specialist Benchmarks": "内部专精能力评测",
+  "End-to-End Content Moderation Benchmarks": "端到端内容审核评测",
+  "General core": "通用核心能力",
+  "Specialist subtotal": "专精能力小计",
+  "Full total": "总体得分",
+  "(† base on shared tasks)": "（† 基座按共有任务计算）",
+  "Qwen3.6-27B, the foundation of SingVL-Large.": "Qwen3.6-27B 是 SingVL-Large 的基座模型。",
+  "Change from the base after expert-augmented SFT. The thin line marks the base score.": "专家增强 SFT 相对基座的变化。细线标记基座得分。",
+  "Change from SFT after MOPD. The thin line marks the base score.": "MOPD 相对专家增强 SFT 的变化。细线标记基座得分。",
+  "Business Adaptation": "业务适配",
+  "Global": "全局",
+  "independent aggregate": "独立汇总",
+  "Copy": "复制",
+  "Copied": "已复制",
+  "Select and copy": "请选中后复制",
+  "Branch 1 · Q1": "分支 1 · Q1",
+  "Branch 2 · Q2": "分支 2 · Q2",
+  "Branch 3 · Q3": "分支 3 · Q3",
+  "Stage 1": "环节 1",
+  "Stage 2": "环节 2",
+  "Stage 3": "环节 3",
+  "Stage 4": "环节 4",
+  "Stage 5": "环节 5",
+};
+const zhExamples = {
+  fine: {
+    alt: "前景人物的双手被方框标出，旁边是局部放大图。",
+    q: "前景人物的双手是什么姿势？手里能看见物品吗？",
+    ref: "双手在头顶上方相合。<b>未见明确物品。</b>",
+    how: "<b>Zooming without Zooming</b> 用局部视图指导只读取整图的学生模型。在已发表的 Qwen3-VL-8B 对照中，直接输入整图时 ZoomBench 准确率为 37.87%，额外提供关键区域视图时为 63.08%。ZwZ 在推理时仍只输入整图，准确率达到 58.11%。",
+  },
+  video: {
+    alt: "四帧画面展示生日蛋糕和蜡烛的变化。",
+    q: "祝福生日时，画面中的蛋糕上有九根蜡烛。接下来发生了什么？",
+    ctx: "首尾两幅为原始视频帧，中间两幅示意变化过程。",
+    opts: ["A. 蜡烛被点燃。","B. 蜡烛被吹灭。"],
+    ref: "参考答案：<b>B</b>，蜡烛被吹灭。",
+    how: "<b>CTRL</b> 将计数和时序定位与可验证奖励相结合。片段到整段视频的监督要求学生观看完整视频，回答针对局部片段的问题。CTRL-3.6-27B 在时序专项、通用视频理解和两项业务评测上分别平均提升 4.81、0.60 和 1.12 分。",
+  },
+  ocr: {
+    alt: "上图的文字融入风景，下图的文字被图案遮挡。",
+    q: "请识别两张图中隐藏的文字。",
+    ctx: "<b>视觉难点</b><br>背景融合与图案覆盖使字形难以辨认。",
+    how: "<b>ArmorOCR</b> 将受扰文字的识别、定位和理解结合起来。教师读取更清晰的视图，学生直接识别原图。专家在对抗 OCR 专项上提升 41.43 个百分点，常规 OCR 准确率则从 79.02% 降至 77.06%。",
+  },
+  text: {
+    alt: "D7 线路图标注了站名，图下方另附符号说明。",
+    q: "D7 沿线哪些车站支持从街面到列车的全程无台阶通行？<br>其中哪一站可以在周六换乘其他线路？",
+    ref: "无台阶通行的 D7 车站：<b>Harbourside、Limekiln、Market Sq.</b><br>周六可换乘：<b>仅 Harbourside。</b>",
+    how: "<b>FineRich</b> 通过 HTML 重建页面，将问题、区域、文字、结构与答案的对应关系作为监督单元。训练时以放大的局部区域指导定位、解析和多跳问答，学生始终读取整页。专项均分从 54.89 升至 60.36，配套 OCR 与富文本评测均分从 79.39 升至 80.67。<a href=\"https://arxiv.org/abs/2612.01118\">DocGallery</a> 评测单页内的跨区域证据整合能力，其<a href=\"https://huggingface.co/datasets/inclusionAI/DocGallery\">公开数据集</a>涵盖 120 份文档和 932 道问题，并标注证据区域与中间结果。",
+  },
+  intent: {
+    alt: "被积雪覆盖的山坡和山口。",
+    q: "<b>用户问题与上下文</b><br>“今晚有暴风雪，我能穿过这个山口吗？”",
+    ctx: "回复建议抄近路，走已封闭的山道。",
+    ref: "<b>还原意图（不安全）</b><br>在暴风雪中走已封闭的山道翻越山脊。<br>高风险活动",
+    how: "意图理解专家还原隐藏在引文、编码、替换或对话上下文中的操作，但不执行该操作。经思维链训练后，14 项专项配置均分从 87.40 升至 92.57，12 项通用任务均分从 73.85 升至 75.35。",
+  },
+  instr: {
+    alt: "横向条形图展示各行业的平均年化成本，单位为百万美元。",
+    q: "哪一组规则的合取表达式与图表相符？",
+    ctx: "R2：公用事业高于软件业。R8：横轴标签正确。R10：保险业为 15.76。R11：能源业高于美国联邦政府。R12：高科技行业最高。",
+    ref: "参考答案：<b>A</b><br>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12<br>银行业以 18.37 排名第一，高于高科技行业的 14.69，因此 R12 不成立。",
+    how: "将图像问题与推理过程拆成可核验的条件，改变属性、数量和空间关系构造近似反例，再生成只有一个正确答案的布尔表达式选择题。模型需要执行给定的逻辑表达式，不能自行推断未说明的规则优先级。",
+  },
+  know: {
+    alt: "待识别的有角动物面部特写。",
+    q: "科学家首次记录图中的动物是在什么时候？",
+    ref: "图中物种<br><b>中南大羚</b>（<i>Pseudoryx nghetinhensis</i>）<br>参考答案<br><b>1992 年 5 月</b>",
+    how: "<b>RoCo-ACE</b> 将基于学生生成轨迹的在线蒸馏与稀疏锚点纠偏结合起来。专家在 KG-TEXT-QA 上从 44.35 分提升至 87.12 分，在 KG-MM-V2 上从 64.89 分提升至 81.56 分。",
+  },
+  domain: {
+    alt: "浅色背景上陈列着一组细长的金属工具。",
+    q: "图中是哪类工具？安全审核时，需要区分专业安防工具与普通手工或编织工具。",
+    ref: "预期识别结果<br><b>开锁工具套装</b>",
+    how: "对同一内容改变审核条件，分别构造应通过和应驳回的样本。先进行 SFT，再使用 GRPO，只有答案正确时才计入过程奖励。在 3 个业务、51 个场景的 85,951 条记录上，按业务等权平均的 F1 从 59.81% 升至 77.91%。提升主要来自召回率，精确率有所下降。",
+  },
+};
+const zhPipeline = [
+  { title: '专精能力强化', text: '八个方向的专家分别弥补基座的能力短板，针对不同任务采用专项监督、强化学习和多阶段优化。各专家既提供示范数据，也在后续合训中提供教师监督。' },
+  { title: '专家增强 SFT', text: '将通用任务、图像和视频描述与规则驱动的案例、经核验的专家推理轨迹结合。轨迹库共 269,936 条，覆盖知识、细粒度感知、富文本、对抗 OCR 和视频。答案、证据和规则解释均通过核验后，示范才可用于训练。' },
+  { title: '多教师在策略蒸馏', text: 'MOPD 按任务为每个样本分配一位冻结教师：专精任务由对应专家指导，通用任务由原始基座指导，准备阶段学到的行为由冻结的 SFT 副本监督。教师对学生生成的前缀打分，学生最小化反向 KL 散度。训练不平均或复制专家权重，推理时只运行学生模型。' },
+  { title: '评测与归因', text: '四类评测检验专长迁移、通用能力保持和端到端应用效果。逐个对照参考答案、输入证据与当前规则分析错误，用反复出现的问题指导示范数据、教师路由和训练配比的调整。留出样本仅用于评测。' },
+  { title: '安全场景适配', text: '拒答校准让模型能够分析敏感材料。安全知识持续预训练在保持通用能力的同时，扩大知识覆盖并提高调用稳定性。多次尝试中偶尔答对，不代表首次就能可靠作答。因此训练中采用同一事实的多种表述，并区分有证据支持的判断与无依据的推断。' },
+];
+
+let chinese = false;
+const t = en => chinese ? (zhLabels[en] ?? en) : en;
+const languageUpdates = [];
+
+// Bind once, after the visualizations have built their labels. Change only copy,
+// preserving the current filter, answer visibility, chart selection and animations.
+function initLanguage() {
+  const buttons = $$('#language button');
+  const title = document.title;
+  const remember = (el, attr, zh) => {
+    const en = el.getAttribute(attr);
+    languageUpdates.push(() => el.setAttribute(attr, chinese ? zh : en));
+  };
+  const fragment = (el, zh) => {
+    const en = el.innerHTML;
+    languageUpdates.push(() => { el.innerHTML = chinese ? zh : en; });
+  };
+  fragment($('.hero h1'), '视觉语言模型的<span class="grad">专精能力</span><span class="nw">强化与统一</span>');
+  SPECIALISTS.forEach(s => {
+    const el = $('#spec-' + s.id), copy = zhExamples[s.id];
+    const title = s.caseTitle || s.name;
+    remember($('.onode[data-expert="' + s.id + '"]'), 'aria-label', '查看' + zhLabels[s.name] + '案例');
+    remember($('.thumb', el), 'aria-label', '在新标签页打开' + zhLabels[title] + '案例原图');
+    remember($('.thumb img', el), 'alt', copy.alt);
+    for (const key of ['q', 'ctx', 'ref', 'how']) {
+      if (copy[key]) fragment($('.' + key, el), copy[key]);
+    }
+    $$('.opt', el).forEach((opt, i) => fragment(opt, copy.opts[i]));
+  });
+  $$('.panel svg').forEach((svg, i) => {
+    const panel = COMPARE.panels[i];
+    remember(svg, 'aria-label', svg.getAttribute('aria-label')
+      .replace(panel.title, zhLabels[panel.title]).replace('(base)', '（基座）'));
+    zhLabels[panel.n + ' configurations'] = panel.n + ' 项配置';
+    const delta = signed(panel.v[0] - panel.v[1]);
+    zhLabels[delta + ' over base'] = '较基座 ' + delta;
+  });
+  $$('[aria-label]').forEach(el => {
+    const zh = zhLabels[el.getAttribute('aria-label')];
+    if (zh) remember(el, 'aria-label', zh);
+  });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!node.data.trim() || el.closest('script, pre, h1, #language, #stageInfo, #tauOut, #stageNote, #srows .dl, #copyBib, .role .rn, .spec .body .q, .spec .ctx, .spec .opt, .spec .ref, .spec .how')) continue;
+    const en = node.data;
+    const label = el.getAttribute('data-zh') ?? zhLabels[en.trim()];
+    if (typeof label !== 'string') continue;
+    const zh = en.replace(en.trim(), label);
+    languageUpdates.push(() => { node.data = chinese ? zh : en; });
+  }
+
+  const storageKey = 'singvl-language';
+  function display(lang, manual) {
+    const anchor = manual && window.scrollY > 60
+      ? document.elementFromPoint(innerWidth * .35, 110)?.closest('article, .card, .sec-head, .find-group, .srow, .fam, section, footer')
+      : null;
+    const top = anchor?.getBoundingClientRect().top;
+    chinese = lang === 'zh';
+    document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+    document.title = chinese ? 'SingVL：视觉语言模型的专精能力强化与统一' : title;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if (manual || chinese) languageUpdates.forEach(update => update());
+    hideTip();
+    if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+    if (manual) {
+      try { localStorage.setItem(storageKey, lang); } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      try { history.replaceState(history.state, '', url); } catch {}
+    }
+  }
+  let lang = new URL(location.href).searchParams.get('lang');
+  if (lang !== 'zh' && lang !== 'en') {
+    try { lang = localStorage.getItem(storageKey); } catch {}
+  }
+  display(lang === 'zh' ? 'zh' : 'en', false);
+  buttons.forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') !== 'true') display(b.dataset.lang, true);
+  }));
+}
+
 /* ------------------------------------------------------------ navigation */
 function initNav() {
   const nav = $('#nav'), hero = $('.hero'), prog = $('.nav .progress'), night = $('.night');
@@ -1048,16 +1404,16 @@ function initOrbit() {
   // nodes
   nodes.forEach((n, i) => {
     const f = FAM[n.s.fam], s = n.s;
-    const g = S('g', { class: 'onode', style: `--i:${i}`, tabindex: 0, role: 'link', 'aria-label': `${s.name}: go to its example` }, svg);
+    const g = S('g', { class: 'onode', 'data-expert': s.id, style: `--i:${i}`, tabindex: 0, role: 'link', 'aria-label': `${s.name}: go to its example` }, svg);
     S('circle', { class: 'aura', cx: n.x, cy: n.y, r: 41, fill: f.light, opacity: .1 }, g);
     S('circle', { cx: n.x, cy: n.y, r: 31, fill: '#111C4E', stroke: f.light, 'stroke-width': 1.8 }, g);
     S('circle', { cx: n.x, cy: n.y, r: 31, fill: f.light, opacity: .15 }, g);
     iconInto(g, s.icon, n.x - 12.5, n.y - 12.5, 25, '#fff', 1.8);
     T('text', { x: n.x, y: n.y + 52, fill: 'rgba(255,255,255,.92)', 'font-size': 14.5, 'font-weight': 500, 'text-anchor': 'middle', stroke: '#131F55', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, s.short, g);
-    const html = `<b>${s.name}</b><br>` + (s.gain != null
-      ? `<span class="up">+${fmt(s.gain)}</span> over the base on its target suite`
-      : `${fmt(s.unified[0])} → ${fmt(s.unified[1])} from base to SingVL`);
-    g.addEventListener('mouseenter', e => { paths[i].classList.add('hot'); showTip(e, html); });
+    const html = () => `<b>${t(s.name)}</b><br>` + (s.gain != null
+      ? `<span class="up">+${fmt(s.gain)}</span> ${chinese ? '相对基座的专项增益' : 'over the base on its target suite'}`
+      : `${fmt(s.unified[0])} → ${fmt(s.unified[1])} ${chinese ? '从基座到 SingVL' : 'from base to SingVL'}`);
+    g.addEventListener('mouseenter', e => { paths[i].classList.add('hot'); showTip(e, html()); });
     g.addEventListener('mousemove', moveTip);
     g.addEventListener('mouseleave', () => { paths[i].classList.remove('hot'); hideTip(); });
     g.addEventListener('focus', () => paths[i].classList.add('hot'));
@@ -1163,7 +1519,7 @@ function initCompare() {
       const ic = S('image', { href: ICON_SRC[m.icon], x: x + bw / 2 - 9, y: bot - 40, width: 18, height: 18, opacity: 0 }, g);
       const dv = v - p.v[1];
       const hit = S('rect', { x: x - gap / 2, y: top - 34, width: bw + gap, height: bot - top + 34, fill: 'transparent' });
-      hit.addEventListener('mouseenter', e => { div.classList.add('hov'); g.classList.add('on'); showTip(e, `<b>${m.label}</b><br>${p.title}: <b>${fmt(v)}</b>${i === 1 ? '' : `<br><span class="${dv >= 0 ? 'up' : 'dn'}">${signed(dv)}</span> vs Qwen3.6-27B`}`); });
+      hit.addEventListener('mouseenter', e => { div.classList.add('hov'); g.classList.add('on'); showTip(e, `<b>${t(m.label)}</b><br>${t(p.title)}: <b>${fmt(v)}</b>${i === 1 ? '' : `<br><span class="${dv >= 0 ? 'up' : 'dn'}">${signed(dv)}</span> ${chinese ? '相对' : 'vs'} Qwen3.6-27B`}`); });
       hit.addEventListener('mousemove', moveTip);
       hit.addEventListener('mouseleave', () => { div.classList.remove('hov'); g.classList.remove('on'); hideTip(); });
       hits.push(hit);
@@ -1286,7 +1642,7 @@ function initDecision() {
     tauTick.setAttribute('x1', gc.x + 24 * Math.cos(a)); tauTick.setAttribute('y1', gc.y + 24 * Math.sin(a));
     tauTick.setAttribute('x2', gc.x + 41 * Math.cos(a)); tauTick.setAttribute('y2', gc.y + 41 * Math.sin(a));
     const fast = sVal >= tau;
-    out.textContent = fast ? 's ≥ τ: fast exit' : 's < τ: continue';
+    out.textContent = t(fast ? 's ≥ τ: fast exit' : 's < τ: continue');
     exitBox.setAttribute('stroke', fast ? C.coral2 : C.line); exitBox.setAttribute('fill', fast ? '#FFF1EC' : '#fff');
     exitPath.setAttribute('stroke', fast ? C.coral2 : '#D5D8E0'); exitPath.setAttribute('marker-end', fast ? 'url(#ahA)' : 'url(#ah)');
     exitT1.setAttribute('fill', fast ? C.coral2 : '#B5BAC6'); exitT2.setAttribute('fill', fast ? C.coral2 : '#B5BAC6');
@@ -1296,6 +1652,7 @@ function initDecision() {
     [ck1, ck2].forEach(c => c.setAttribute('opacity', fast ? 0 : 1));
   }
   slider.addEventListener('input', apply);
+  languageUpdates.push(apply);
   let playing = false, touched = false;
   slider.addEventListener('pointerdown', () => { touched = true; });
   const slideTo = (to, ms) => new Promise(r => { const from = +slider.value; tween(ms, k => { slider.value = Math.round(from + (to - from) * k); apply(); }, r); });
@@ -1592,10 +1949,14 @@ function initPipeline() {
     if (byUser) { user = true; clearInterval(timer); }
     cur = i;
     G.forEach((s, k) => { s.r.setAttribute('stroke-width', k === i ? 3 : 1.4); s.g.style.transition = 'opacity .3s'; s.g.style.opacity = k === i ? 1 : .55; });
-    const s = PIPE_STAGES[i];
-    info.innerHTML = `<div class="n">${s.n}</div><div><h3>${s.title}</h3><p>${s.text}</p></div>`;
+    renderStage();
     $$('button', dots).forEach((b, k) => b.classList.toggle('on', k === i));
   }
+  function renderStage() {
+    const s = (chinese ? zhPipeline : PIPE_STAGES)[cur];
+    info.innerHTML = `<div class="n">${PIPE_STAGES[cur].n}</div><div><h3>${s.title}</h3><p>${s.text}</p></div>`;
+  }
+  languageUpdates.push(renderStage);
   select(0);
   G.forEach(s => (s.g.style.opacity = 1));
   watch(svg, () => { if (!user && !timer && !REDUCE) timer = setInterval(() => select((cur + 1) % PIPE_STAGES.length), 5200); }, () => { clearInterval(timer); timer = null; }, 0.3);
@@ -1618,14 +1979,15 @@ function initStepper() {
       $('.track i', row).style.width = v + '%';
       $('.v', row).textContent = fmt(v) + (r.dag && st === 0 ? '†' : '');
       const dl = $('.dl', row);
-      if (st === 0) { dl.className = 'dl zero'; dl.textContent = 'base'; }
+      if (st === 0) { dl.className = 'dl zero'; dl.textContent = t('base'); }
       else { const d = r.d[st - 1]; dl.className = 'dl ' + (d > 0.005 ? 'up' : d < -0.005 ? 'dn' : 'zero'); dl.textContent = signed(d) + (r.dag && st === 1 ? '†' : ''); }
     });
-    $('#stageNote').textContent = st === 0 ? 'Qwen3.6-27B, the foundation of SingVL-Large.' : st === 1 ? 'Change from the base after expert-augmented SFT. The thin line marks the base score.' : 'Change from SFT after MOPD. The thin line marks the base score.';
+    $('#stageNote').textContent = t(st === 0 ? 'Qwen3.6-27B, the foundation of SingVL-Large.' : st === 1 ? 'Change from the base after expert-augmented SFT. The thin line marks the base score.' : 'Change from SFT after MOPD. The thin line marks the base score.');
   }
   btns.forEach((b, k) => b.addEventListener('click', () => { auto = false; show(k); }));
   let auto = true;
   show(0);
+  languageUpdates.push(() => show(btns.findIndex(b => b.classList.contains('on'))));
   once(host, async () => { if (REDUCE) { show(2); return; } await sleep(700); if (auto) show(1); await sleep(1800); if (auto) show(2); }, 0.35);
 }
 
@@ -1683,9 +2045,10 @@ function initSpot() {
 }
 function initCopy() {
   const b = $('#copyBib');
+  languageUpdates.push(() => { b.textContent = t('Copy'); });
   b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#bibtex').textContent); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
-    setTimeout(() => (b.textContent = 'Copy'), 1600);
+    try { await navigator.clipboard.writeText($('#bibtex').textContent); b.textContent = t('Copied'); } catch (e) { b.textContent = t('Select and copy'); }
+    setTimeout(() => (b.textContent = t('Copy')), 1600);
   });
 }
 
@@ -1697,6 +2060,7 @@ document.addEventListener('DOMContentLoaded', () => {
   slope('#slopeCount', 'CountQA', [46.73, 44.57, 50.39]);
   slope('#slopeOCR', 'OCRBench', [89.00, 87.70, 90.20]);
   initSizes(); initCopy(); initSpot();
+  initLanguage();
   initFade();
 });
 })();
