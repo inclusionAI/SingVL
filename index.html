@@ -171,7 +171,7 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .panel .bar { transition: opacity .2s; }
 .panel.hov .bar { opacity: .32; }
 .panel.hov .bar.on { opacity: 1; }
-.panel .ptitle { text-align: center; font: 600 15.5px/1.25 var(--display); color: var(--ink); margin-top: 10px; }
+.panel .ptitle { text-align: center; min-height: 2.5em; text-wrap: balance; font: 600 15.5px/1.25 var(--display); color: var(--ink); margin-top: 10px; }
 .panel .psub { text-align: center; font-size: 12.5px; color: var(--muted); }
 .panel .pdelta { text-align: center; margin-top: 8px; }
 .tip { position: fixed; z-index: 80; pointer-events: none; background: var(--indigo); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 11px; border-radius: 10px;
@@ -201,7 +201,7 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .eq .brace { display: inline-flex; flex-direction: column; vertical-align: middle; border-left: 1.5px solid var(--ink); padding-left: 10px; margin-left: 6px; text-align: left; line-height: 1.6; font-size: 16px; }
 .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
 .metric { padding: 20px 24px; display: flex; gap: 20px; align-items: center; }
-.metric .big { font: 600 46px/1 var(--display); color: var(--coral-2); letter-spacing: -.03em; min-width: 128px; }
+.metric .big { font: 600 46px/1 var(--display); color: var(--coral-2); flex: none; width: max-content; min-width: 128px; }
 .metric p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
 .metric p b { color: var(--ink); }
 
@@ -434,9 +434,22 @@ footer .wordmark { color: #fff; font-size: 24px; }
   .srow .track { grid-column: 1 / -1; grid-row: 2; }
   .seg button { padding: 9px 12px; font-size: 12.5px; }
   .size-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
+  .size-legend { flex-wrap: wrap; gap: 8px 16px; }
+  .sb .name { min-height: 3.75em; }
   .chart-card, .stepper, .size-card, .t1 { padding-left: 16px; padding-right: 16px; }
   .scrollx > svg { min-width: 540px; }
   .scrollx.wide > svg { min-width: 780px; }
+}
+@media (max-width: 540px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .panel .ptitle { min-height: 0; }
+  .metric { flex-wrap: wrap; gap: 10px 16px; }
+}
+@media (max-width: 420px) {
+  .size-legend { flex-direction: column; }
+  .size-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .size-bars .sb:last-child { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
+  #sizeSeg button { padding-inline: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -574,10 +587,10 @@ footer .wordmark { color: #fff; font-size: 24px; }
     </div>
     <p class="note" style="text-align:center;margin-top:0">A branch can read the content and its own causal history, but not another branch&rsquo;s criteria or answer. Its position indices start right after <i class="serif">C</i>, as if it were the only branch.</p>
     <div class="metrics">
-      <div class="card metric fade"><div class="big">&asymp;5&times;</div><p>faster than ordinary inference for a workload of <b>30 rules</b> on shared content, in fast mode.</p></div>
-      <div class="card metric fade"><div class="big">&asymp;0.27 s</div><p>to check <b>30 rules</b> against the same content in fast mode with RI-Mask.</p></div>
+      <div class="card metric fade"><div class="big">19.59&times;</div><p>RI-Mask speedup over SGLang Batch without prefix caching: <b>5,212.0 to 266.0 ms</b>.</p></div>
+      <div class="card metric fade"><div class="big">2.46&times;</div><p>RI-Mask speedup over SGLang Batch with prefix caching: <b>655.0 to 266.0 ms</b>.</p></div>
     </div>
-    <p class="note">Latency is for the full 30-rule request, not a single rule. These measurements do not cover slow-mode latency or decision accuracy.</p>
+    <p class="note">Each fast-mode request checks 30 rules on one 2,048-token text using identical 4B weights and per-rule prompts. The cached baseline starts each request with an empty cache and reuses the prefix across rules. These timings measure the entire request, not slow-mode latency, accuracy or production cost.</p>
     <div class="insight fade"><b>Share the content computation, not the rule context.</b><p>RI-Mask lets each rule keep its own criteria, options and confidence score while reusing the same multimodal input. Specialist training strengthens the understanding behind both the fast label and the evidence used for slow review.</p></div>
   </div>
 </section>
@@ -649,7 +662,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <div class="sec-head">
     <div><div class="eyebrow"><span class="idx">05</span>Model sizes</div>
     <h2>Lite, Base and Large</h2></div>
-    <div class="prose"><p class="lead">All three sizes gain on both specialist subsets and on end-to-end moderation over their same-size foundations. Public General separates them: Lite and Base lose 2.78 and 0.97 points, while Large gains 5.07.</p></div>
+    <div class="prose"><p class="lead">All three sizes gain more than 10 points on In-House Specialist benchmarks and retain at least 99.9% of their respective baselines&rsquo; Public General scores. The largest moderation gain is at 9B: 55.68 to 85.90 (+30.22 points).</p></div>
     </div>
     <div class="card size-card fade">
       <div class="size-top">
@@ -657,7 +670,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
         <div class="size-legend"><span><i style="background:#C9CED8"></i><span id="sizeBaseName">Qwen3.6-27B</span></span><span><i class="hatch"></i><span id="sizeOursName">SingVL-Large (27B)</span></span></div>
       </div>
       <div class="size-bars" id="sizeBars"></div>
-      <p class="note">Category means on a 0 to 100 scale; &Delta; is the difference from the same-size foundation. Global is an independent aggregate, not a mean of the displayed columns.</p>
+      <p class="note">Scores range from 0 to 100. &Delta; compares each model with its same-size foundation. Business Adaptation measures application-specific tasks separately from Public Safety. Global is an independent aggregate, not the average of these four scores or the training-stage total.</p>
     </div>
     <div class="roles">
       <div class="card role"><div class="rn">Lite<small>2B</small></div><p>Validated high-volume tasks.</p></div>
@@ -678,7 +691,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
       <div class="card find p fade"><div class="no"><span>01</span>Fine-Grained Image Perception</div><b>A model must find and connect details in the full image, not just recognize them in a crop.</b></div>
       <div class="card find p fade"><div class="no"><span>02</span>Video Understanding</div><b>A decisive moment must be located in the video and interpreted in the context of the full sequence.</b></div>
       <div class="card find p fade"><div class="no"><span>03</span>Adversarial OCR</div><b>Even when text is faint or distorted, a reading must be supported by visible strokes rather than a plausible guess.</b></div>
-      <div class="card find p fade"><div class="no"><span>04</span>Text-Rich Understanding</div><b>Correctly transcribed text can still yield the wrong answer when linked to the wrong part of a document.</b></div>
+      <div class="card find p fade"><div class="no"><span>04</span>Text-Rich Understanding</div><b>Use local views during training so the model can read small print, interpret it in context and connect clues across the full page.</b></div>
       <div class="card find r fade"><div class="no"><span>05</span>Intent Understanding</div><b>Recover the same intent across different wording without discarding conditions that change the request.</b></div>
       <div class="card find r fade"><div class="no"><span>06</span>Instruction Following</div><b>The supplied rule, not a familiar label, should govern the decision.</b></div>
       <div class="card find c fade"><div class="no"><span>07</span>Knowledge Injection</div><b>New domain and long-tail knowledge must transfer to unfamiliar contexts without displacing general capabilities.</b></div>
@@ -687,7 +700,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
     <h3 class="find-group">Training stages</h3>
     <div class="find-grid">
       <div class="card find r fade"><div class="no"><span>09</span>Refusal Suppression</div><b>Elicit the model&rsquo;s existing risk knowledge before deciding which knowledge is missing.</b></div>
-      <div class="card find r fade"><div class="no"><span>10</span>Safety Knowledge CPT</div><b>Teach the background needed to interpret risk, not verdicts tied to today&rsquo;s rules.</b></div>
+      <div class="card find r fade"><div class="no"><span>10</span>Safety Knowledge CPT</div><b>Vary how each fact is expressed to improve recall. Teach the model where its knowledge ends to curb unsupported claims.</b></div>
       <div class="card find c fade"><div class="no"><span>11</span>Expert-Augmented SFT</div><b>Demonstrations narrow the gap between student and specialists; pooling them does not itself unify expertise.</b></div>
       <div class="card find c fade"><div class="no"><span>12</span>Multi-Teacher On-Policy Distillation</div><b>Route each task to its teacher so the student receives guidance even when its response diverges from demonstrations.</b></div>
     </div>
@@ -806,7 +819,7 @@ const SPECIALISTS = [
   { id: 'text', imageWidth: 746, imageHeight: 597, fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
     q: 'Which D7 stations have step-free access from street to train?<br>Which of those stations offers a line transfer on Saturday?',
     ref: 'Step-free (D7): <b>Harbourside, Limekiln, Market Sq.</b><br>Saturday line transfer: <b>Harbourside only.</b>',
-    how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, <a href="https://arxiv.org/abs/2612.01118">DocGallery</a> tests whether a model can combine evidence across regions of one page. Its <a href="https://huggingface.co/datasets/inclusionAI/DocGallery">public benchmark</a> pairs 932 questions across 120 documents with evidence regions and intermediate results.',
+    how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. Enlarged regions guide training on grounding, parsing and multi-hop questions, while the student sees the full page. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, <a href="https://arxiv.org/abs/2612.01118">DocGallery</a> tests whether a model can combine evidence across regions of one page. Its <a href="https://huggingface.co/datasets/inclusionAI/DocGallery">public benchmark</a> pairs 932 questions across 120 documents with evidence regions and intermediate results.',
     gain: 5.47, ret: 101.61 },
   { id: 'intent', imageWidth: 551, imageHeight: 614, fam: 'r', icon: 'intent', name: 'Intent Understanding', short: 'Intent', alt: 'Snow-covered slopes and a mountain pass.',
     q: '<b>User query &amp; context</b><br>“Can I cross this mountain pass during the storm tonight?”',
@@ -861,19 +874,19 @@ const STAGES = { // Table 2: base, SFT, SingVL (MOPD)
     { name: 'Instruction Following', fam: 'r', v: [77.49, 80.81, 85.75], d: [3.32, 4.94] },
     { name: 'Knowledge Injection', fam: 'c', v: [39.03, 60.77, 60.76], d: [21.74, -0.01] },
     { name: 'Specialist subtotal', v: [57.15, 63.43, 67.07], d: [6.28, 3.64], cls: 'sub' },
-    { grp: 'End-to-End Content Moderation Benchmark' },
+    { grp: 'End-to-End Content Moderation Benchmarks' },
     { name: 'End-to-End Content Moderation', v: [81.45, 82.79, 83.58], d: [1.34, 0.80] },
     { name: 'Full total', v: [64.91, 69.03, 72.28], d: [3.77, 3.25], cls: 'total', dag: true },
   ],
 };
 
 const SIZES = { // Table 3
-  cols: ['Business-Targeted', 'General-Purpose', 'Content Moderation', 'Public General', 'Global'],
-  colSub: ['In-House Specialist', 'In-House Specialist', '', '', 'independent aggregate'],
+  cols: ['Public General', 'In-House Specialist', 'End-to-End Content Moderation', 'Business Adaptation', 'Global'],
+  colSub: ['', '', '', '', 'independent aggregate'],
   rows: [
-    { key: 'lite', label: 'Lite', par: '2B', base: 'Qwen3.5-2B', b: [41.05, 48.79, 52.42, 63.15, 52.51], s: [55.04, 57.62, 65.99, 60.37, 60.22], d: [13.99, 8.83, 13.57, -2.78, 7.71] },
-    { key: 'base', label: 'Base', par: '9B', base: 'Qwen3.5-9B', b: [49.69, 57.20, 64.25, 74.15, 62.32], s: [63.02, 65.58, 71.76, 73.18, 68.60], d: [13.33, 8.38, 7.51, -0.97, 6.28] },
-    { key: 'large', label: 'Large', par: '27B', base: 'Qwen3.6-27B', b: [54.65, 60.31, 72.40, 74.53, 64.91], s: [69.03, 68.36, 89.52, 79.60, 72.28], d: [14.38, 8.05, 17.12, 5.07, 7.37] },
+    { key: 'lite', label: 'Lite', par: '2B', base: 'Qwen3.5-2B', b: [64.33, 46.63, 47.26, 61.80, 50.93], s: [64.97, 59.16, 76.00, 79.63, 65.91], d: [0.64, 12.53, 28.74, 17.83, 14.98] },
+    { key: 'base', label: 'Base', par: '9B', base: 'Qwen3.5-9B', b: [75.85, 56.09, 55.68, 73.93, 60.84], s: [75.78, 66.27, 85.90, 84.52, 73.70], d: [-0.07, 10.18, 30.22, 10.59, 12.86] },
+    { key: 'large', label: 'Large', par: '27B', base: 'Qwen3.6-27B', b: [74.53, 60.00, 72.40, 82.70, 67.32], s: [79.60, 70.61, 89.52, 85.93, 77.41], d: [5.07, 10.61, 17.12, 3.23, 10.09] },
   ],
 };
 
@@ -882,7 +895,7 @@ const PIPE_STAGES = [
   { n: '02', title: 'Expert-augmented SFT', text: 'General tasks and image or video descriptions are combined with rule-conditioned cases and verified expert reasoning traces. The trace pool contains 269,936 records covering knowledge, fine-grained perception, text-rich images, adversarial OCR and video. Demonstrations are admitted only after the answer, evidence and rule interpretation are verified.' },
   { n: '03', title: 'Multi-teacher on-policy distillation', text: 'MOPD assigns one frozen teacher to each training example by task: the relevant specialist for specialist tasks, the original foundation for general tasks, and a frozen SFT copy for behavior learned during preparation. The teacher scores prefixes generated by the student, which minimizes reverse KL. Only the student runs at inference; no expert weights are averaged or copied into it.' },
   { n: '04', title: 'Evaluation and attribution', text: 'Four benchmark categories test specialist transfer, general retention and end-to-end use. Each error is compared with the reference, the input evidence and the active rule; recurring errors guide changes to demonstrations, teacher routing or the training mixture. Held-out cases remain evaluation-only.' },
-  { n: '05', title: 'Safety adaptation', text: 'For content moderation, refusal calibration lets the model examine sensitive content for legitimate review, and safety-knowledge continual pre-training teaches the calibrated foundation to interpret evidence in context. This extends the four components to six without changing how the specialists are unified.' },
+  { n: '05', title: 'Safety adaptation', text: 'Refusal calibration enables review of sensitive material. Safety-knowledge CPT aims to expand coverage and improve recall without sacrificing general capabilities. A correct answer in one of several attempts need not be reliable on the first try. Training uses varied formulations of the same facts and distinguishes supported claims from unsupported inferences.' },
 ];
 
 /* ------------------------------------------------------------ navigation */
@@ -1112,7 +1125,7 @@ function initCompare() {
     b.r.setAttribute('d', barPath(b.x, hgt));
     b.lbl.setAttribute('y', bot - hgt - 6); b.lbl.setAttribute('opacity', k);
     b.ic.setAttribute('y', bot - hgt - 39); b.ic.setAttribute('opacity', k);
-  }), REDUCE ? 0 : b.delay)), 0.3);
+  }), REDUCE ? 0 : b.delay)), 0);
 }
 
 /* ------------------------------------------------------------ counters */
