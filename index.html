@@ -265,6 +265,10 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .chip:hover { border-color: var(--indigo-3); }
 .chip.on { background: var(--indigo); border-color: var(--indigo); color: #fff; }
 .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+#figure-3 { margin: 32px 0 0; scroll-margin-top: 84px; }
+#figure-3 a { display: block; cursor: zoom-in; }
+#figure-3 img { width: 100%; height: auto; }
+#figure-3 figcaption { margin: 12px 0 0; text-align: center; }
 .spec { position: relative; display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 84px; }
 .spec::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--fc); z-index: 1; }
 .spec[data-fam="p"] { --fc: var(--teal); } .spec[data-fam="r"] { --fc: var(--coral); } .spec[data-fam="c"] { --fc: var(--indigo-3); }
@@ -712,6 +716,12 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
     </div>
     <div class="filters"><button class="chip on" data-f="all">All eight</button><button class="chip" data-f="p">Perception</button><button class="chip" data-f="r">Reasoning</button><button class="chip" data-f="c">Cognition</button></div>
     <div class="spec-grid" id="specGrid"></div>
+    <figure id="figure-3">
+      <a href="assets/figure3/capability-map.png" target="_blank" rel="noopener">
+        <img src="assets/figure3/capability-map.png" width="5014" height="2557" loading="lazy" decoding="async" alt="Eight specialist examples: four perception tasks, two reasoning tasks and two cognition tasks">
+      </a>
+      <figcaption class="note" data-zh="图 3. SingVL 在感知、推理和认知三个方向的八项专精任务与参考答案。">Figure 3. Eight SingVL specialist tasks and their reference answers across perception, reasoning and cognition.</figcaption>
+    </figure>
     <div class="card t1 fade">
       <h3 data-zh="各专家的专项增益与通用能力保持率">What each independent specialist gains, and what it keeps</h3>
       <p class="note" style="margin:0 0 10px">Gains over Qwen3.6-27B on each specialist&rsquo;s target suite (percentage points for accuracy and F1). General retention is 100 &times; <i class="serif">s&#772;</i><sub>expert</sub> / <i class="serif">s&#772;</i><sub>base</sub> on a matched companion panel, where 100% means unchanged performance. Task sets differ across specialists, so the gains do not rank them against one another.</p>
@@ -1425,6 +1435,7 @@ function initLanguage() {
     languageUpdates.push(() => { el.innerHTML = chinese ? zh : en; });
   };
   fragment($('.hero h1'), '视觉语言模型的<span class="grad">专精能力</span><span class="nw">强化与统一</span>');
+  remember($('#figure-3 img'), 'alt', '八个专家任务示例：四项感知、两项推理和两项认知');
   SPECIALISTS.forEach(s => {
     const el = $('#spec-' + s.id), copy = zhExamples[s.id];
     const title = s.caseTitle || s.name;
