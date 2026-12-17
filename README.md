@@ -67,9 +67,9 @@ The ace-of-spades example illustrates how the first-token judgment and its confi
 
 **ZwZ** transfers regional supervision to the full image; **[ZwZ2](https://arxiv.org/abs/2610.37037)** connects evidence across regions. Two complementary approaches explore what supervision to use: **ZoomGain** builds questions from details revealed by zooming, while **[CaptionOPD](https://arxiv.org/abs/2611.32463)** uses region descriptions instead of custom questions. The checkpoints listed below are independent specialist releases, not unified SingVL weights.
 
-[![SingVL capability map: perception, reasoning and cognition, with their specialist directions](assets/images/capability-map.png)](assets/images/capability-map.png)
+[![Eight specialist examples: four perception tasks, two reasoning tasks and two cognition tasks](assets/images/capability-map.png)](assets/images/capability-map.png)
 
-*Figure 3. Three capability families and eight specialist directions underpin understanding. Domain knowledge experts instantiate cognition in specific domains, rather than forming a fourth family.*
+*Figure 3. Eight examples illustrate perception (a–d), reasoning (e–f) and cognition (g–h). They show what each specialist does, not evaluation results. Domain expertise is an application of cognition.*
 
 | Family | Specialist directions | Purpose |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ The ace-of-spades example illustrates how the first-token judgment and its confi
 
 [![Four-stage SingVL construction: specialist supervision, expert-augmented SFT, MOPD consolidation, and evaluation-driven iteration](assets/images/general-construction.png)](assets/images/general-construction.png)
 
-*Figure 4. Four-stage construction and its safety extension. The yellow dashed box marks refusal calibration and safety-knowledge CPT. Only the unified model is needed at inference.*
+*Figure 4. Specialists provide demonstrations for expert-augmented SFT and teacher supervision for MOPD. Evaluation and attribution guide the next round of training. The yellow dashed box marks two additions for safety: refusal calibration and safety-knowledge CPT.*
 
 Expert-augmented SFT establishes shared task behavior and narrows the gap between the base model and specialists. MOPD builds on that foundation, consolidating and improving capabilities through teacher supervision on the student's own trajectories. Evaluation checks both **specialist transfer and general-capability retention**, feeding observed failure patterns into the next iteration.
 
@@ -101,7 +101,7 @@ Refusal calibration targets inappropriate refusal on legitimate analysis; safety
 
 [![SingVL evaluation system: four benchmark categories, unified evaluation and evidence-driven attribution](assets/images/evaluation-system.png)](assets/images/evaluation-system.png)
 
-*Figure 5. Public general, public safety, in-house specialist, and in-house end-to-end assessment verify retention, safety generalization, specialist transfer and complete-task effectiveness.*
+*Figure 5. Public general, public safety, in-house specialist, and in-house end-to-end content moderation benchmarks show where performance changes. Per-example analysis traces errors to missed evidence, missing knowledge or misapplied rules.*
 
 Atomic checks and case clustering turn per-example results into a diagnostic suite for model training and application. Attribution is not a fifth benchmark category. Held-out examples remain evaluation-only.
 
@@ -118,13 +118,13 @@ Atomic checks and case clustering turn per-example results into a diagnostic sui
 
 <!-- BEGIN GENERATED CATALOG -->
 
-Resource snapshot: 2026-12-07.
+Resource snapshot: 2026-12-17.
 
 | Resource | Publicly accessible | Pending release / link |
 | --- | --- | --- |
-| [Papers](papers/README.md) | 12 | 3 |
+| [Papers](papers/README.md) | 14 | 2 |
 | [Model weights](models/README.md) | 13 | 1 |
-| [Datasets](datasets/README.md) | 7 | 2 |
+| [Datasets](datasets/README.md) | 8 | 3 |
 
 Browse by capability family and specialist direction, with related papers, models and datasets together. Public entries are deduplicated by verified identifiers; link-pending manuscripts are excluded from the public-paper count.
 
@@ -156,8 +156,9 @@ Browse by capability family and specialist direction, with related papers, model
 
 | Research outcome | Focus and status | Related resources |
 | --- | --- | --- |
-| [DocGallery](https://arxiv.org/abs/2612.01118) | Tests whether models can combine evidence across regions of a rich document. Its 932 questions come with program-computed answers, evidence regions and intermediate results.<br>[Public preprint](https://arxiv.org/abs/2612.01118) | Benchmarks: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
-| FineRich | Uses HTML-based synthesis for fine-grained text-rich image understanding.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
+| [FineRich](https://arxiv.org/abs/2612.11339) | Uses HTML synthesis to trace answers to text and regions. A teacher with a magnified crop guides a full-page student before multi-task GRPO. FRBench tests fine-grained reading and grounding.<br>Submitted (not accepted): ICLR 2027 | [PDF](https://arxiv.org/pdf/2612.11339v1)<br>[Code](https://github.com/inclusionAI/FineRich)<br>[Hugging Face collection](https://huggingface.co/collections/inclusionAI/finerich)<br>Benchmarks: [FRBench](https://huggingface.co/datasets/inclusionAI/finerich) |
+| [DocGallery](https://arxiv.org/abs/2612.01118) | Tests multi-hop reasoning across regions of a page. The 932 questions across 120 documents include program-computed answers, evidence regions and intermediate results.<br>[Public preprint](https://arxiv.org/abs/2612.01118) | [Code](https://github.com/inclusionAI/DocGallery)<br>Benchmarks: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
+| [REGARD](https://arxiv.org/abs/2612.20606) | Tests whether models locate every target matching a query and reason about relationships between specified regions. Code and data are forthcoming.<br>[Public preprint](https://arxiv.org/abs/2612.20606) | Benchmarks: REGARD (Not released / pending) |
 | ReflowDiff | Studies content comparison across document layouts.<br>Submitted (not accepted): ICLR 2027 | Public paper link pending |
 
 ### Reasoning

@@ -20,8 +20,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_and_counts(self):
         self.assertEqual(catalog.counts(self.data), {
-            "papers": {"open": 12, "pending": 3}, "models": {"open": 13, "pending": 1},
-            "datasets": {"open": 7, "pending": 2}})
+            "papers": {"open": 14, "pending": 2}, "models": {"open": 13, "pending": 1},
+            "datasets": {"open": 8, "pending": 3}})
 
     def test_open_model_index_links(self):
         for lang in catalog.LANGS:
@@ -72,9 +72,9 @@ class CatalogTests(unittest.TestCase):
     def test_pending_work_stays_with_its_direction(self):
         text = catalog.homepage(self.data, "zh")
         rich_text = text.split("#### 富文本理解\n", 1)[1].split("\n###", 1)[0]
-        for name in ("FineRich", "ReflowDiff"):
+        for name in ("FineRich", "DocGallery", "REGARD", "ReflowDiff"):
             self.assertIn(name, rich_text)
-        self.assertEqual(rich_text.count("论文公开链接待补"), 2)
+        self.assertEqual(rich_text.count("论文公开链接待补"), 1)
         self.assertIn("论文已投稿（非录用）: ICLR 2027", rich_text)
         self.assertNotIn("（团队确认）", rich_text)
         video = text.split("#### 视频理解\n", 1)[1].split("\n###", 1)[0]
@@ -134,8 +134,10 @@ class CatalogTests(unittest.TestCase):
                 catalog.validate(data)
 
     def test_venue_needs_primary_source(self):
-        self.data["papers"][0]["publication"]["source"] = None
-        with self.assertRaises(ValueError):
+        publication = next(p["publication"] for p in self.data["papers"]
+                           if p["publication"]["source_type"] == "public" and p["publication"]["venue"])
+        publication["source"] = None
+        with self.assertRaisesRegex(ValueError, "Public-evidence claim needs a source"):
             catalog.validate(self.data)
 
     def test_team_confirmed_publication_states(self):
@@ -159,8 +161,8 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("PerceptVLM", generated[name])
             self.assertNotIn("（团队确认）", generated[name])
             self.assertNotIn("team-confirmed", generated[name].lower())
-        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 12, "pending": 3})
-        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 12)
+        self.assertEqual(catalog.counts(self.data)["papers"], {"open": 14, "pending": 2})
+        self.assertEqual(generated["papers/references.bib"].count("@misc{"), 14)
         self.assertFalse(any(p["id"] == "ctrl" for p in self.data["papers"]))
         self.assertEqual(self.data["research_lines"][0]["id"], "ctrl")
 
@@ -246,6 +248,34 @@ class CatalogTests(unittest.TestCase):
             text = catalog.homepage(self.data, lang)
             self.assertIn("链接待补稿件不计入公开论文数" if lang == "zh" else
                           "link-pending manuscripts are excluded", text)
+
+    def test_rich_text_resources(self):
+        papers = {p["id"]: p for p in self.data["papers"] if "rich-text" in p["directions"]}
+        generated = catalog.render(self.data)
+        for key, arxiv in (("finerich", "2612.11339"), ("docgallery", "2612.01118"), ("regard", "2612.20606")):
+            self.assertEqual(papers[key]["url"], "https://arxiv.org/abs/" + arxiv)
+            self.assertEqual(generated["papers/references.bib"].count("eprint = {" + arxiv + "}"), 1)
+        self.assertIsNone(papers["regard"]["code"])
+        self.assertEqual(papers["reflowdiff"]["availability"], "pending")
+        for suffix in ("", ".zh-CN"):
+            for prefix in ("", "papers/"):
+                index = generated[f"{prefix}README{suffix}.md"]
+                for url in ("https://arxiv.org/pdf/2612.11339v1",
+                            "https://github.com/inclusionAI/FineRich",
+                            "https://github.com/inclusionAI/DocGallery",
+                            "https://huggingface.co/datasets/inclusionAI/finerich",
+                            "https://huggingface.co/datasets/inclusionAI/DocGallery",
+                            "https://huggingface.co/collections/inclusionAI/finerich"):
+                    self.assertIn(url, index)
+            self.assertIn(papers["finerich"]["collection_url"], generated[f"models/README{suffix}.md"])
+        pending = next(d for d in self.data["datasets"] if d["paper"] == "regard")
+        self.assertEqual((pending["availability"], pending["url"]), ("pending", None))
+
+    def test_pdf_link_must_match_arxiv_paper(self):
+        paper = next(p for p in self.data["papers"] if p["id"] == "finerich")
+        paper["pdf_url"] = "https://arxiv.org/pdf/2612.01118v1"
+        with self.assertRaisesRegex(ValueError, "Versioned PDF"):
+            catalog.validate(self.data)
 
     def test_zoomgain_counts_individual_specialist_releases_only(self):
         paper = next(p for p in self.data["papers"] if p["id"] == "zoomgain")
@@ -366,9 +396,9 @@ class ReleaseTests(unittest.TestCase):
         expected = [
             ("overview", 1, "ac7840bb9208173808918d28ce9794b31507d5651c692a2e83dfa00b2e4cc794"),
             ("fast-slow-assessment", 2, "d98c1733a37fb859263704aea59f30343839e5011ca8791a74069a655f935006"),
-            ("capability-map", 3, "8b6f95bf029e6fdb28d3198da13aa016b00f929d8ef61d7bcca60e686cdb01bd"),
-            ("general-construction", 4, "fc89819d8edd336ca4b765c95280bb6fb5a33a8ab025ab53e8e93363d2300583"),
-            ("evaluation-system", 5, "d491b9237cf6ffbec8c5c9eca4b9a6cb8062eb36c277f6deed01d1cc3bd26635"),
+            ("capability-map", 3, "0fafdda67501404e5dad5512e8afd46cbbf62383c3dfe2ce09bddcef77d3d1b0"),
+            ("general-construction", 4, "28098a31b44c82e7622669b1ec06ac4557fe15818800581eeced448d5d060d68"),
+            ("evaluation-system", 5, "419826ffdbda278ac55e58ce27d1c207470aa65888547907bc881f02e225fc8a"),
         ]
         allowed = set(json.loads((catalog.ROOT / "public-files.json").read_text()))
         media = release_check.load_media(catalog.ROOT, allowed)

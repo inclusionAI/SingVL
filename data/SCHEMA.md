@@ -22,7 +22,7 @@ Every record has `id`, `name`, `capabilities`, `track`, `availability`, `url`, a
 
 Paper records additionally have `title`, `authors`, `year`, `arxiv`, `directions`, bilingual `summary`, `publication`, and optional `code`. Publicly accessible papers have verified identifiers and author lists. Team-provided manuscripts awaiting a public link use `availability: pending`, null `url`/`arxiv`, and an empty author list when unconfirmed. They remain visible in a separate table but are excluded from the open-paper count and generated BibTeX.
 
-A paper may also link to its official Hugging Face collection via `collection_url`. The collection is a navigation link, not a counted asset or a substitute for an individual checkpoint or dataset URL.
+A paper may also link to its official Hugging Face collection via `collection_url`. The collection is a navigation link, not a counted asset or a substitute for an individual checkpoint or dataset URL. For an open paper, optional `pdf_url` links to a specific arXiv version of the same identifier. The abstract URL remains canonical.
 
 `publication` independently records `state`, `venue`, `source`, `source_type`, and `release_review_required`. `source_type: public` requires a primary evidence URL. `source_type: team_confirmed` preserves explicit first-hand team confirmation, uses no invented public evidence URL, and requires a pre-publication review flag. The paper URL alone is not presented as proof of a team-confirmed venue decision.
 

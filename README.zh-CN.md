@@ -67,9 +67,9 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 **ZwZ** 将区域监督迁移到全图，**[ZwZ2](https://arxiv.org/abs/2610.37037)** 进一步连接多区域证据。另两项工作探索如何构造监督：**ZoomGain** 从放大后才看清的细节出题，**[CaptionOPD](https://arxiv.org/abs/2611.32463)** 则用区域描述替代逐图问答。下方列出的权重属于独立专项，不代表统一 SingVL 权重已发布。
 
-[![SingVL 能力体系：感知、推理、认知三大类及其专家方向](assets/images/capability-map.png)](assets/images/capability-map.png)
+[![八个专家任务示例：四项感知、两项推理和两项认知](assets/images/capability-map.png)](assets/images/capability-map.png)
 
-*图 3 · 三类能力、八个专家方向共同构成理解基础；领域知识专家是认知能力在具体垂类中的体现，不另设第四类。*
+*图 3 · 八个案例分别展示感知（a–d）、推理（e–f）与认知（g–h）专家的任务，不代表评测结果。领域专长是认知能力在具体垂类中的体现。*
 
 | 能力 | 专项方向 | 解决的问题 |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 [![SingVL 四阶段构建：独立专家提供监督，经专家增强 SFT 与 MOPD 汇入统一模型，再由评测归因推动迭代](assets/images/general-construction.png)](assets/images/general-construction.png)
 
-*图 4 · 通用模型的四阶段构建与安全审核拓展。黄色虚线框标出拒答校准和安全知识 CPT；统一模型承担推理。*
+*图 4 · 专家为专家增强 SFT 提供示范数据，为 MOPD 提供教师监督。评测与归因指导下一轮训练。黄色虚线框标出安全审核新增的两个环节：拒答校准和安全知识 CPT。*
 
 专家增强 SFT 打底，建立共享任务行为并缩小基座与专家的差距；MOPD 拔高，在学生自身生成轨迹上吸收教师监督，整合并提升能力。评测同时检查**专精能力迁移与通用能力保持**，将失败模式反馈到下一轮能力建设。
 
@@ -101,7 +101,7 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 [![SingVL 评测系统：四类评测覆盖、统一评测与证据驱动归因](assets/images/evaluation-system.png)](assets/images/evaluation-system.png)
 
-*图 5 · 公开通用、公开安全、内部专精能力、内部端到端审核四类评测，分别验证通用保持、安全泛化、专长迁移与完整任务效果。*
+*图 5 · 公开通用、公开安全、内部专精能力、内部端到端审核四类评测反映各项能力的变化。逐样本分析进一步区分错误源于证据遗漏、知识缺失还是规则误用。*
 
 逐样本评测结果经逐项核查和案例聚类形成诊断集，用于指导模型训练与应用。归因不是第五类评测；留出样本仅用于评测。
 
@@ -118,13 +118,13 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 <!-- BEGIN GENERATED CATALOG -->
 
-资源核对日期：2026-12-07。
+资源核对日期：2026-12-17。
 
 | 资源 | 已有公开入口 | 待开放 / 链接待补 |
 | --- | --- | --- |
-| [研究论文](papers/README.zh-CN.md) | 12 | 3 |
+| [研究论文](papers/README.zh-CN.md) | 14 | 2 |
 | [模型权重](models/README.zh-CN.md) | 13 | 1 |
-| [数据集](datasets/README.zh-CN.md) | 7 | 2 |
+| [数据集](datasets/README.zh-CN.md) | 8 | 3 |
 
 按“能力大类 → 具体专项”展示，相关论文、模型与数据集放在同一专项下。公开条目按已核实标识去重，链接待补稿件不计入公开论文数。
 
@@ -156,8 +156,9 @@ SingVL（27B）在四类评测上的均分均高于基座 Qwen3.6-27B，并在�
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [DocGallery](https://arxiv.org/abs/2612.01118) | 评测模型能否串联富文档不同区域的证据。932 道题均提供程序计算的参考答案、证据区域与中间结果。<br>[公开预印本](https://arxiv.org/abs/2612.01118) | 评测集: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
-| FineRich | 通过 HTML 合成研究细粒度富文本图像理解。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
+| [FineRich](https://arxiv.org/abs/2612.11339) | 通过 HTML 合成将答案追溯至原文和位置，以局部放大图指导整页阅读，再进行多任务 GRPO 训练。FRBench 评测细粒度识别与定位。<br>论文已投稿（非录用）: ICLR 2027 | [PDF](https://arxiv.org/pdf/2612.11339v1)<br>[代码](https://github.com/inclusionAI/FineRich)<br>[Hugging Face 合集](https://huggingface.co/collections/inclusionAI/finerich)<br>评测集: [FRBench](https://huggingface.co/datasets/inclusionAI/finerich) |
+| [DocGallery](https://arxiv.org/abs/2612.01118) | 评测同一页面内的跨区域多跳推理。120 份文档共 932 道题，均提供程序计算的参考答案、证据区域与中间结果。<br>[公开预印本](https://arxiv.org/abs/2612.01118) | [代码](https://github.com/inclusionAI/DocGallery)<br>评测集: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
+| [REGARD](https://arxiv.org/abs/2612.20606) | 评测模型能否找全符合条件的目标，并推断指定区域之间的关系。代码和数据集待开放。<br>[公开预印本](https://arxiv.org/abs/2612.20606) | 评测集: REGARD (待开放) |
 | ReflowDiff | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
 
 ### 推理

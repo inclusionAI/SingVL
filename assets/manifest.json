@@ -52,23 +52,23 @@
     {
       "path": "assets/images/capability-map.png",
       "media_type": "image/png",
-      "sha256": "59f2869a271fb4fcdfd180bd4269ec42643f6ce23507d85525b9bb9a9f8a7f46",
+      "sha256": "d46695457a79033e4b8904f50797323c50cd5d019608d32674a1120ffa3e125c",
       "width": 5101,
-      "height": 2818,
-      "description": "Three capability families and eight specialist directions.",
+      "height": 2864,
+      "description": "Eight specialist task examples across perception, reasoning and cognition.",
       "provenance": {
         "source": "SingVL English technical report figure",
         "source_filename": "specialist.png",
         "report_figure": 3,
-        "approved_on": "2026-12-01",
-        "source_png_sha256": "8b6f95bf029e6fdb28d3198da13aa016b00f929d8ef61d7bcca60e686cdb01bd",
+        "approved_on": "2026-12-17",
+        "source_png_sha256": "0fafdda67501404e5dad5512e8afd46cbbf62383c3dfe2ce09bddcef77d3d1b0",
         "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     },
     {
       "path": "assets/images/general-construction.png",
       "media_type": "image/png",
-      "sha256": "b6fcd9e612e223b7534932dc45652bcb374714909f8e2d348ee1fc77c20b2d1d",
+      "sha256": "55c8c98d342411b75a87de3f53f40f7990d177bb340b35ef9f37b6ce97e4b337",
       "width": 6590,
       "height": 3222,
       "description": "Four-stage capability construction with safety-specific extensions.",
@@ -76,15 +76,15 @@
         "source": "SingVL English technical report figure",
         "source_filename": "stage.png",
         "report_figure": 4,
-        "approved_on": "2026-12-01",
-        "source_png_sha256": "fc89819d8edd336ca4b765c95280bb6fb5a33a8ab025ab53e8e93363d2300583",
+        "approved_on": "2026-12-17",
+        "source_png_sha256": "28098a31b44c82e7622669b1ec06ac4557fe15818800581eeced448d5d060d68",
         "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     },
     {
       "path": "assets/images/evaluation-system.png",
       "media_type": "image/png",
-      "sha256": "c7b979c2adc26906ddcd66d437b9c07ddbaf4836b92702fec8c28c66dd9740f6",
+      "sha256": "d892c013bd06f2f96f60f7703d826040de874c23af2cbb8945707d3a098f5e8a",
       "width": 5119,
       "height": 2520,
       "description": "Four evaluation categories and evidence-driven attribution.",
@@ -92,8 +92,8 @@
         "source": "SingVL English technical report figure",
         "source_filename": "evaluation.png",
         "report_figure": 5,
-        "approved_on": "2026-12-01",
-        "source_png_sha256": "d491b9237cf6ffbec8c5c9eca4b9a6cb8062eb36c277f6deed01d1cc3bd26635",
+        "approved_on": "2026-12-17",
+        "source_png_sha256": "419826ffdbda278ac55e58ce27d1c207470aa65888547907bc881f02e225fc8a",
         "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
       }
     },

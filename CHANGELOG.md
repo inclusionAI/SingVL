@@ -2,6 +2,18 @@
 
 <!-- Generated from data/catalog.json; not a software release history. -->
 
+## 2026-12-17
+
+Added the FineRich paper, code, model collection and FRBench dataset, linked DocGallery evaluation code, and indexed the REGARD paper. REGARD code and data are not yet available.
+
+[FineRich](https://arxiv.org/abs/2612.11339)
+
+[FRBench](https://huggingface.co/datasets/inclusionAI/finerich)
+
+[DocGallery](https://arxiv.org/abs/2612.01118)
+
+[REGARD](https://arxiv.org/abs/2612.20606)
+
 ## 2026-11-25
 
 Linked the CaptionOPD arXiv preprint and added its BibTeX citation. The manuscript is submitted to CVPR 2027.

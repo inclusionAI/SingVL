@@ -2,6 +2,18 @@
 
 <!-- Generated from data/catalog.json; not a software release history. -->
 
+## 2026-12-17
+
+补充 FineRich 论文、代码、模型合集及 FRBench 数据集，新增 DocGallery 评测代码和 REGARD 论文。REGARD 代码与数据集待开放。
+
+[FineRich](https://arxiv.org/abs/2612.11339)
+
+[FRBench](https://huggingface.co/datasets/inclusionAI/finerich)
+
+[DocGallery](https://arxiv.org/abs/2612.01118)
+
+[REGARD](https://arxiv.org/abs/2612.20606)
+
 ## 2026-11-25
 
 补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。论文已投稿 CVPR 2027。

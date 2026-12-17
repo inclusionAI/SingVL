@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-17",
   "project": "SingVL",
   "capabilities": [
     {"id": "perception", "en": "Perception", "zh": "感知"},
@@ -26,13 +26,32 @@
   ],
   "papers": [
     {
+      "id": "finerich", "name": "FineRich", "title": "FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis",
+      "authors": ["Beibei Zhang", "Zongyi Li", "Jun Lan", "Zhiheng Li", "Huijia Zhu", "Weiqiang Wang"], "year": 2026, "arxiv": "2612.11339",
+      "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
+      "summary": {"en": "Uses HTML synthesis to trace answers to text and regions. A teacher with a magnified crop guides a full-page student before multi-task GRPO. FRBench tests fine-grained reading and grounding.", "zh": "通过 HTML 合成将答案追溯至原文和位置，以局部放大图指导整页阅读，再进行多任务 GRPO 训练。FRBench 评测细粒度识别与定位。"},
+      "url": "https://arxiv.org/abs/2612.11339", "pdf_url": "https://arxiv.org/pdf/2612.11339v1", "availability": "open",
+      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": {"url": "https://github.com/inclusionAI/FineRich", "license": "Apache-2.0", "license_source": "https://github.com/inclusionAI/FineRich"},
+      "collection_url": "https://huggingface.co/collections/inclusionAI/finerich", "verified_on": "2026-12-17"
+    },
+    {
       "id": "docgallery", "name": "DocGallery", "title": "DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents",
       "authors": ["Zhiheng Li","Zongyi Li","Hengrui Zhang","Ziyu Su","Jun Lan","Beibei Zhang","Yansi Li","Linhan Cao","Zhiyin Yu","Jiaxian Chen","Jianing Zhang","Haobo Lin","Hao Yu","Kang Liu","Linnan Zhao","Huijia Zhu","Weiqiang Wang","Zongyang Ma","Ziqi Zhang","Chunfeng Yuan","Bing Li","Weiming Hu"], "year": 2026, "arxiv": "2612.01118",
       "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
-      "summary": {"en": "Tests whether models can combine evidence across regions of a rich document. Its 932 questions come with program-computed answers, evidence regions and intermediate results.", "zh": "评测模型能否串联富文档不同区域的证据。932 道题均提供程序计算的参考答案、证据区域与中间结果。"},
+      "summary": {"en": "Tests multi-hop reasoning across regions of a page. The 932 questions across 120 documents include program-computed answers, evidence regions and intermediate results.", "zh": "评测同一页面内的跨区域多跳推理。120 份文档共 932 道题，均提供程序计算的参考答案、证据区域与中间结果。"},
       "url": "https://arxiv.org/abs/2612.01118", "availability": "open",
       "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2612.01118", "source_type": "public", "release_review_required": false},
-      "code": null, "verified_on": "2026-12-04"
+      "code": {"url": "https://github.com/inclusionAI/DocGallery", "license": "MIT", "license_source": "https://github.com/inclusionAI/DocGallery"}, "verified_on": "2026-12-17"
+    },
+    {
+      "id": "regard", "name": "REGARD", "title": "REGARD: Multi-Target Grounding and Relational Referring in Text-Rich Images",
+      "authors": ["Yunxiang Zhang", "Zongyi Li", "Yan Hong", "Jun Lan", "Huijia Zhu", "Weiqiang Wang"], "year": 2026, "arxiv": "2612.20606",
+      "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
+      "summary": {"en": "Tests whether models locate every target matching a query and reason about relationships between specified regions. Code and data are forthcoming.", "zh": "评测模型能否找全符合条件的目标，并推断指定区域之间的关系。代码和数据集待开放。"},
+      "url": "https://arxiv.org/abs/2612.20606", "availability": "open",
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2612.20606", "source_type": "public", "release_review_required": false},
+      "code": null, "verified_on": "2026-12-17"
     },
     {
       "id": "zwz", "name": "ZwZ", "title": "Zooming without Zooming: Region-to-Image Distillation for Fine-Grained Multimodal Perception",
@@ -147,14 +166,6 @@
       "code": null, "verified_on": "2026-10-09"
     },
     {
-      "id": "finerich", "name": "FineRich", "title": "FineRich: Towards Holistic Fine-Grained Text-Rich Image Understanding via Versatile HTML-Based Synthesis",
-      "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
-      "summary": {"en": "Uses HTML-based synthesis for fine-grained text-rich image understanding.", "zh": "通过 HTML 合成研究细粒度富文本图像理解。"},
-      "url": null, "availability": "pending",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
-      "code": null, "verified_on": "2026-10-09"
-    },
-    {
       "id": "reflowdiff", "name": "ReflowDiff", "title": "ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts",
       "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
       "summary": {"en": "Studies content comparison across document layouts.", "zh": "研究跨版式文档的内容对应与比较。"},
@@ -183,7 +194,9 @@
     {"id": "singvl-unified", "name": "SingVL (unified)", "paper": null, "capabilities": ["perception", "reasoning", "cognition"], "track": "unified", "availability": "pending", "url": null, "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "datasets": [
-    {"id": "docgallery-benchmark", "name": "DocGallery", "paper": "docgallery", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/DocGallery", "description_url": "https://arxiv.org/abs/2612.01118", "license": "CC BY-NC 4.0", "license_source": "https://huggingface.co/datasets/inclusionAI/DocGallery", "license_note": "upstream-data-terms", "verified_on": "2026-12-04"},
+    {"id": "frbench", "name": "FRBench", "paper": "finerich", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/finerich", "description_url": "https://arxiv.org/abs/2612.11339", "license": "CC BY 4.0", "license_source": "https://huggingface.co/datasets/inclusionAI/finerich", "license_note": "upstream-data-terms", "verified_on": "2026-12-17"},
+    {"id": "docgallery-benchmark", "name": "DocGallery", "paper": "docgallery", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/DocGallery", "description_url": "https://arxiv.org/abs/2612.01118", "license": "CC BY-NC 4.0", "license_source": "https://huggingface.co/datasets/inclusionAI/DocGallery", "license_note": "upstream-data-terms", "verified_on": "2026-12-17"},
+    {"id": "regard-benchmark", "name": "REGARD", "paper": "regard", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://arxiv.org/abs/2612.20606", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-12-17"},
     {"id": "zoomgain-rl-data", "name": "ZoomGain-RL-Data", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data", "description_url": "https://arxiv.org/abs/2611.14076", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data", "license_note": "upstream-data-terms", "verified_on": "2026-11-23"},
     {"id": "zoomgainbench", "name": "ZoomGainBench", "paper": "zoomgain", "capabilities": ["perception"], "track": "specialist", "role": "evaluation", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZoomGainBench", "description_url": "https://arxiv.org/abs/2611.14076", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZoomGainBench", "license_note": "upstream-data-terms", "verified_on": "2026-11-23"},
     {"id": "zwz2-rl-vqa", "name": "ZwZ2-RL-VQA", "paper": "zwz2", "capabilities": ["perception"], "track": "specialist", "role": "training", "availability": "open", "url": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "description_url": "https://arxiv.org/abs/2610.37037", "license": null, "license_source": "https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA", "license_note": "upstream-data-terms", "verified_on": "2026-11-04"},
@@ -194,6 +207,7 @@
     {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "progress": [
+    {"date": "2026-12-17", "type": "catalog", "resources": ["finerich","frbench","docgallery","regard"], "en": "Added the FineRich paper, code, model collection and FRBench dataset, linked DocGallery evaluation code, and indexed the REGARD paper. REGARD code and data are not yet available.", "zh": "补充 FineRich 论文、代码、模型合集及 FRBench 数据集，新增 DocGallery 评测代码和 REGARD 论文。REGARD 代码与数据集待开放。"},
     {"date": "2026-11-25", "type": "catalog", "resources": ["captionopd"], "en": "Linked the CaptionOPD arXiv preprint and added its BibTeX citation. The manuscript is submitted to CVPR 2027.", "zh": "补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。论文已投稿 CVPR 2027。"},
     {"date": "2026-11-23", "type": "catalog", "resources": ["stas"], "en": "Added the public code for STAS, an inference-time intervention for visual hallucinations. The manuscript was submitted to CVPR 2027; a public paper link is pending.", "zh": "收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预，已投稿 CVPR 2027，论文公开链接待补。"},
     {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增已投稿 CVPR 2027 的 CaptionOPD。"},

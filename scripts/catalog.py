@@ -87,6 +87,12 @@ def validate(data):
         for item in data[kind]:
             extra = ("title authors year arxiv directions summary publication code" if kind == "papers"
                      else "paper license license_source license_note")
+            if kind == "papers" and "pdf_url" in item:
+                extra += " pdf_url"
+                public_url(item["pdf_url"])
+                require(item["availability"] == "open" and re.fullmatch(
+                    r"https://arxiv\.org/pdf/" + re.escape(item["arxiv"] or "") + r"v[1-9]\d*",
+                    item["pdf_url"] or ""), "Versioned PDF must match the public arXiv ID")
             if kind in ("papers", "models") and "collection_url" in item:
                 extra += " collection_url"
                 public_url(item["collection_url"])
@@ -209,6 +215,8 @@ def paper_resources(data, paper, lang, detailed):
     parts = []
     if paper["availability"] != "open":
         parts.append("论文公开链接待补" if zh else "Public paper link pending")
+    if paper.get("pdf_url"):
+        parts.append(link("PDF", paper["pdf_url"]))
     code = paper["code"]
     if code:
         text = link("代码" if zh else "Code", code["url"])
@@ -315,6 +323,13 @@ def index(data, kind, lang):
                       ["Asset", "Category", "Capabilities", "Status", "Resource", "License source", "Paper"], rows), "",
                 ("许可字段仅转录来源卡片。使用前仍须核对上游基座、原始素材及附加使用条件；本仓库不重新许可这些资源。" if zh else
                  "License labels transcribe source cards. Check upstream base-model, source-media, and additional use conditions before use; this index does not relicense assets."), ""]
+        if kind == "models":
+            indexed = {m["paper"] for m in data["models"]}
+            collections = [link(p["name"], p["collection_url"]) for p in data["papers"]
+                           if p.get("collection_url") and p["id"] not in indexed]
+            if collections:
+                out += [("模型合集（不单独计入权重数）：" if zh else
+                         "Model collections (not counted as checkpoints): ") + ", ".join(collections), ""]
         if kind == "datasets":
             out += [("SingGuard-Bench 的官方仓库仍标为待开放；S2V 论文描述了训练数据，但本次未核实独立下载入口。AdvSpot 仅指公开版本。" if zh else
                      "SingGuard-Bench is listed as coming soon upstream. S2V describes training data but no independent download was verified here. AdvSpot refers only to its public version."), ""]
