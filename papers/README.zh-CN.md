@@ -15,31 +15,31 @@
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
 | [Zooming without Zooming: Region-to-Image Distillation for Fine-Grained Multimodal Perception](https://arxiv.org/abs/2602.11858) | 将局部区域监督迁移为全图细粒度感知能力。<br>[已发表: ICML 2026](https://github.com/inclusionAI/Zooming-without-Zooming) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming) ([Apache-2.0](https://github.com/inclusionAI/Zooming-without-Zooming/blob/main/LICENSE))<br>模型: [ZwZ-2B](https://huggingface.co/inclusionAI/ZwZ-2B), [ZwZ-4B](https://huggingface.co/inclusionAI/ZwZ-4B), [ZwZ-7B](https://huggingface.co/inclusionAI/ZwZ-7B), [ZwZ-8B](https://huggingface.co/inclusionAI/ZwZ-8B)<br>训练数据: [ZwZ-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ-RL-VQA)<br>评测集: [ZoomBench](https://huggingface.co/datasets/inclusionAI/ZoomBench) |
-| [Zooming without Zooming v2: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception](https://arxiv.org/abs/2610.37037) | 沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。<br>论文已投稿（非录用）: ICLR 2027 | [代码](https://github.com/inclusionAI/Zooming-without-Zooming-v2) ([许可未明确](https://github.com/inclusionAI/Zooming-without-Zooming-v2))<br>模型: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>训练数据: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
+| [Zooming without Zooming v2: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception](https://arxiv.org/abs/2610.37037) | 沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。<br>[公开预印本](https://arxiv.org/abs/2610.37037) | [代码](https://github.com/inclusionAI/Zooming-without-Zooming-v2) ([许可未明确](https://github.com/inclusionAI/Zooming-without-Zooming-v2))<br>模型: [ZwZ2-4B](https://huggingface.co/inclusionAI/ZwZ2-4B), [ZwZ2-9B](https://huggingface.co/inclusionAI/ZwZ2-9B), [ZwZ2-27B](https://huggingface.co/inclusionAI/ZwZ2-27B)<br>训练数据: [ZwZ2-RL-VQA](https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA) |
 | [ZoomGain: Mining Global-to-Zoom Perception Gaps for Fine-Grained Visual Supervision](https://arxiv.org/abs/2611.14076) | 从放大后才看清的细节构造全图问答。多个模型在局部放大图上核对答案，再剔除全图中有歧义或仅凭语言先验就能回答的问题。论文报告了 9,000 条训练样本和含 1,000 道题的双语评测集。<br>[公开预印本](https://arxiv.org/abs/2611.14076) | [代码](https://github.com/inclusionAI/ZoomGain) ([Apache-2.0](https://github.com/inclusionAI/ZoomGain/blob/main/LICENSE))<br>[Hugging Face 合集](https://huggingface.co/collections/inclusionAI/zoomgain)<br>模型: [ZoomGain-4B](https://huggingface.co/inclusionAI/ZoomGain-4B), [ZoomGain-9B](https://huggingface.co/inclusionAI/ZoomGain-9B)<br>训练数据: [ZoomGain-RL-Data](https://huggingface.co/datasets/inclusionAI/ZoomGain-RL-Data)<br>评测集: [ZoomGainBench](https://huggingface.co/datasets/inclusionAI/ZoomGainBench) |
-| [Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception](https://arxiv.org/abs/2611.32463) | CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。<br>论文已投稿（非录用）: CVPR 2027 | 暂无已核实的代码、模型或数据集入口 |
+| [Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception](https://arxiv.org/abs/2611.32463) | CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。<br>[公开预印本](https://arxiv.org/abs/2611.32463) | 暂无已核实的代码、模型或数据集入口 |
 
 ### 视频理解
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [Enhancing Localized Reasoning for Long Video Understanding via Efficient Segment-to-Video Supervision](https://arxiv.org/abs/2608.20814) | 以片段级监督支持长视频中的局部证据理解。<br>论文已投稿（非录用）: AAAI 2027 | 训练数据: S2V training data (S2V-10K) (待开放) |
+| [Enhancing Localized Reasoning for Long Video Understanding via Efficient Segment-to-Video Supervision](https://arxiv.org/abs/2608.20814) | 以片段级监督支持长视频中的局部证据理解。<br>已录用: AAAI 2027 | 训练数据: S2V training data (S2V-10K) (待开放) |
 | CTRL（研究线） | 跨帧聚合与事件时间定位；正式论文题名待定。<br>研究中（团队材料提供） | 题名待定，不计论文数 |
 
 ### 对抗 OCR 理解
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [ArmorOCR: Grounded Adversarial Visual Perception via Observation-Transferred Self-Distillation](https://arxiv.org/abs/2608.20122) | 研究受扰视觉文字的定位与识别。<br>论文已投稿（非录用）: ICLR 2027 | [代码](https://github.com/ant-research/ArmorOCR) ([许可未明确](https://github.com/ant-research/ArmorOCR))<br>模型: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>评测集: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
+| [ArmorOCR: Grounded Adversarial Visual Perception via Observation-Transferred Self-Distillation](https://arxiv.org/abs/2608.20122) | 研究受扰视觉文字的定位与识别。<br>已录用: ICLR 2027 | [代码](https://github.com/ant-research/ArmorOCR) ([许可未明确](https://github.com/ant-research/ArmorOCR))<br>模型: [ArmorOCR](https://huggingface.co/inclusionAI/ArmorOCR)<br>评测集: [AdvSpot (public)](https://huggingface.co/datasets/inclusionAI/advspot-public) |
 
 ### 富文本理解
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis](https://arxiv.org/abs/2612.11339) | 通过 HTML 合成将答案追溯至原文和位置，以局部放大图指导整页阅读，再进行多任务 GRPO 训练。FRBench 评测细粒度识别与定位。<br>论文已投稿（非录用）: ICLR 2027 | [PDF](https://arxiv.org/pdf/2612.11339v1)<br>[代码](https://github.com/inclusionAI/FineRich) ([Apache-2.0](https://github.com/inclusionAI/FineRich))<br>[Hugging Face 合集](https://huggingface.co/collections/inclusionAI/finerich)<br>评测集: [FRBench](https://huggingface.co/datasets/inclusionAI/finerich) |
+| [FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis](https://arxiv.org/abs/2612.11339) | 通过 HTML 合成将答案追溯至原文和位置，以局部放大图指导整页阅读，再进行多任务 GRPO 训练。FRBench 评测细粒度识别与定位。<br>已录用: ICLR 2027 | [PDF](https://arxiv.org/pdf/2612.11339v1)<br>[代码](https://github.com/inclusionAI/FineRich) ([Apache-2.0](https://github.com/inclusionAI/FineRich))<br>[Hugging Face 合集](https://huggingface.co/collections/inclusionAI/finerich)<br>评测集: [FRBench](https://huggingface.co/datasets/inclusionAI/finerich) |
 | [DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents](https://arxiv.org/abs/2612.01118) | 评测同一页面内的跨区域多跳推理。120 份文档共 932 道题，均提供程序计算的参考答案、证据区域与中间结果。<br>[公开预印本](https://arxiv.org/abs/2612.01118) | [代码](https://github.com/inclusionAI/DocGallery) ([MIT](https://github.com/inclusionAI/DocGallery))<br>评测集: [DocGallery](https://huggingface.co/datasets/inclusionAI/DocGallery) |
 | [REGARD: Multi-Target Grounding and Relational Referring in Text-Rich Images](https://arxiv.org/abs/2612.20606) | 评测模型能否找全符合条件的目标，并推断指定区域之间的关系。代码和数据集待开放。<br>[公开预印本](https://arxiv.org/abs/2612.20606) | 评测集: REGARD (待开放) |
-| ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts | 研究跨版式文档的内容对应与比较。<br>论文已投稿（非录用）: ICLR 2027 | 论文公开链接待补 |
+| ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts? | 研究跨版式文档的内容对应与比较。<br>已录用: ICLR 2027 | 论文公开链接待补 |
 
 ## 推理
 
@@ -81,17 +81,17 @@
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
-| [LoMC: Localized Multidirectional Correction for Refusal Suppression in Routed Foundation Models](https://arxiv.org/abs/2606.13709) | 研究局部参数干预与拒答行为。<br>论文已投稿（非录用）: ICLR 2027 | 暂无已核实的代码、模型或数据集入口 |
+| [LoMC: Localized Multidirectional Correction for Refusal Suppression in Routed Foundation Models](https://arxiv.org/abs/2606.13709) | 研究局部参数干预与拒答行为。<br>已录用: ICLR 2027 | 暂无已核实的代码、模型或数据集入口 |
 
 ### 机制分析
 
 | 研究成果 | 研究重点与状态 | 相关资源 |
 | --- | --- | --- |
 | [Causal Probing for Internal Visual Representations in Multimodal Large Language Models](https://arxiv.org/abs/2605.05593) | 分析内部视觉表征及其与推理的关系。<br>[已录用: EMNLP 2026 Main](https://arxiv.org/abs/2605.05593) | 暂无已核实的代码、模型或数据集入口 |
-| STAS: Subspace- and Token-Adaptive Steering for Mitigating Hallucinations in Large Vision-Language Models | 在推理时缓解视觉幻觉：跨模态路由器在低维正交子空间中为每个输入选择干预方向，再依据模型的不确定性逐个调整生成词元的干预强度。<br>论文已投稿（非录用）: CVPR 2027 | 论文公开链接待补<br>[代码](https://github.com/hehehahi4/STAS) ([许可未明确](https://github.com/hehehahi4/STAS)) |
+| STAS: Subspace- and Token-Adaptive Steering for Mitigating Hallucinations in Large Vision-Language Models | 在推理时缓解视觉幻觉：跨模态路由器在低维正交子空间中为每个输入选择干预方向，再依据模型的不确定性逐个调整生成词元的干预强度。 | 论文公开链接待补<br>[代码](https://github.com/hehehahi4/STAS) ([许可未明确](https://github.com/hehehahi4/STAS)) |
 
 ## 状态与引用说明
 
-发布前核验披露与匿名评审要求。投稿不等于录用，链接待补稿件不计入已公开论文统计。
+仅已录用或已发表的论文标注会议名称。会议录用与论文、代码及数据的开放状态分别记录。
 
 引用见 [BibTeX](references.bib)。外部方法单列于[背景说明](../docs/BACKGROUND.md)，不计入团队成果。

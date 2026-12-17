@@ -4,6 +4,20 @@
 
 ## 2026-12-17
 
+ICLR 2027 accepted FineRich, LoMC, ArmorOCR and ReflowDiff. AAAI 2027 accepted S2V for long-video understanding.
+
+[FineRich](https://arxiv.org/abs/2612.11339)
+
+[LoMC](https://arxiv.org/abs/2606.13709)
+
+[ArmorOCR](https://arxiv.org/abs/2608.20122)
+
+ReflowDiff
+
+[S2V](https://arxiv.org/abs/2608.20814)
+
+## 2026-12-17
+
 Added the FineRich paper, code, model collection and FRBench dataset, linked DocGallery evaluation code, and indexed the REGARD paper. REGARD code and data are not yet available.
 
 [FineRich](https://arxiv.org/abs/2612.11339)
@@ -16,19 +30,19 @@ Added the FineRich paper, code, model collection and FRBench dataset, linked Doc
 
 ## 2026-11-25
 
-Linked the CaptionOPD arXiv preprint and added its BibTeX citation. The manuscript is submitted to CVPR 2027.
+Linked the CaptionOPD arXiv preprint and added its BibTeX citation.
 
 [CaptionOPD](https://arxiv.org/abs/2611.32463)
 
 ## 2026-11-23
 
-Added the public code for STAS, an inference-time intervention for visual hallucinations. The manuscript was submitted to CVPR 2027; a public paper link is pending.
+Added the public code for STAS, an inference-time intervention for visual hallucinations.
 
 STAS
 
 ## 2026-11-23
 
-Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027.
+Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD to the fine-grained perception index.
 
 [ZoomGain](https://arxiv.org/abs/2611.14076)
 
@@ -56,7 +70,7 @@ Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-
 
 ## 2026-10-27
 
-ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.
+ZwZ2 v1 appeared on arXiv, advancing from seeing local details to connecting evidence with EvidenceConnect.
 
 [ZwZ2](https://arxiv.org/abs/2610.37037)
 

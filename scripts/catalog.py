@@ -23,7 +23,7 @@ STATES = {
 }
 PUBLICATION = {
     "preprint": {"en": "Public preprint", "zh": "公开预印本"},
-    "submitted": {"en": "Submitted (not accepted)", "zh": "论文已投稿（非录用）"},
+    "unlisted": {"en": "", "zh": ""},
     "accepted": {"en": "Accepted", "zh": "已录用"},
     "published": {"en": "Published", "zh": "已发表"},
     "research": {"en": "In research", "zh": "研究中"},
@@ -144,8 +144,10 @@ def validate(data):
                     require(publication["source"] is None and publication["release_review_required"],
                             "Team confirmation needs a review flag, not a fabricated public proof URL")
                 public_url(publication["source"])
-                if publication["state"] in ("accepted", "published", "submitted"):
+                if publication["state"] in ("accepted", "published"):
                     require(publication["venue"], "Conference state requires a venue")
+                else:
+                    require(publication["venue"] is None, "Only accepted or published papers may list a venue")
                 if item["code"]:
                     fields(item["code"], "url license license_source", "code")
                     public_url(item["code"]["url"])
@@ -203,7 +205,9 @@ def counts(data):
 def paper_status(item, lang):
     p = item["publication"]
     text = PUBLICATION[p["state"]][lang]
-    if p["venue"]:
+    if not text:
+        return ""
+    if p["state"] in ("accepted", "published"):
         text += ": " + p["venue"]
     if p["source_type"] == "team_confirmed":
         return text
@@ -247,7 +251,7 @@ def research_sections(data, lang, heading_level, detailed=False):
 
     def add_table(papers, lines=()):
         rows = [[link(p["title"] if detailed else p["name"], p["url"]),
-                 p["summary"][lang] + "<br>" + paper_status(p, lang),
+                 "<br>".join(filter(None, (p["summary"][lang], paper_status(p, lang)))),
                  paper_resources(data, p, lang, detailed)] for p in papers]
         for item in lines:
             rows.append([item["name"] + ("（研究线）" if zh else " (research line)"),
@@ -281,8 +285,8 @@ def research_sections(data, lang, heading_level, detailed=False):
 
 
 def provenance_note(lang):
-    return ("发布前核验披露与匿名评审要求。投稿不等于录用，链接待补稿件不计入已公开论文统计。" if lang == "zh" else
-            "Check disclosure and anonymous-review requirements before publication. Submission is not acceptance; link-pending manuscripts are excluded from the public-paper count.")
+    return ("仅已录用或已发表的论文标注会议名称。会议录用与论文、代码及数据的开放状态分别记录。" if lang == "zh" else
+            "Venues are listed only for accepted or published papers. Access to papers, code and data is tracked separately.")
 
 
 def index(data, kind, lang):

@@ -31,7 +31,7 @@
       "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
       "summary": {"en": "Uses HTML synthesis to trace answers to text and regions. A teacher with a magnified crop guides a full-page student before multi-task GRPO. FRBench tests fine-grained reading and grounding.", "zh": "通过 HTML 合成将答案追溯至原文和位置，以局部放大图指导整页阅读，再进行多任务 GRPO 训练。FRBench 评测细粒度识别与定位。"},
       "url": "https://arxiv.org/abs/2612.11339", "pdf_url": "https://arxiv.org/pdf/2612.11339v1", "availability": "open",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "publication": {"state": "accepted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
       "code": {"url": "https://github.com/inclusionAI/FineRich", "license": "Apache-2.0", "license_source": "https://github.com/inclusionAI/FineRich"},
       "collection_url": "https://huggingface.co/collections/inclusionAI/finerich", "verified_on": "2026-12-17"
     },
@@ -69,7 +69,7 @@
       "year": 2026, "arxiv": "2610.37037", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
       "summary": {"en": "Extends ZwZ from local details to multi-region evidence connection. EvidenceConnect synthesizes comparison, aggregation and chaining questions from high-resolution regional views, verifies cross-model agreement and region dependence, then trains with full-image RL without extra SFT; transfers to spatial, embodied, long-context, agent and general visual reasoning tasks.", "zh": "沿 ZwZ 从局部细节走向多区域证据连接。EvidenceConnect 用区域高清视角合成比较、聚合与多步关联问题，以跨模型一致性和区域消融核验证据依赖，再以全图 RL 训练，无需额外 SFT；迁移至空间感知、具身推理、长上下文、智能体和通用视觉推理任务。"},
       "url": "https://arxiv.org/abs/2610.37037", "availability": "open",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2610.37037", "source_type": "public", "release_review_required": true},
       "code": {"url": "https://github.com/inclusionAI/Zooming-without-Zooming-v2", "license": null, "license_source": "https://github.com/inclusionAI/Zooming-without-Zooming-v2"},
       "verified_on": "2026-11-04"
     },
@@ -89,7 +89,7 @@
       "year": 2026, "arxiv": "2611.32463", "capabilities": ["perception"], "directions": ["fine-grained"], "track": "specialist",
       "summary": {"en": "CaptionOPD uses the same prompts across images to describe each boxed region from different angles: overview, parts, color, count, text or layout. The model sees the crop as teacher and the full image as student; only boxes are needed, not custom QA or a larger teacher. On identical images and regions, the paper reports gains over QA-based on-policy distillation on several fine-grained and general perception benchmarks.", "zh": "CaptionOPD 用一组与图像无关的固定模板，引导模型从整体、部件、颜色、数量、文字和布局等角度描述同一区域。同一模型看放大裁剪图时作教师，看全图时作学生；只需区域框，无需定制问答或更大的教师。论文报告，在使用相同图像和区域时，描述式同策略蒸馏在多项细粒度及通用感知评测中优于问答式同策略蒸馏。"},
       "url": "https://arxiv.org/abs/2611.32463", "availability": "open",
-      "publication": {"state": "submitted", "venue": "CVPR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "publication": {"state": "preprint", "venue": null, "source": "https://arxiv.org/abs/2611.32463", "source_type": "public", "release_review_required": true},
       "code": null, "verified_on": "2026-11-25"
     },
     {
@@ -98,8 +98,8 @@
       "year": 2026, "arxiv": "2608.20814", "capabilities": ["perception"], "directions": ["video"], "track": "specialist",
       "summary": {"en": "Uses segment-grounded supervision for long-video understanding.", "zh": "以片段级监督支持长视频中的局部证据理解。"},
       "url": "https://arxiv.org/abs/2608.20814", "availability": "open",
-      "publication": {"state": "submitted", "venue": "AAAI 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
-      "code": null, "verified_on": "2026-10-09"
+      "publication": {"state": "accepted", "venue": "AAAI 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-12-17"
     },
     {
       "id": "armorocr", "name": "ArmorOCR", "title": "ArmorOCR: Grounded Adversarial Visual Perception via Observation-Transferred Self-Distillation",
@@ -107,9 +107,9 @@
       "year": 2026, "arxiv": "2608.20122", "capabilities": ["perception"], "directions": ["adversarial-ocr"], "track": "specialist",
       "summary": {"en": "Studies grounded recognition of visually perturbed text.", "zh": "研究受扰视觉文字的定位与识别。"},
       "url": "https://arxiv.org/abs/2608.20122", "availability": "open",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "publication": {"state": "accepted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
       "code": {"url": "https://github.com/ant-research/ArmorOCR", "license": null, "license_source": "https://github.com/ant-research/ArmorOCR"},
-      "verified_on": "2026-10-09"
+      "verified_on": "2026-12-17"
     },
     {
       "id": "singguard", "name": "SingGuard", "title": "SingGuard: A Policy-Adaptive Multimodal LLM Guardrail with Dynamic Reasoning",
@@ -144,7 +144,7 @@
       "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception", "reasoning"], "directions": [], "track": "analysis",
       "summary": {"en": "Mitigates visual hallucinations at inference time. A cross-modal router selects a steering direction in a low-dimensional orthogonal subspace for each input; the model's uncertainty sets the intervention strength for each generated token.", "zh": "在推理时缓解视觉幻觉：跨模态路由器在低维正交子空间中为每个输入选择干预方向，再依据模型的不确定性逐个调整生成词元的干预强度。"},
       "url": null, "availability": "pending",
-      "publication": {"state": "submitted", "venue": "CVPR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "publication": {"state": "unlisted", "venue": null, "source": null, "source_type": "team_confirmed", "release_review_required": true},
       "code": {"url": "https://github.com/hehehahi4/STAS", "license": null, "license_source": "https://github.com/hehehahi4/STAS"}, "verified_on": "2026-11-23"
     },
     {
@@ -153,8 +153,8 @@
       "year": 2026, "arxiv": "2606.13709", "capabilities": ["reasoning"], "directions": [], "track": "safety-adaptation",
       "summary": {"en": "Studies localized parameter interventions for refusal behavior.", "zh": "研究局部参数干预与拒答行为。"},
       "url": "https://arxiv.org/abs/2606.13709", "availability": "open",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
-      "code": null, "verified_on": "2026-10-09"
+      "publication": {"state": "accepted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-12-17"
     },
     {
       "id": "sf-mopd", "name": "SF-MOPD", "title": "Slow-Fast Multi-Teacher On-Policy Distillation for Capability Preservation",
@@ -166,12 +166,12 @@
       "code": null, "verified_on": "2026-10-09"
     },
     {
-      "id": "reflowdiff", "name": "ReflowDiff", "title": "ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts",
+      "id": "reflowdiff", "name": "ReflowDiff", "title": "ReflowDiff: Can Vision-Language Models Reliably Compare Documents Across Layouts?",
       "authors": [], "year": 2026, "arxiv": null, "capabilities": ["perception"], "directions": ["rich-text"], "track": "specialist",
       "summary": {"en": "Studies content comparison across document layouts.", "zh": "研究跨版式文档的内容对应与比较。"},
       "url": null, "availability": "pending",
-      "publication": {"state": "submitted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
-      "code": null, "verified_on": "2026-10-09"
+      "publication": {"state": "accepted", "venue": "ICLR 2027", "source": null, "source_type": "team_confirmed", "release_review_required": true},
+      "code": null, "verified_on": "2026-12-17"
     }
   ],
   "research_lines": [
@@ -207,14 +207,15 @@
     {"id": "singguard-bench", "name": "SingGuard-Bench", "paper": "singguard", "capabilities": ["reasoning", "cognition"], "track": "safety-adaptation", "role": "evaluation", "availability": "pending", "url": null, "description_url": "https://github.com/inclusionAI/SingGuard", "license": null, "license_source": null, "license_note": "not-announced", "verified_on": "2026-10-09"}
   ],
   "progress": [
+    {"date": "2026-12-17", "type": "paper", "resources": ["finerich", "lomc", "armorocr", "reflowdiff", "s2v"], "en": "ICLR 2027 accepted FineRich, LoMC, ArmorOCR and ReflowDiff. AAAI 2027 accepted S2V for long-video understanding.", "zh": "FineRich、LoMC、ArmorOCR 和 ReflowDiff 获 ICLR 2027 录用，长视频理解工作 S2V 获 AAAI 2027 录用。"},
     {"date": "2026-12-17", "type": "catalog", "resources": ["finerich","frbench","docgallery","regard"], "en": "Added the FineRich paper, code, model collection and FRBench dataset, linked DocGallery evaluation code, and indexed the REGARD paper. REGARD code and data are not yet available.", "zh": "补充 FineRich 论文、代码、模型合集及 FRBench 数据集，新增 DocGallery 评测代码和 REGARD 论文。REGARD 代码与数据集待开放。"},
-    {"date": "2026-11-25", "type": "catalog", "resources": ["captionopd"], "en": "Linked the CaptionOPD arXiv preprint and added its BibTeX citation. The manuscript is submitted to CVPR 2027.", "zh": "补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。论文已投稿 CVPR 2027。"},
-    {"date": "2026-11-23", "type": "catalog", "resources": ["stas"], "en": "Added the public code for STAS, an inference-time intervention for visual hallucinations. The manuscript was submitted to CVPR 2027; a public paper link is pending.", "zh": "收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预，已投稿 CVPR 2027，论文公开链接待补。"},
-    {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD as submitted to CVPR 2027.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增已投稿 CVPR 2027 的 CaptionOPD。"},
+    {"date": "2026-11-25", "type": "catalog", "resources": ["captionopd"], "en": "Linked the CaptionOPD arXiv preprint and added its BibTeX citation.", "zh": "补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。"},
+    {"date": "2026-11-23", "type": "catalog", "resources": ["stas"], "en": "Added the public code for STAS, an inference-time intervention for visual hallucinations.", "zh": "收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预。"},
+    {"date": "2026-11-23", "type": "catalog", "resources": ["zoomgain", "captionopd"], "en": "Indexed ZoomGain's November 10 arXiv preprint, specialist checkpoints, training data and benchmark. Added CaptionOPD to the fine-grained perception index.", "zh": "收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。在细粒度感知方向新增 CaptionOPD。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2"], "en": "Consolidated ZwZ2 publication metadata and simplified status labels.", "zh": "归并 ZwZ2 论文元数据并简化状态标注。"},
     {"date": "2026-11-04", "type": "catalog", "resources": ["zwz2", "zwz2-4b", "zwz2-9b", "zwz2-27b", "zwz2-rl-vqa"], "en": "Verified public ZwZ2 code, three specialist checkpoints (4B/9B/27B) and ZwZ2-RL-VQA training data as of this review date, not an asserted first-release date. The team reports gains over each corresponding base across 25 benchmarks in six task families, including transfer to multi-image, long-context and interactive settings; these results have not been independently replicated here. These specialist releases do not release the unified SingVL foundation.", "zh": "截至本次核对日期，已核实 ZwZ2 代码、4B/9B/27B 三个专项权重与 ZwZ2-RL-VQA 训练数据的公开入口；本日期不代表首次发布日期。团队报告三个尺寸在六类任务 25 项基准均优于对应基座，并迁移至多图、长上下文与交互场景；本次未独立复现这些结果。专项独立发布不等于统一 SingVL 基座发布。"},
-    {"date": "2026-10-27", "type": "paper", "resources": ["zwz2"], "en": "ZwZ2 v1 was submitted to arXiv as a public preprint, advancing from seeing local details to connecting evidence with EvidenceConnect. No conference acceptance is asserted.", "zh": "ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。"},
-    {"date": "2026-10-09", "type": "catalog", "resources": [], "en": "Prepared a bilingual outcome index, including publication states and manuscripts awaiting public links; retained eight publicly accessible papers.", "zh": "整理双语成果索引，补充录用/投稿状态及公开链接待补稿件；已有公开入口论文仍为八篇。"},
+    {"date": "2026-10-27", "type": "paper", "resources": ["zwz2"], "en": "ZwZ2 v1 appeared on arXiv, advancing from seeing local details to connecting evidence with EvidenceConnect.", "zh": "ZwZ2 v1 在 arXiv 公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据。"},
+    {"date": "2026-10-09", "type": "catalog", "resources": [], "en": "Prepared a bilingual outcome index, including publication states and manuscripts awaiting public links; retained eight publicly accessible papers.", "zh": "整理双语成果索引，补充论文信息及公开链接待补稿件；已有公开入口论文仍为八篇。"},
     {"date": "2026-10-01", "type": "paper", "resources": ["sf-mopd"], "en": "SF-MOPD became available as a public preprint on capability preservation.", "zh": "SF-MOPD 能力保持研究公开预印本。"}
   ]
 }

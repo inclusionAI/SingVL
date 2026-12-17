@@ -4,6 +4,20 @@
 
 ## 2026-12-17
 
+FineRich、LoMC、ArmorOCR 和 ReflowDiff 获 ICLR 2027 录用，长视频理解工作 S2V 获 AAAI 2027 录用。
+
+[FineRich](https://arxiv.org/abs/2612.11339)
+
+[LoMC](https://arxiv.org/abs/2606.13709)
+
+[ArmorOCR](https://arxiv.org/abs/2608.20122)
+
+ReflowDiff
+
+[S2V](https://arxiv.org/abs/2608.20814)
+
+## 2026-12-17
+
 补充 FineRich 论文、代码、模型合集及 FRBench 数据集，新增 DocGallery 评测代码和 REGARD 论文。REGARD 代码与数据集待开放。
 
 [FineRich](https://arxiv.org/abs/2612.11339)
@@ -16,19 +30,19 @@
 
 ## 2026-11-25
 
-补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。论文已投稿 CVPR 2027。
+补充 CaptionOPD 的 arXiv 预印本和 BibTeX 引用。
 
 [CaptionOPD](https://arxiv.org/abs/2611.32463)
 
 ## 2026-11-23
 
-收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预，已投稿 CVPR 2027，论文公开链接待补。
+收录视觉幻觉研究 STAS 的公开代码。该工作在推理时按输入和词元调整干预。
 
 STAS
 
 ## 2026-11-23
 
-收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。新增已投稿 CVPR 2027 的 CaptionOPD。
+收录 ZoomGain 于 11 月 10 日提交 arXiv 的预印本及其专项权重、训练集和评测集。在细粒度感知方向新增 CaptionOPD。
 
 [ZoomGain](https://arxiv.org/abs/2611.14076)
 
@@ -56,13 +70,13 @@ STAS
 
 ## 2026-10-27
 
-ZwZ2 v1 提交 arXiv 并公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据；不宣称会议录用。
+ZwZ2 v1 在 arXiv 公开预印本，以 EvidenceConnect 从看清局部细节推进到连接证据。
 
 [ZwZ2](https://arxiv.org/abs/2610.37037)
 
 ## 2026-10-09
 
-整理双语成果索引，补充录用/投稿状态及公开链接待补稿件；已有公开入口论文仍为八篇。
+整理双语成果索引，补充论文信息及公开链接待补稿件；已有公开入口论文仍为八篇。
 
 ## 2026-10-01
 

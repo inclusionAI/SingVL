@@ -75,7 +75,7 @@ class CatalogTests(unittest.TestCase):
         for name in ("FineRich", "DocGallery", "REGARD", "ReflowDiff"):
             self.assertIn(name, rich_text)
         self.assertEqual(rich_text.count("论文公开链接待补"), 1)
-        self.assertIn("论文已投稿（非录用）: ICLR 2027", rich_text)
+        self.assertEqual(rich_text.count("已录用: ICLR 2027"), 2)
         self.assertNotIn("（团队确认）", rich_text)
         video = text.split("#### 视频理解\n", 1)[1].split("\n###", 1)[0]
         self.assertIn("S2V", video)
@@ -142,10 +142,9 @@ class CatalogTests(unittest.TestCase):
 
     def test_team_confirmed_publication_states(self):
         papers = {p["id"]: p for p in self.data["papers"]}
-        expected = {"roco-ace": ("accepted", "EMNLP 2026 Main"), "s2v": ("submitted", "AAAI 2027")}
-        expected["captionopd"] = ("submitted", "CVPR 2027")
-        expected["stas"] = ("submitted", "CVPR 2027")
-        expected.update({key: ("submitted", "ICLR 2027") for key in ("armorocr", "lomc", "zwz2", "finerich", "reflowdiff")})
+        expected = {"roco-ace": ("accepted", "EMNLP 2026 Main"), "s2v": ("accepted", "AAAI 2027")}
+        expected["stas"] = ("unlisted", None)
+        expected.update({key: ("accepted", "ICLR 2027") for key in ("armorocr", "lomc", "finerich", "reflowdiff")})
         for key, state_venue in expected.items():
             publication = papers[key]["publication"]
             self.assertEqual((publication["state"], publication["venue"]), state_venue)
@@ -170,6 +169,23 @@ class CatalogTests(unittest.TestCase):
         item = next(p for p in self.data["papers"] if p["id"] == "roco-ace")
         item["publication"]["source"] = item["url"]
         with self.assertRaises(ValueError):
+            catalog.validate(self.data)
+
+    def test_venue_disclosure_in_public_indexes(self):
+        pages = catalog.render(self.data)
+        for suffix, accepted in (("", "Accepted"), (".zh-CN", "已录用")):
+            for prefix in ("", "papers/"):
+                page = pages[f"{prefix}README{suffix}.md"]
+                self.assertEqual(page.count(f"{accepted}: ICLR 2027"), 4)
+                self.assertEqual(page.count(f"{accepted}: AAAI 2027"), 1)
+                for line in page.splitlines():
+                    if any(name in line for name in ("ZwZ2", "Zooming without Zooming v2", "CaptionOPD", "Describe, Don't Ask", "STAS")):
+                        self.assertNotRegex(line, r"\b(?:ICLR|CVPR|AAAI) \d{4}\b|<br> \|")
+            for prefix in ("README", "papers/README", "CHANGELOG"):
+                self.assertNotRegex(pages[f"{prefix}{suffix}.md"], r"(?i)submitted|not accepted|投稿|非录用|未录用")
+        paper = next(p for p in self.data["papers"] if p["id"] == "zwz2")
+        paper["publication"]["venue"] = "Example Conference"
+        with self.assertRaisesRegex(ValueError, "Only accepted or published"):
             catalog.validate(self.data)
 
     def test_displayed_statuses_keep_facts_without_provenance_suffixes(self):
@@ -209,8 +225,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(paper["directions"], ["fine-grained"])
         self.assertEqual(paper["track"], "specialist")
         self.assertEqual(paper["publication"], {
-            "state": "submitted", "venue": "ICLR 2027", "source": None,
-            "source_type": "team_confirmed", "release_review_required": True})
+            "state": "preprint", "venue": None, "source": paper["url"],
+            "source_type": "public", "release_review_required": True})
         self.assertEqual(paper["availability"], "open")
         self.assertEqual(paper["url"], "https://arxiv.org/abs/2610.37037")
         self.assertEqual(paper["title"], "Zooming without Zooming v2: From Seeing Details to Connecting Evidence for Generalizable Multimodal Perception")
@@ -310,7 +326,8 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(any(a["paper"] == paper["id"] for a in self.data[kind]))
         for lang in catalog.LANGS:
             row = next(line for line in catalog.index(self.data, "papers", lang).splitlines() if paper["title"] in line)
-            self.assertIn("CVPR 2027", row)
+            self.assertIn(catalog.PUBLICATION["preprint"][lang], row)
+            self.assertIsNone(paper["publication"]["venue"])
             self.assertIn(paper["url"], row)
         self.assertIn(paper["arxiv"], catalog.render(self.data)["papers/references.bib"])
 
