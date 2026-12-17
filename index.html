@@ -307,6 +307,8 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .finding-paper { margin-top: 14px; font-size: 14px; }
 .finding-paper span { color: #dce3f4; margin-right: 8px; }
 .finding-paper a { color: var(--fl); }
+.finding-paper[data-related] { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.finding-paper[data-related] span { margin-right: 0; }
 .spec .res { padding: 14px 22px 16px; border-top: 1px solid var(--line); background: #FCFBF9; display: flex; gap: 18px; align-items: center; }
 .spec .res .gain { font: 600 27px/1 var(--display); letter-spacing: -.02em; min-width: 88px; }
 .spec .res p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
@@ -805,7 +807,8 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
       <article class="card find p">
         <h4 class="no"><span>04</span>Text-Rich Understanding</h4>
         <strong data-zh="仅靠转写会丢失版面所表达的关系，还需依据页面结构关联分散的图文证据。">Transcription alone misses relationships across regions, so the model must use page layout to connect text with visual evidence.</strong>
-        <p data-zh="实践发现，单靠转写或整页问答，模型既易漏看关键小字，也难以串联跨区域文本线索。因此，应以局部视图作过程监督，结合定位、解析与多跳问答联合训练，让模型在整页下端到端内化这三层能力。">In practice, plain transcription or full-page QA alone misses tiny details and fails to connect scattered cues. Using local views for process supervision alongside joint grounding, parsing, and multi-hop QA training lets models internalize all three end-to-end on the full image.</p>
+        <p data-zh="读对一个站名，不代表找全了符合条件的车站。FineRich 用局部放大图指导整页阅读，REGARD 检验目标是否找全、区域关系是否判断正确，DocGallery 则用证据区域和中间结果区分漏读与推理错误。">Reading one station name correctly does not mean finding every eligible station. FineRich uses enlarged regions to teach full-page reading. REGARD checks whether the model finds all targets and relates them correctly. DocGallery uses evidence regions and intermediate results to distinguish missed details from reasoning errors.</p>
+        <div class="finding-paper" data-related="text"><span data-zh="相关研究">Related work</span></div>
       </article>
     </div>
     <h3 class="find-group" id="findings-reasoning">Reasoning</h3>
@@ -1013,7 +1016,9 @@ const RESEARCH = {
   'captionopd': { name: 'CaptionOPD', paper: 'https://arxiv.org/abs/2611.32463' },
   's2v': { name: 'S2V', paper: 'https://arxiv.org/abs/2608.20814' },
   'armorocr': { name: 'ArmorOCR', paper: 'https://arxiv.org/abs/2608.20122', code: 'https://github.com/ant-research/ArmorOCR' },
-  'docgallery': { name: 'DocGallery', paper: 'https://arxiv.org/abs/2612.01118' },
+  'finerich': { name: 'FineRich', paper: 'https://arxiv.org/pdf/2612.11339v1', code: 'https://github.com/inclusionAI/FineRich', models: 'https://huggingface.co/collections/inclusionAI/finerich' },
+  'docgallery': { name: 'DocGallery', paper: 'https://arxiv.org/abs/2612.01118', code: 'https://github.com/inclusionAI/DocGallery' },
+  'regard': { name: 'REGARD', paper: 'https://arxiv.org/abs/2612.20606' },
   'harmbench': { name: 'HarmBench', paper: 'https://arxiv.org/abs/2402.04249' },
   'sorrybench': { name: 'SORRY-Bench', paper: 'https://arxiv.org/abs/2406.14598' },
   'strongreject': { name: 'StrongREJECT', paper: 'https://arxiv.org/abs/2402.10260' },
@@ -1024,7 +1029,7 @@ const RELATED = {
   fine: ['zwz', 'zwz2', 'zoomgain', 'captionopd'],
   video: ['s2v'],
   ocr: ['armorocr'],
-  text: ['docgallery'],
+  text: ['finerich', 'docgallery', 'regard'],
   intent: ['harmbench', 'sorrybench', 'strongreject'],
   instr: ['singguard'],
   know: ['roco-ace'],
@@ -1033,19 +1038,24 @@ const RELATED = {
 const DATASETS = {
   fine: [['ZoomBench', 'https://huggingface.co/datasets/inclusionAI/ZoomBench'], ['ZoomGainBench', 'https://huggingface.co/datasets/inclusionAI/ZoomGainBench']],
   ocr: [['AdvSpot', 'https://huggingface.co/datasets/inclusionAI/advspot-public']],
-  text: [['DocGallery', 'https://huggingface.co/datasets/inclusionAI/DocGallery']],
+  text: [['FRBench', 'https://huggingface.co/datasets/inclusionAI/finerich'], ['DocGallery', 'https://huggingface.co/datasets/inclusionAI/DocGallery']],
 };
+const resourceLink = (name, url) => `<a target="_blank" rel="noopener" href="${url}">${name}</a>`;
+function paperLinks(id) {
+  return RELATED[id].map(key => resourceLink(RESEARCH[key].name, RESEARCH[key].paper));
+}
 function researchLinks(id) {
   const papers = RELATED[id].map(key => RESEARCH[key]);
-  const link = (name, url) => `<a target="_blank" rel="noopener" href="${url}">${name}</a>`;
   const row = (en, zh, links) => links.length
     ? `<div><span data-zh="${zh}">${en}</span>${links.join('')}</div>` : '';
-  const references = papers.map(p => link(p.name, p.paper));
+  const references = paperLinks(id);
   return '<div class="resources">' +
     (id === 'intent' ? row('Evaluation sources', '评测来源', references)
       : row('Related papers', '相关论文', references)) +
-    row('Code', '代码', papers.filter(p => p.code).map(p => link(p.name, p.code))) +
-    row('Datasets', '数据集', (DATASETS[id] || []).map(([name, url]) => link(name, url))) +
+    row('Code', '代码', papers.filter(p => p.code).map(p => resourceLink(p.name, p.code))) +
+    row('Datasets', '数据集', (DATASETS[id] || []).map(([name, url]) => resourceLink(name, url))) +
+    row('Model collection', '模型合集', papers.filter(p => p.models).map(p => resourceLink(p.name, p.models))) +
+    (id === 'text' ? '<div data-zh="REGARD 代码和数据集待开放。">REGARD code and dataset coming soon.</div>' : '') +
     '</div>';
 }
 
@@ -1071,7 +1081,7 @@ const SPECIALISTS = [
   { id: 'text', imagePath: 'assets/figure3/DG005.png', imageWidth: 7274, imageHeight: 6569, fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
     q: 'Which stations in map square D7 have step-free access from street to train?<br>Of those, at which can a wheelchair user change between two lines on Saturday 14 November?',
     ref: 'Step-free (D7): <b>Harbourside, Limekiln, Market Square</b><br>Saturday line transfer: <b>Harbourside only.</b>',
-    how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. Enlarged regions guide training on grounding, parsing and multi-hop questions, while the student sees the full page. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, DocGallery tests whether a model can combine evidence across regions of one page. Its public benchmark pairs 932 questions across 120 documents with evidence regions and intermediate results.',
+    how: '<b>FineRich</b> traces answers to text and locations in HTML-generated pages. A teacher sees an enlarged crop while the student reads the full page. <b>DocGallery</b> tests multi-hop reasoning with 932 questions across 120 documents, including the map above. <b>REGARD</b> tests whether the model finds every matching region and reasons about their relationships. On the specialist’s six target benchmarks, the mean rises from 54.89 to 60.36; on five companion OCR and text-rich benchmarks, it rises from 79.39 to 80.67.',
     gain: 5.47, ret: 101.61 },
   { id: 'intent', imageWidth: 551, imageHeight: 614, fam: 'r', icon: 'intent', name: 'Intent Understanding', short: 'Intent', alt: 'Snow-covered slopes and a mountain pass.',
     q: '<b>User query &amp; context</b><br>“Can I cross this mountain pass during the storm tonight?”',
@@ -1360,7 +1370,7 @@ const zhExamples = {
     alt: "D7 线路图标注了站名，图下方另附符号说明。",
     q: "地图 D7 网格内，哪些车站支持从街面到列车的全程无台阶通行？<br>其中，轮椅使用者可以在哪些车站于 11 月 14 日（周六）换乘两条线路？",
     ref: "无台阶通行的 D7 车站：<b>Harbourside、Limekiln、Market Square</b><br>周六可换乘：<b>仅 Harbourside。</b>",
-    how: "<b>FineRich</b> 通过 HTML 重建页面，将问题、区域、文字、结构与答案的对应关系作为监督单元。训练时以放大的局部区域指导定位、解析和多跳问答，学生始终读取整页。专项均分从 54.89 升至 60.36，配套 OCR 与富文本评测均分从 79.39 升至 80.67。DocGallery 评测单页内的跨区域证据整合能力，其公开数据集涵盖 120 份文档和 932 道问题，并标注证据区域与中间结果。",
+    how: "<b>FineRich</b> 通过 HTML 合成页面，让答案可追溯到原文和位置。教师看局部放大图，学生读整页。<b>DocGallery</b> 通过 120 份文档中的 932 道题检验跨区域多跳推理，上方地图即来自该评测集。<b>REGARD</b> 检验模型能否找全符合条件的目标区域并判断区域间的关系。富文本理解专家在六项专项评测上的均分从 54.89 升至 60.36，五项配套 OCR 与富文本评测均分从 79.39 升至 80.67。",
   },
   intent: {
     alt: "被积雪覆盖的山坡和山口。",
@@ -1964,6 +1974,9 @@ function initRIMask() {
 
 /* ------------------------------------------------------------ specialists */
 function initSpecialists() {
+  $$('.finding-paper[data-related]').forEach(el => {
+    el.insertAdjacentHTML('beforeend', paperLinks(el.dataset.related).join(''));
+  });
   const grid = $('#specGrid');
   grid.innerHTML = SPECIALISTS.map(s => {
     const f = FAM[s.fam];
