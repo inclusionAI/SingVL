@@ -1,0 +1,68 @@
+docs/PUBLICATION_POLICY.md
+  s_de6dd1855251e4::t_518c11bdda775c 16
+README.zh-CN.md
+  s_de6dd1855251e4::t_b45af4147c0292 70,72,86,104
+  s_de6dd1855251e4::t_8b080de3093259 121,125,127,159-161
+CHANGELOG.md
+  s_de6dd1855251e4::t_8b080de3093259 5-16
+datasets/README.md
+  s_de6dd1855251e4::t_8b080de3093259 7,13,15
+scripts/catalog.py
+  s_de6dd1855251e4::t_518c11bdda775c 90-95,218-219,326-332
+models/README.md
+  s_de6dd1855251e4::t_8b080de3093259 7,29-30
+data/SCHEMA.md
+  s_de6dd1855251e4::t_518c11bdda775c 25
+papers/README.zh-CN.md
+  s_de6dd1855251e4::t_8b080de3093259 7,39-41
+data/catalog.json
+  s_de6dd1855251e4::t_df8b2bb4c48fd5 3,28-37,42,45-54,197-199,210
+datasets/README.zh-CN.md
+  s_de6dd1855251e4::t_8b080de3093259 7,13,15
+papers/README.md
+  s_de6dd1855251e4::t_8b080de3093259 7,39-41
+tests/test_catalog.py
+  s_de6dd1855251e4::t_1102690e3073c8 23-24,75,77,164-165,252-278
+  s_de6dd1855251e4::t_b45af4147c0292 399-401
+  s_de6dd1855251e4::t_e4a13442b19323 137-140
+  s_de6dd1855251e4::t_d2de8bfc7f437b 279
+models/README.zh-CN.md
+  s_de6dd1855251e4::t_8b080de3093259 7,29-30
+README.md
+  s_de6dd1855251e4::t_b45af4147c0292 70,72,86,104
+  s_de6dd1855251e4::t_8b080de3093259 121,125,127,159-161
+CHANGELOG.zh-CN.md
+  s_de6dd1855251e4::t_8b080de3093259 5-16
+papers/references.bib
+  s_de6dd1855251e4::t_8b080de3093259 3-11,21-28
+  s_de6dd1855251e4::t_3e0a82bc997457 29
+assets/manifest.json
+  s_de6dd1855251e4::t_e0fb90d5b696d4 55,57-58,63-64,71,79-80,87,95-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5900a6700e730c1c866a14eb7a7b30694224dca8",
+  "prompts": {},
+  "sessions": {
+    "s_de6dd1855251e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef23e-b8f0-79d2-8e95-42fdbaaf05e8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "若凝 <ruoning.hy@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1102690e3073c8": 970,
+    "t_3ce6749a99eecf": 975,
+    "t_518c11bdda775c": 970,
+    "t_8b080de3093259": 970,
+    "t_a9946d12094b5d": 1,
+    "t_b45af4147c0292": 974,
+    "t_df8b2bb4c48fd5": 970,
+    "t_e0fb90d5b696d4": 975,
+    "t_e4a13442b19323": 970
+  }
+}

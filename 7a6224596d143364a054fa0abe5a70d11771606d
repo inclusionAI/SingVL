@@ -1,0 +1,27 @@
+tests/test_catalog.py
+  s_de6dd1855251e4::t_85859e352d2f9a 399
+assets/manifest.json
+  s_de6dd1855251e4::t_d972e27d8c9bf0 55-57,64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7a6224596d143364a054fa0abe5a70d11771606d",
+  "prompts": {},
+  "sessions": {
+    "s_de6dd1855251e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef23e-b8f0-79d2-8e95-42fdbaaf05e8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "若凝 <ruoning.hy@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_061f3d978b67a8": 1,
+    "t_527447f2263dd9": 987,
+    "t_85859e352d2f9a": 986,
+    "t_d972e27d8c9bf0": 987
+  }
+}
