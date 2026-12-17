@@ -52,17 +52,17 @@
     {
       "path": "assets/images/capability-map.png",
       "media_type": "image/png",
-      "sha256": "d46695457a79033e4b8904f50797323c50cd5d019608d32674a1120ffa3e125c",
-      "width": 5101,
-      "height": 2864,
+      "sha256": "d0dfc07d9317a3cd0ca23f851b413bb2faa3f0e1dcff1e45583d4efb40a7a013",
+      "width": 5014,
+      "height": 2557,
       "description": "Eight specialist task examples across perception, reasoning and cognition.",
       "provenance": {
         "source": "SingVL English technical report figure",
         "source_filename": "specialist.png",
         "report_figure": 3,
         "approved_on": "2026-12-17",
-        "source_png_sha256": "0fafdda67501404e5dad5512e8afd46cbbf62383c3dfe2ce09bddcef77d3d1b0",
-        "method": "Removed only the eXIf chunk; all other PNG chunks copied byte-for-byte. Decoded RGBA verified identical."
+        "source_png_sha256": "e29ab7aa591c09292c072e329fbf9f8c58330112593da9a4548de1755805dc9c",
+        "method": "Composited the report's panel (f) label correction at native resolution and removed metadata. Decoded RGBA verified identical outside the label mask."
       }
     },
     {

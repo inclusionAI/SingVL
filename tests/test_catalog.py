@@ -396,7 +396,7 @@ class ReleaseTests(unittest.TestCase):
         expected = [
             ("overview", 1, "ac7840bb9208173808918d28ce9794b31507d5651c692a2e83dfa00b2e4cc794"),
             ("fast-slow-assessment", 2, "d98c1733a37fb859263704aea59f30343839e5011ca8791a74069a655f935006"),
-            ("capability-map", 3, "0fafdda67501404e5dad5512e8afd46cbbf62383c3dfe2ce09bddcef77d3d1b0"),
+            ("capability-map", 3, "e29ab7aa591c09292c072e329fbf9f8c58330112593da9a4548de1755805dc9c"),
             ("general-construction", 4, "28098a31b44c82e7622669b1ec06ac4557fe15818800581eeced448d5d060d68"),
             ("evaluation-system", 5, "419826ffdbda278ac55e58ce27d1c207470aa65888547907bc881f02e225fc8a"),
         ]
