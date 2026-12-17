@@ -392,7 +392,7 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .role .rn small { font: 600 12px/1 var(--sans); color: var(--coral-2); background: var(--coral-t); padding: 4px 8px; border-radius: 999px; margin-left: 8px; vertical-align: 3px; }
 .role p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
 
-/* ---------- closing dark band: findings, citation ---------- */
+/* ---------- closing dark band: findings, citation, contributors ---------- */
 .night { position: relative; color: #fff;
   background:
     radial-gradient(900px 520px at 10% 0%, rgba(84, 104, 196, .30), transparent 60%),
@@ -401,7 +401,8 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
     linear-gradient(180deg, #0D153E 0%, #111C4E 46%, #0A0F2C 100%); }
 .night::before { content: ''; display: block; height: 3px; background: var(--brand-grad); }
 .night section.block { padding: 96px 0 40px; }
-.night section.block + section.block { padding: 48px 0 96px; }
+.night section.block + section.block { padding-top: 48px; }
+.night section.block:last-child { padding-bottom: 96px; }
 .night .eyebrow { color: #7EE6D8; }
 .night .eyebrow .idx { color: #FFA48E; }
 .night h2 { color: #fff; }
@@ -419,6 +420,13 @@ p.note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
 .bib pre { margin: 0; padding: 24px 26px; border-radius: var(--radius); background: rgba(5, 9, 32, .55); border: 1px solid rgba(255, 255, 255, .12); color: #DDE3F6; font: 13.5px/1.7 ui-monospace, 'SF Mono', Menlo, monospace; overflow-x: auto; }
 .bib button { position: absolute; top: 14px; right: 14px; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); color: #fff; font-size: 12.5px; transition: background .2s; }
 .bib button:hover { background: rgba(255, 255, 255, .18); }
+.credit-intro { margin: 0 0 30px; color: #DCE3F4; }
+.credit-group { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px;
+  align-items: baseline; padding: 24px 0; border-top: 1px solid rgba(255, 255, 255, .19); }
+.credit-group h3 { margin: 0; color: #7EE6D8; letter-spacing: 0; }
+.credit-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.25em, 100%), 1fr));
+  gap: 10px 16px; list-style: none; margin: 0; padding: 0; }
+.credit-group li { white-space: nowrap; }
 footer { padding: 30px 0 38px; background: #0A0F2C; border-top: 1px solid rgba(255, 255, 255, .09); color: rgba(255, 255, 255, .58); font-size: 13.5px; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 footer img { height: 30px; width: auto; }
@@ -435,6 +443,7 @@ footer .wordmark { color: #fff; font-size: 24px; }
 .scrollx { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
+  .credit-group { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .hero-main { grid-template-columns: minmax(0, 1fr); }
   .orbit { max-width: 460px; margin: 6px auto 0; }
   .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -455,7 +464,10 @@ footer .wordmark { color: #fff; font-size: 24px; }
   .hero .wordmark { font-size: 44px; }
   section.block { padding: 72px 0 68px; }
   .night section.block { padding: 68px 0 28px; }
-  .night section.block + section.block { padding: 36px 0 68px; }
+  .night section.block + section.block { padding-top: 36px; }
+  .night section.block:last-child { padding-bottom: 68px; }
+  .credit-group { padding: 20px 0; }
+  .credit-group ul { font-size: 15px; gap: 8px 10px; }
   .highlights, .fam-list, .metrics, .find-grid, .roles, .recover { grid-template-columns: minmax(0, 1fr); }
   .find-group { margin-top: 30px; font-size: 21px; }
   .night .find { padding: 19px 18px; }
@@ -579,6 +591,7 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
       <li><a href="#sizes">Model sizes</a></li>
       <li><a href="#findings">Findings</a></li>
       <li><a href="#citation">Citation</a></li>
+      <li><a href="#contributors">Contributors</a></li>
     </ul>
   </div>
   <div class="progress"></div>
@@ -864,6 +877,58 @@ html:lang(zh) .insight b::before { content: '核心洞察'; letter-spacing: 0; }
 }</pre></div>
   </div>
 </section>
+
+<section class="block" id="contributors" aria-labelledby="contributors-title">
+  <div class="wrap">
+    <div class="eyebrow"><span class="idx">08</span>SingVL Team</div>
+    <h2 id="contributors-title">Contributors</h2>
+    <p class="credit-intro" data-zh="SingVL 项目成员按贡献角色分组，组内按英文姓氏的字母顺序排列。">Contributors to SingVL are listed by role and alphabetically by family name within each group.</p>
+    <div class="credit-group">
+      <h3 id="credit-core">Core Contributors</h3>
+      <ul aria-labelledby="credit-core" lang="en">
+        <li>Yichen Bai</li>
+        <li>Jialun Cai</li>
+        <li>Zhihao Chen</li>
+        <li>Liangbo He</li>
+        <li>Yan Hong</li>
+        <li>Lan Li</li>
+        <li>Wei Li</li>
+        <li>Yan Li</li>
+        <li>Zongyi Li</li>
+        <li>Zhongcai Lv</li>
+        <li>Chuanbiao Song</li>
+        <li>Chao Xu</li>
+        <li>Zeyu Yan</li>
+        <li>Xiaofei Yin</li>
+        <li>Siyuan Zhou</li>
+      </ul>
+    </div>
+    <div class="credit-group">
+      <h3 id="credit-contributors">Contributors</h3>
+      <ul aria-labelledby="credit-contributors" lang="en">
+        <li>Linhan Cao</li>
+        <li>Xinran Duan</li>
+        <li>Yatai Li</li>
+        <li>Zhiheng Li</li>
+        <li>Ziheng Peng</li>
+        <li>Haozhan Shen</li>
+        <li>Taoyang Wang</li>
+        <li>Lai Wei</li>
+        <li>Yunxiang Zhang</li>
+        <li>Yujie Zhou</li>
+      </ul>
+    </div>
+    <div class="credit-group">
+      <h3 id="credit-supervisors">Supervisors</h3>
+      <ul aria-labelledby="credit-supervisors" lang="en">
+        <li>Jun Lan</li>
+        <li>Weiqiang Wang</li>
+        <li>Shuheng Zhou</li>
+        <li>Huijia Zhu</li>
+      </ul>
+    </div>
+  </div>
+</section>
 </div>
 </main>
 
@@ -1093,6 +1158,10 @@ const zhLabels = {
   "Model sizes": "模型尺寸",
   "Findings": "技术洞察",
   "Citation": "引用",
+  "SingVL Team": "SingVL 团队",
+  "Contributors": "贡献者",
+  "Core Contributors": "核心贡献者",
+  "Supervisors": "指导人员",
   "Ant AI Safety Lab": "蚂蚁 AI 安全实验室",
   "December 2026": "2026 年 12 月",
   "Explore the framework": "了解技术框架",
@@ -1430,7 +1499,11 @@ function initNav() {
     prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
     let cur = -1;
     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
-    if (h > 0 && y >= h - 40) cur = secs.length - 1;
+    if (h > 0 && y >= h - 40) {
+      // On tall screens the last two anchors can share the same scroll position.
+      const target = links.findIndex(link => link.hash === location.hash);
+      cur = secs[target]?.getBoundingClientRect().top >= nav.offsetHeight ? target : secs.length - 1;
+    }
     links.forEach((a, i) => {
       a.classList.toggle('active', i === cur);
       if (i === cur) a.setAttribute('aria-current', 'location');
@@ -1445,6 +1518,7 @@ function initNav() {
   window.addEventListener('scroll', onScroll, { passive: true });
   const refresh = () => { onScroll(); reveal(links[active]); };
   window.addEventListener('resize', refresh);
+  window.addEventListener('hashchange', refresh);
   $('#language').addEventListener('click', refresh);
   onScroll();
 }
