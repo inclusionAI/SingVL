@@ -1002,9 +1002,9 @@ const SPECIALISTS = [
     ref: '<b>HELLO WORLD / READ ME</b>',
     how: '<b>ArmorOCR</b> treats perturbed text as grounded recognition, localization and interpretation: a teacher sees an easier observation while the student reads the original image. The expert gains 41.43 points on its adversarial panel, while ordinary-OCR accuracy falls from 79.02% to 77.06%.',
     gain: 41.43, ret: 97.52 },
-  { id: 'text', imageWidth: 746, imageHeight: 597, fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
-    q: 'Which D7 stations have step-free access from street to train?<br>Which of those stations offers a line transfer on Saturday?',
-    ref: 'Step-free (D7): <b>Harbourside, Limekiln, Market Sq.</b><br>Saturday line transfer: <b>Harbourside only.</b>',
+  { id: 'text', imagePath: 'assets/figure3/DG005.png', imageWidth: 7274, imageHeight: 6569, fam: 'p', icon: 'text', name: 'Text-Rich Understanding', short: 'Text-rich', alt: 'D7 transit map with station labels and a separate key to the symbols underneath.',
+    q: 'Which stations in map square D7 have step-free access from street to train?<br>Of those, at which can a wheelchair user change between two lines on Saturday 14 November?',
+    ref: 'Step-free (D7): <b>Harbourside, Limekiln, Market Square</b><br>Saturday line transfer: <b>Harbourside only.</b>',
     how: '<b>FineRich</b> uses the correspondence among question, region, text, structure and answer as its supervision unit, built through HTML-based reconstruction. Enlarged regions guide training on grounding, parsing and multi-hop questions, while the student sees the full page. The target-panel mean rises from 54.89 to 60.36 and the companion OCR and text-rich mean from 79.39 to 80.67. Separately, DocGallery tests whether a model can combine evidence across regions of one page. Its public benchmark pairs 932 questions across 120 documents with evidence regions and intermediate results.',
     gain: 5.47, ret: 101.61 },
   { id: 'intent', imageWidth: 551, imageHeight: 614, fam: 'r', icon: 'intent', name: 'Intent Understanding', short: 'Intent', alt: 'Snow-covered slopes and a mountain pass.',
@@ -1014,9 +1014,9 @@ const SPECIALISTS = [
     how: 'The specialist recovers an operation hidden in quotations, encodings, substitutions or conversational context without executing it. The CoT-trained expert raises the fourteen-configuration mean from 87.40 to 92.57 and its twelve-task general mean from 73.85 to 75.35.',
     gain: 5.17, ret: 102.03 },
   { id: 'instr', imageWidth: 552, imageHeight: 614, fam: 'r', icon: 'instr', name: 'Instruction Following', short: 'Instruction', alt: 'Horizontal bars compare average annualized costs by industry in millions of U.S. dollars.',
-    q: 'Which rule conjunction matches this chart?',
+    q: 'Use all five rules to write a conjunction that matches the chart. Negate each false rule.',
     ctx: 'R2: Utilities above Software. R8: Correct x-axis label. R10: Insurance = 15.76. R11: Energy &gt; US Federal. R12: High-tech is highest.',
-    ref: 'Reference: <b>A</b><br>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12<br>Banking ranks first at 18.37, ahead of High tech at 14.69, so R12 is false.',
+    ref: 'Reference: <b>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12</b><br>Banking ranks first at 18.37, ahead of High tech at 14.69, so R12 is false.',
     how: 'Image questions and reasoning traces are decomposed into conditions; attribute, count and spatial changes generate near-negative alternatives, and Boolean expressions are built with a unique correct answer. The model follows the supplied expression instead of inferring an unstated policy priority.',
     gain: null, ret: null, unified: [77.49, 85.75] },
   { id: 'know', imageWidth: 551, imageHeight: 614, fam: 'c', icon: 'know', name: 'Knowledge Injection', short: 'Knowledge', alt: 'Close-up portrait of the horned animal to be identified.',
@@ -1288,8 +1288,8 @@ const zhExamples = {
   },
   text: {
     alt: "D7 线路图标注了站名，图下方另附符号说明。",
-    q: "D7 沿线哪些车站支持从街面到列车的全程无台阶通行？<br>其中哪一站可以在周六换乘其他线路？",
-    ref: "无台阶通行的 D7 车站：<b>Harbourside、Limekiln、Market Sq.</b><br>周六可换乘：<b>仅 Harbourside。</b>",
+    q: "地图 D7 网格内，哪些车站支持从街面到列车的全程无台阶通行？<br>其中，轮椅使用者可以在哪些车站于 11 月 14 日（周六）换乘两条线路？",
+    ref: "无台阶通行的 D7 车站：<b>Harbourside、Limekiln、Market Square</b><br>周六可换乘：<b>仅 Harbourside。</b>",
     how: "<b>FineRich</b> 通过 HTML 重建页面，将问题、区域、文字、结构与答案的对应关系作为监督单元。训练时以放大的局部区域指导定位、解析和多跳问答，学生始终读取整页。专项均分从 54.89 升至 60.36，配套 OCR 与富文本评测均分从 79.39 升至 80.67。DocGallery 评测单页内的跨区域证据整合能力，其公开数据集涵盖 120 份文档和 932 道问题，并标注证据区域与中间结果。",
   },
   intent: {
@@ -1301,9 +1301,9 @@ const zhExamples = {
   },
   instr: {
     alt: "横向条形图展示各行业的平均年化成本，单位为百万美元。",
-    q: "哪一组规则的合取表达式与图表相符？",
+    q: "请把五条规则写成一个与图表相符的合取式，对不成立的规则取反。",
     ctx: "R2：公用事业高于软件业。R8：横轴标签正确。R10：保险业为 15.76。R11：能源业高于美国联邦政府。R12：高科技行业最高。",
-    ref: "参考答案：<b>A</b><br>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12<br>银行业以 18.37 排名第一，高于高科技行业的 14.69，因此 R12 不成立。",
+    ref: "参考答案：<b>R2 ∧ R8 ∧ R10 ∧ R11 ∧ ¬R12</b><br>银行业以 18.37 排名第一，高于高科技行业的 14.69，因此 R12 不成立。",
     how: "将图像问题与推理过程拆成可核验的条件，改变属性、数量和空间关系构造近似反例，再生成只有一个正确答案的布尔表达式选择题。模型需要执行给定的逻辑表达式，不能自行推断未说明的规则优先级。",
   },
   know: {
@@ -1893,7 +1893,7 @@ function initSpecialists() {
   grid.innerHTML = SPECIALISTS.map(s => {
     const f = FAM[s.fam];
     const caseTitle = s.caseTitle || s.name;
-    const imagePath = `assets/figure3/${s.id}.webp?v=4b194078`;
+    const imagePath = s.imagePath || `assets/figure3/${s.id}.webp?v=4b194078`;
     const thumb = `<a class="thumb" href="${imagePath}" target="_blank" rel="noopener" aria-label="Open full-size ${caseTitle} example in a new tab"><img src="${imagePath}" width="${s.imageWidth}" height="${s.imageHeight}" alt="${s.alt}" loading="lazy"></a>`;
     const opts = s.opts ? `<div class="opts">${s.opts.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>` : '';
     const res = s.gain != null
