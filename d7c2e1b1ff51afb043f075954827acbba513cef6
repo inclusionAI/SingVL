@@ -1,0 +1,24 @@
+index.html
+  s_de6dd1855251e4::t_16b876ffa3eda2 538,543,839,842-845,1048,1069
+  s_de6dd1855251e4::t_945d4adfe3f470 1044
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d7c2e1b1ff51afb043f075954827acbba513cef6",
+  "prompts": {},
+  "sessions": {
+    "s_de6dd1855251e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef23e-b8f0-79d2-8e95-42fdbaaf05e8",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "若凝 <ruoning.hy@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_16b876ffa3eda2": 859,
+    "t_945d4adfe3f470": 859
+  }
+}
