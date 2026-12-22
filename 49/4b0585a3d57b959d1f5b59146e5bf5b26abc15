@@ -1,0 +1,37 @@
+docs/PUBLICATION_POLICY.md
+  s_de6dd1855251e4::t_8fcf450f2e7337 16
+tests/test_catalog.py
+  s_de6dd1855251e4::t_96e3e03cf0c00f 378,380
+README.zh-CN.md
+  s_de6dd1855251e4::t_8fcf450f2e7337 21,23
+assets/README.md
+  s_de6dd1855251e4::t_8fcf450f2e7337 8
+assets/manifest.json
+  s_de6dd1855251e4::t_d4a9e78a323f10 111
+  s_de6dd1855251e4::t_96e3e03cf0c00f 103,106,112-113
+README.md
+  s_de6dd1855251e4::t_8fcf450f2e7337 21,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "494b0585a3d57b959d1f5b59146e5bf5b26abc15",
+  "prompts": {},
+  "sessions": {
+    "s_de6dd1855251e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef23e-b8f0-79d2-8e95-42fdbaaf05e8",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "若凝 <ruoning.hy@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_415329fc8862e3": 859,
+    "t_8fcf450f2e7337": 858,
+    "t_96e3e03cf0c00f": 859,
+    "t_a374de834c224e": 1,
+    "t_d4a9e78a323f10": 859
+  }
+}

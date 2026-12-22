@@ -1,0 +1,49 @@
+data/catalog.json
+  s_de6dd1855251e4::t_f892d57b1faa64 34,72,92,101-102,110,112,147,156-157,169,173-174,210,212-214,217-218
+README.zh-CN.md
+  s_de6dd1855251e4::t_f892d57b1faa64 220
+  s_de6dd1855251e4::t_d2e647655a7e3a 138,140,146,153,159,162,204,211
+papers/README.zh-CN.md
+  s_de6dd1855251e4::t_d2e647655a7e3a 18,20,26,33,39,42,84,91,95
+docs/PUBLICATION_POLICY.md
+  s_de6dd1855251e4::t_f892d57b1faa64 15,20,22
+tests/test_catalog.py
+  s_de6dd1855251e4::t_f892d57b1faa64 78,145-147,174-190,228-229,329-330
+scripts/catalog.py
+  s_de6dd1855251e4::t_f892d57b1faa64 26,147,149-150,208-210,254,288-289
+data/SCHEMA.md
+  s_de6dd1855251e4::t_f892d57b1faa64 36,39,55
+CHANGELOG.md
+  s_de6dd1855251e4::t_d2e647655a7e3a 7-20,33,39,45,73
+papers/README.md
+  s_de6dd1855251e4::t_d2e647655a7e3a 18,20,26,33,39,42,84,91,95
+README.md
+  s_de6dd1855251e4::t_f892d57b1faa64 220
+  s_de6dd1855251e4::t_d2e647655a7e3a 138,140,146,153,159,162,204,211
+CHANGELOG.zh-CN.md
+  s_de6dd1855251e4::t_d2e647655a7e3a 7-20,33,39,45,73,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e2af17c8987cfa181f7dded66c6ba0a524cb47ae",
+  "prompts": {},
+  "sessions": {
+    "s_de6dd1855251e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef23e-b8f0-79d2-8e95-42fdbaaf05e8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "若凝 <ruoning.hy@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1e389f3ee673f8": 989,
+    "t_4e1a1821e4eb1d": 990,
+    "t_982166bf71d76e": 2,
+    "t_d2e647655a7e3a": 990,
+    "t_f3e7ae7db42560": 990,
+    "t_f892d57b1faa64": 990
+  }
+}
