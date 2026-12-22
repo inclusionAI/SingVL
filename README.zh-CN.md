@@ -10,7 +10,9 @@
 
 [English](README.md) · **简体中文**
 
-**[SingVL 项目主页](https://www.inclusion-ai.org/SingVL/)** · **[英文技术报告（PDF）](https://www.inclusion-ai.org/SingVL/assets/SingVL-Technical-Report.pdf)** · [研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md)
+**[SingVL 项目主页](https://www.inclusion-ai.org/SingVL/)** · **[arXiv:2612.33738](https://arxiv.org/abs/2612.33738)** · **[英文技术报告（PDF）](https://www.inclusion-ai.org/SingVL/assets/SingVL-Technical-Report.pdf)**
+
+[研究论文](papers/README.zh-CN.md) · [模型权重](models/README.zh-CN.md) · [数据集](datasets/README.zh-CN.md)
 
 </div>
 
