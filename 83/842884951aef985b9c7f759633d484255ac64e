@@ -1,0 +1,22 @@
+index.html
+  s_de6dd1855251e4::t_85859e352d2f9a 268-271,719-724,1438
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "83842884951aef985b9c7f759633d484255ac64e",
+  "prompts": {},
+  "sessions": {
+    "s_de6dd1855251e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ef23e-b8f0-79d2-8e95-42fdbaaf05e8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "若凝 <ruoning.hy@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_85859e352d2f9a": 986
+  }
+}
